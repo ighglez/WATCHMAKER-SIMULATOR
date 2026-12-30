@@ -161,11 +161,11 @@ export function buildParts() {
   // Case (generic construction)
   const lathe = (p, mat) => { const g = new THREE.LatheGeometry(p.map(q => V2(...q)), 120); g.rotateX(PI / 2); return mesh(g, mat); };
   const ring = lathe([[18.75, 5.2], [20.0, 5.2], [20.7, 4.2], [21, 2.2], [21, -1.4], [20.3, -3.6], [19.6, -4.0], [18.75, -3.4], [18.75, 5.2]], m.steelBrushed);
-  const lug = (sx, sy) => { const e = ext(strip([[sx * 13.5, sy * 17.9, 2.0], [sx * 12.4, sy * 20, 1.8], [sx * 12.1, sy * 24, 1.35]]), -2.4, 2.6, m.steelBrushed, m.polished, .5); return e; };
+  const lug = (sx, sy) => { const e = ext(strip([[sx * 13.1, sy * 16.6, 2.15], [sx * 12.4, sy * 20, 1.8], [sx * 12.1, sy * 24, 1.35]]), -2.4, 2.6, m.steelBrushed, m.polished, .5); return e; };
   const glass = mesh(new THREE.SphereGeometry(60, 80, 12, 0, 2 * PI, 0, .328), m.sapphire); glass.rotation.x = -PI / 2; glass.position.z = 60 - 5.4 - 0; glass.scale.z = 1; glass.castShadow = false;
   const tube = mesh(new THREE.CylinderGeometry(1.2, 1.2, 1.6, 30), m.steel); tube.rotation.z = PI / 2; tube.position.set(-21.4, 0, .1);
   G('case_middle', ring, lug(1, 1), lug(-1, 1), lug(1, -1), lug(-1, -1), glass, tube);
-  G('movement_in_case', ext(strip([[14.4, 7.5, .9], [18.2, 9.5, 1.0]], [[15.5, 8.0, .5]]), 2.05, 2.4, m.steel, m.polished), ext(strip([[-12.3, -10.7, .9], [-15.4, -13.6, 1.0]], [[-13.2, -11.6, .5]]), 2.05, 2.4, m.steel, m.polished));
+  G('movement_in_case', ext(strip([[14.4, 7.5, .9], [16.7, 8.7, .85]], [[15.5, 8.0, .5]]), 2.05, 2.4, m.steel, m.polished), ext(strip([[-12.3, -10.7, .9], [-14.0, -12.3, .85]], [[-13.2, -11.6, .5]]), 2.05, 2.4, m.steel, m.polished));
   { const st = mesh(new THREE.CylinderGeometry(.42, .42, 12.6, 24), m.steel); st.rotation.z = PI / 2; st.position.set(-14.8, 0, .1); const cr = new THREE.Group(); const c = ext(gearShape(36, .17, { bore: .3 }), 0, 2.6, m.steel, m.steel, .25); c.rotation.y = -PI / 2; cr.add(c); cr.position.set(-22.3, 0, .1); G('stem_crown', st, cr); }
   { const t = mesh(new THREE.TorusGeometry(1.0, .22, 14, 40), m.rubber); t.rotation.y = PI / 2; t.position.set(-22.2, 0, .1); G('crown_gasket', t); }
   { const t = mesh(new THREE.TorusGeometry(19.2, .3, 14, 140), m.rubber); t.position.z = 5.25; G('caseback_gasket', t); }
