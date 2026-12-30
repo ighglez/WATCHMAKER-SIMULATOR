@@ -1,0 +1,17 @@
+{
+  "name": "watchmaker-simulator",
+  "version": "0.1.0",
+  "description": "Watchmaker Simulator - Phase 1 vertical slice",
+  "author": "Watchmaker Simulator",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node test/play.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "three": "0.188.0",
+    "three-mesh-bvh": "^0.10.1"
+  }
+}

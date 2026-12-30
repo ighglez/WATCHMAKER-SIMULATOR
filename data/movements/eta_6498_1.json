@@ -1,0 +1,1259 @@
+{
+ "id": "eta_6498_1",
+ "maker": "ETA SA",
+ "name": "ETA 6498-1",
+ "category": "partially-documented",
+ "facts": {
+  "type": {
+   "v": "manual-winding",
+   "s": "confirmed",
+   "src": [
+    "eta_product"
+   ]
+  },
+  "layout": {
+   "v": "Hunter (savonnette): hours, minutes, small seconds at 6, crown at 3",
+   "s": "confirmed",
+   "src": [
+    "eta_product"
+   ]
+  },
+  "frequency_vph": {
+   "v": 18000,
+   "s": "partial",
+   "src": [
+    "calibercorner",
+    "monochrome"
+   ],
+   "unit": "vph",
+   "note": "Other retail listings give 19,800 or 28,800 vph. Rejected as inconsistent with the calibre databases."
+  },
+  "jewels": {
+   "v": 17,
+   "s": "partial",
+   "src": [
+    "monochrome",
+    "emmywatch"
+   ]
+  },
+  "lift_angle": {
+   "v": 44,
+   "s": "partial",
+   "src": [
+    "calibercorner",
+    "ranfft"
+   ],
+   "unit": "deg"
+  },
+  "power_reserve": {
+   "v": 46,
+   "s": "partial",
+   "src": [
+    "monochrome",
+    "calibercorner"
+   ],
+   "unit": "h",
+   "note": "Conflict: ETA's current product page excerpt says 'typical 52 h'. The simulation uses 46 h."
+  },
+  "diameter": {
+   "v": 36.6,
+   "s": "partial",
+   "src": [
+    "calibercorner"
+   ],
+   "unit": "mm",
+   "note": "Ranfft and EmmyWatch list 37.2 mm. Which diameter each measures is not confirmed."
+  },
+  "height": {
+   "v": 4.5,
+   "s": "partial",
+   "src": [
+    "calibercorner"
+   ],
+   "unit": "mm"
+  },
+  "regulator": {
+   "v": "Etachron",
+   "s": "partial",
+   "src": [
+    "eta_product"
+   ]
+  },
+  "ratchet_teeth": {
+   "v": 56,
+   "s": "partial",
+   "src": [
+    "calibercorner"
+   ]
+  },
+  "escape_teeth": {
+   "v": 15,
+   "s": "partial",
+   "src": [
+    "atlas"
+   ]
+  },
+  "train": {
+   "v": {
+    "barrel": 84,
+    "centre_pinion": 12,
+    "centre": 80,
+    "third_pinion": 10,
+    "third": 60,
+    "fourth_pinion": 8,
+    "fourth": 70,
+    "escape_pinion": 7,
+    "escape": 15
+   },
+   "s": "approximation",
+   "src": [
+    "atlas"
+   ],
+   "note": "Centre-to-escape counts come from a community 6497-1 reconstruction and give exactly 600:1. The barrel and centre-pinion counts are invented for the simulation."
+  },
+  "amplitude_ref": {
+   "v": "270-315 deg fully wound, above 200 deg at 24 h, beat error under 0.5 ms",
+   "s": "partial",
+   "src": [
+    "ranfft"
+   ],
+   "note": "General reference from a hobbyist database. NOT an ETA tolerance."
+  },
+  "rate_tolerance": {
+   "v": null,
+   "s": "unverified",
+   "src": [],
+   "note": "ETA rate, positional and isochronism tolerances were not found."
+  },
+  "screw_torque": {
+   "v": null,
+   "s": "unverified",
+   "src": []
+  },
+  "endshake": {
+   "v": null,
+   "s": "unverified",
+   "src": []
+  },
+  "oil_quantity": {
+   "v": null,
+   "s": "unverified",
+   "src": []
+  },
+  "winding_turns": {
+   "v": null,
+   "s": "unverified",
+   "src": []
+  },
+  "mainspring": {
+   "v": null,
+   "s": "unverified",
+   "src": [],
+   "note": "Mainspring dimensions, torque and barrel-wall lubrication were not found."
+  }
+ },
+ "lubricants": [
+  {
+   "id": "9010",
+   "name": "Moebius 9010",
+   "role": {
+    "en": "Fine oil",
+    "es": "Aceite fino"
+   },
+   "s": "confirmed",
+   "src": [
+    "eta_ct_esi"
+   ]
+  },
+  {
+   "id": "hp1300",
+   "name": "Moebius HP-1300",
+   "role": {
+    "en": "Thick oil",
+    "es": "Aceite espeso"
+   },
+   "s": "confirmed",
+   "src": [
+    "eta_ct_esi"
+   ],
+   "note": "Older ETA revisions list Moebius D5 instead."
+  },
+  {
+   "id": "9504",
+   "name": "Moebius 9504",
+   "role": {
+    "en": "Grease",
+    "es": "Grasa"
+   },
+   "s": "confirmed",
+   "src": [
+    "eta_ct_shop"
+   ],
+   "note": "The 2014 revision lists Jismaa 124, and an older one Moebius 9501."
+  },
+  {
+   "id": "9415",
+   "name": "Moebius 9415",
+   "role": {
+    "en": "Pallet-stone lubricant",
+    "es": "Lubricante de paletas"
+   },
+   "s": "confirmed",
+   "src": [
+    "eta_ct_esi"
+   ]
+  }
+ ],
+ "sim": {
+  "s": "approximation",
+  "note": "Educational parameters tuned to give plausible behaviour. None of these is an ETA figure.",
+  "barrel_torque_Nmm": 5.9,
+  "balance_inertia_kgm2": 1.25e-09,
+  "Q": 205,
+  "coulomb_Nm": 2.6e-09,
+  "escapement_eff": 0.4,
+  "stage_eff": 0.95,
+  "dose_window": [
+   0.35,
+   0.75
+  ],
+  "screw_ok": [
+   0.5,
+   1.25
+  ],
+  "screw_shear": 1.75
+ },
+ "parts": [
+  {
+   "id": "main_plate",
+   "name": {
+    "en": "Main plate",
+    "es": "Platina"
+   },
+   "no": "100",
+   "noStatus": "confirmed",
+   "noSrc": [
+    "eta_ct_05"
+   ],
+   "side": "base",
+   "needs": [],
+   "needsStatus": "approximation",
+   "tool": "holder",
+   "fn": {
+    "en": "The foundation. It carries the lower jewels and every other component.",
+    "es": "La base. Lleva los rubíes inferiores y todos los demás componentes."
+   },
+   "screws": [],
+   "price": 95,
+   "clean": "machine",
+   "lube": [],
+   "fixed": true,
+   "hard": []
+  },
+  {
+   "id": "escape_wheel",
+   "name": {
+    "en": "Escape wheel",
+    "es": "Rueda de escape"
+   },
+   "no": null,
+   "noStatus": "unverified",
+   "noSrc": [],
+   "side": "bridge",
+   "needs": [
+    "main_plate"
+   ],
+   "needsStatus": "approximation",
+   "tool": "tweezers",
+   "fn": {
+    "en": "Hands energy to the pallet fork one tooth at a time, twice per tooth.",
+    "es": "Entrega energía al áncora diente a diente, dos veces por diente."
+   },
+   "screws": [],
+   "price": 28,
+   "clean": "machine",
+   "lube": [
+    {
+     "id": "escape_pivots",
+     "name": {
+      "en": "Escape wheel pivots",
+      "es": "Pivotes de la rueda de escape"
+     },
+     "ok": [
+      "9010"
+     ],
+     "s": "approximation",
+     "src": []
+    }
+   ],
+   "hard": [
+    "main_plate"
+   ]
+  },
+  {
+   "id": "fourth_wheel",
+   "name": {
+    "en": "Fourth wheel",
+    "es": "Rueda de segundos"
+   },
+   "no": null,
+   "noStatus": "unverified",
+   "noSrc": [],
+   "side": "bridge",
+   "needs": [
+    "main_plate"
+   ],
+   "needsStatus": "approximation",
+   "tool": "tweezers",
+   "fn": {
+    "en": "Turns once a minute. Its long pivot carries the small seconds hand at 6.",
+    "es": "Da una vuelta por minuto. Su pivote largo lleva el segundero a las 6."
+   },
+   "screws": [],
+   "price": 24,
+   "clean": "machine",
+   "lube": [
+    {
+     "id": "fourth_pivots",
+     "name": {
+      "en": "Fourth wheel pivots",
+      "es": "Pivotes de la rueda de segundos"
+     },
+     "ok": [
+      "9010"
+     ],
+     "s": "approximation",
+     "src": []
+    }
+   ],
+   "hard": [
+    "main_plate"
+   ]
+  },
+  {
+   "id": "third_wheel",
+   "name": {
+    "en": "Third wheel",
+    "es": "Rueda tercera"
+   },
+   "no": "210",
+   "noStatus": "partial",
+   "noSrc": [
+    "emmywatch"
+   ],
+   "side": "bridge",
+   "needs": [
+    "fourth_wheel",
+    "main_plate"
+   ],
+   "needsStatus": "partial",
+   "tool": "tweezers",
+   "fn": {
+    "en": "Steps the train up between the centre and fourth wheels. In the 6498 the fourth wheel lies underneath it.",
+    "es": "Multiplica entre la rueda de centro y la de segundos. En el 6498 la rueda de segundos queda debajo."
+   },
+   "screws": [],
+   "price": 22,
+   "clean": "machine",
+   "lube": [
+    {
+     "id": "third_pivots",
+     "name": {
+      "en": "Third wheel pivots",
+      "es": "Pivotes de la rueda tercera"
+     },
+     "ok": [
+      "9010"
+     ],
+     "s": "approximation",
+     "src": []
+    }
+   ],
+   "needsSrc": [
+    "wus_assembly"
+   ],
+   "hard": [
+    "main_plate"
+   ]
+  },
+  {
+   "id": "centre_wheel",
+   "name": {
+    "en": "Centre wheel",
+    "es": "Rueda de centro"
+   },
+   "no": null,
+   "noStatus": "unverified",
+   "noSrc": [],
+   "side": "bridge",
+   "needs": [
+    "main_plate",
+    "third_wheel"
+   ],
+   "needsStatus": "partial",
+   "tool": "tweezers",
+   "fn": {
+    "en": "Turns once an hour and carries the cannon pinion on the dial side.",
+    "es": "Da una vuelta por hora y lleva el piñón de minutos por el lado de la esfera."
+   },
+   "screws": [],
+   "price": 26,
+   "clean": "machine",
+   "lube": [
+    {
+     "id": "centre_pivots",
+     "name": {
+      "en": "Centre wheel pivots",
+      "es": "Pivotes de la rueda de centro"
+     },
+     "ok": [
+      "hp1300"
+     ],
+     "s": "approximation",
+     "src": []
+    }
+   ],
+   "needsSrc": [
+    "wus_assembly"
+   ],
+   "hard": [
+    "main_plate"
+   ]
+  },
+  {
+   "id": "train_bridge",
+   "name": {
+    "en": "Train wheel bridge",
+    "es": "Puente de rodaje"
+   },
+   "no": "110",
+   "noStatus": "confirmed",
+   "noSrc": [
+    "emmywatch"
+   ],
+   "side": "bridge",
+   "needs": [
+    "centre_wheel",
+    "escape_wheel",
+    "fourth_wheel",
+    "main_plate",
+    "third_wheel"
+   ],
+   "needsStatus": "approximation",
+   "tool": "tweezers",
+   "fn": {
+    "en": "Holds the upper pivots of the going train. Check that every wheel is free before tightening.",
+    "es": "Sujeta los pivotes superiores del rodaje. Comprueba que cada rueda gira libre antes de apretar."
+   },
+   "screws": [
+    {
+     "id": "train_bridge_screw",
+     "n": 2,
+     "code": "5110",
+     "driver": 1.6,
+     "thread": "right",
+     "s": "confirmed",
+     "src": [
+      "eta_ct_05"
+     ]
+    }
+   ],
+   "price": 60,
+   "clean": "machine",
+   "lube": [],
+   "hard": [
+    "main_plate"
+   ]
+  },
+  {
+   "id": "barrel",
+   "name": {
+    "en": "Barrel with mainspring",
+    "es": "Barrilete con muelle real"
+   },
+   "no": "182",
+   "noStatus": "partial",
+   "noSrc": [
+    "emmywatch"
+   ],
+   "side": "bridge",
+   "needs": [
+    "main_plate"
+   ],
+   "needsStatus": "approximation",
+   "tool": "tweezers",
+   "fn": {
+    "en": "Stores the energy. The mainspring unwinds inside it and turns the toothed drum.",
+    "es": "Almacena la energía. El muelle real se desenrolla dentro y hace girar el tambor dentado."
+   },
+   "screws": [],
+   "price": 32,
+   "clean": "machine",
+   "lube": [
+    {
+     "id": "barrel_arbor",
+     "name": {
+      "en": "Barrel arbor",
+      "es": "Árbol de barrilete"
+     },
+     "ok": [
+      "hp1300"
+     ],
+     "s": "approximation",
+     "src": []
+    }
+   ],
+   "hard": [
+    "main_plate"
+   ]
+  },
+  {
+   "id": "barrel_bridge",
+   "name": {
+    "en": "Barrel bridge",
+    "es": "Puente de barrilete"
+   },
+   "no": "105",
+   "noStatus": "confirmed",
+   "noSrc": [
+    "eta_ct_05"
+   ],
+   "side": "bridge",
+   "needs": [
+    "barrel",
+    "main_plate",
+    "setting_lever",
+    "train_bridge"
+   ],
+   "needsStatus": "partial",
+   "tool": "tweezers",
+   "fn": {
+    "en": "Holds the barrel and carries the winding wheels. The setting lever screw must be in place before it goes on.",
+    "es": "Sujeta el barrilete y lleva las ruedas de carga. El tornillo del tirete debe estar puesto antes de montarlo."
+   },
+   "screws": [
+    {
+     "id": "barrel_bridge_screw",
+     "n": 3,
+     "code": "5105",
+     "driver": 1.6,
+     "thread": "right",
+     "s": "confirmed",
+     "src": [
+      "eta_ct_05"
+     ]
+    }
+   ],
+   "price": 70,
+   "clean": "machine",
+   "lube": [],
+   "needsSrc": [
+    "wrt_build"
+   ],
+   "hard": [
+    "main_plate"
+   ]
+  },
+  {
+   "id": "click_spring",
+   "name": {
+    "en": "Click spring",
+    "es": "Muelle de trinquete"
+   },
+   "no": "430",
+   "noStatus": "confirmed",
+   "noSrc": [
+    "eta_ct_05"
+   ],
+   "side": "bridge",
+   "needs": [
+    "barrel_bridge"
+   ],
+   "needsStatus": "approximation",
+   "tool": "tweezers",
+   "fn": {
+    "en": "Presses the click into the ratchet teeth.",
+    "es": "Empuja el trinquete contra los dientes del rochete."
+   },
+   "screws": [],
+   "price": 6,
+   "clean": "machine",
+   "lube": [],
+   "hard": [
+    "barrel_bridge"
+   ]
+  },
+  {
+   "id": "click",
+   "name": {
+    "en": "Click",
+    "es": "Trinquete"
+   },
+   "no": "425",
+   "noStatus": "confirmed",
+   "noSrc": [
+    "eta_ct_05"
+   ],
+   "side": "bridge",
+   "needs": [
+    "barrel_bridge",
+    "click_spring"
+   ],
+   "needsStatus": "approximation",
+   "tool": "tweezers",
+   "fn": {
+    "en": "Stops the ratchet wheel turning back, so the mainspring stays wound.",
+    "es": "Impide que el rochete retroceda y mantiene cargado el muelle."
+   },
+   "screws": [
+    {
+     "id": "click_screw",
+     "n": 1,
+     "code": null,
+     "driver": 1.2,
+     "thread": "right",
+     "s": "approximation",
+     "src": []
+    }
+   ],
+   "price": 9,
+   "clean": "machine",
+   "lube": [],
+   "hard": [
+    "barrel_bridge"
+   ]
+  },
+  {
+   "id": "ratchet_wheel",
+   "name": {
+    "en": "Ratchet wheel",
+    "es": "Rochete"
+   },
+   "no": "415",
+   "noStatus": "confirmed",
+   "noSrc": [
+    "eta_ct_05"
+   ],
+   "side": "bridge",
+   "needs": [
+    "barrel",
+    "barrel_bridge",
+    "click"
+   ],
+   "needsStatus": "approximation",
+   "tool": "tweezers",
+   "fn": {
+    "en": "Square-fitted to the barrel arbor. Winding turns it and coils the mainspring.",
+    "es": "Encajado en el cuadrado del árbol. Al dar cuerda gira y enrolla el muelle."
+   },
+   "screws": [
+    {
+     "id": "ratchet_screw",
+     "n": 1,
+     "code": null,
+     "driver": 1.6,
+     "thread": "right",
+     "s": "confirmed",
+     "src": [
+      "eta_ct_05"
+     ]
+    }
+   ],
+   "price": 14,
+   "clean": "machine",
+   "lube": [],
+   "hard": [
+    "barrel",
+    "barrel_bridge"
+   ]
+  },
+  {
+   "id": "crown_ring",
+   "name": {
+    "en": "Crown wheel ring",
+    "es": "Aro de rueda de corona"
+   },
+   "no": "422",
+   "noStatus": "confirmed",
+   "noSrc": [
+    "eta_ct_05"
+   ],
+   "side": "bridge",
+   "needs": [
+    "barrel_bridge"
+   ],
+   "needsStatus": "approximation",
+   "tool": "tweezers",
+   "fn": {
+    "en": "The bearing seat on which the crown wheel turns.",
+    "es": "El asiento sobre el que gira la rueda de corona."
+   },
+   "screws": [],
+   "price": 5,
+   "clean": "machine",
+   "lube": [
+    {
+     "id": "crown_ring_seat",
+     "name": {
+      "en": "Crown wheel ring (part 422)",
+      "es": "Aro de rueda de corona (pieza 422)"
+     },
+     "ok": [
+      "hp1300",
+      "9504"
+     ],
+     "s": "partial",
+     "src": [
+      "eta_ct_shop"
+     ],
+     "note": "ETA confirms part 422 is lubricated. The product could not be read, so either lubricant is accepted."
+    }
+   ],
+   "hard": [
+    "barrel_bridge"
+   ]
+  },
+  {
+   "id": "crown_wheel",
+   "name": {
+    "en": "Crown wheel",
+    "es": "Rueda de corona"
+   },
+   "no": "420",
+   "noStatus": "confirmed",
+   "noSrc": [
+    "eta_ct_05"
+   ],
+   "side": "bridge",
+   "needs": [
+    "barrel_bridge",
+    "crown_ring"
+   ],
+   "needsStatus": "approximation",
+   "tool": "tweezers",
+   "fn": {
+    "en": "Carries winding from the stem to the ratchet wheel. Its screw has a LEFT-HAND thread.",
+    "es": "Transmite la carga de la tija al rochete. Su tornillo tiene rosca A IZQUIERDAS."
+   },
+   "screws": [
+    {
+     "id": "crown_wheel_screw",
+     "n": 1,
+     "code": null,
+     "driver": 1.6,
+     "thread": "left",
+     "s": "confirmed",
+     "src": [
+      "eta_ct_05"
+     ]
+    }
+   ],
+   "price": 12,
+   "clean": "machine",
+   "lube": [],
+   "hard": [
+    "barrel_bridge"
+   ]
+  },
+  {
+   "id": "pallet_fork",
+   "name": {
+    "en": "Pallet fork",
+    "es": "Áncora"
+   },
+   "no": null,
+   "noStatus": "unverified",
+   "noSrc": [],
+   "side": "bridge",
+   "needs": [
+    "escape_wheel",
+    "main_plate",
+    "train_bridge"
+   ],
+   "needsStatus": "approximation",
+   "tool": "tweezers",
+   "fn": {
+    "en": "Locks and releases the escape wheel and passes each impulse to the balance.",
+    "es": "Bloquea y libera la rueda de escape y pasa cada impulso al volante."
+   },
+   "screws": [],
+   "price": 38,
+   "clean": "gentle",
+   "lube": [
+    {
+     "id": "pallet_stones",
+     "name": {
+      "en": "Pallet stones",
+      "es": "Paletas"
+     },
+     "ok": [
+      "9415"
+     ],
+     "s": "partial",
+     "src": [
+      "eta_ct_esi"
+     ]
+    },
+    {
+     "id": "pallet_pivots",
+     "name": {
+      "en": "Pallet fork pivots",
+      "es": "Pivotes del áncora"
+     },
+     "ok": [],
+     "s": "approximation",
+     "src": [],
+     "note": "Left dry in general trade practice. Oil here drags on the fork."
+    }
+   ],
+   "hard": [
+    "main_plate"
+   ]
+  },
+  {
+   "id": "pallet_bridge",
+   "name": {
+    "en": "Pallet bridge",
+    "es": "Puente de áncora"
+   },
+   "no": "125",
+   "noStatus": "partial",
+   "noSrc": [
+    "eta_ct_05"
+   ],
+   "side": "bridge",
+   "needs": [
+    "main_plate",
+    "pallet_fork"
+   ],
+   "needsStatus": "approximation",
+   "tool": "tweezers",
+   "fn": {
+    "en": "Holds the upper pivot of the pallet fork.",
+    "es": "Sujeta el pivote superior del áncora."
+   },
+   "screws": [
+    {
+     "id": "pallet_bridge_screw",
+     "n": 2,
+     "code": "5125",
+     "driver": 1.2,
+     "thread": "right",
+     "s": "confirmed",
+     "src": [
+      "eta_ct_esi"
+     ]
+    }
+   ],
+   "price": 18,
+   "clean": "machine",
+   "lube": [],
+   "noNote": "Inferred from the screw code 5125.",
+   "hard": [
+    "main_plate"
+   ]
+  },
+  {
+   "id": "balance",
+   "name": {
+    "en": "Balance with bridge",
+    "es": "Volante con puente"
+   },
+   "no": "721",
+   "noStatus": "confirmed",
+   "noSrc": [
+    "emmywatch"
+   ],
+   "side": "bridge",
+   "needs": [
+    "main_plate",
+    "pallet_bridge"
+   ],
+   "needsStatus": "approximation",
+   "tool": "tweezers",
+   "fn": {
+    "en": "The oscillator. The hairspring returns the wheel at a fixed rhythm that sets the time.",
+    "es": "El oscilador. La espiral devuelve el volante a un ritmo fijo que marca el tiempo."
+   },
+   "screws": [
+    {
+     "id": "balance_screw",
+     "n": 1,
+     "code": "5121",
+     "driver": 1.6,
+     "thread": "right",
+     "s": "partial",
+     "src": [
+      "eta_ct_esi"
+     ]
+    }
+   ],
+   "price": 92,
+   "clean": "gentle",
+   "lube": [
+    {
+     "id": "balance_jewels",
+     "name": {
+      "en": "Balance pivots (shock settings)",
+      "es": "Pivotes del volante (antichoque)"
+     },
+     "ok": [
+      "9010"
+     ],
+     "s": "approximation",
+     "src": []
+    }
+   ],
+   "hard": [
+    "main_plate"
+   ]
+  },
+  {
+   "id": "setting_lever",
+   "name": {
+    "en": "Setting lever",
+    "es": "Tirete"
+   },
+   "no": "443",
+   "noStatus": "confirmed",
+   "noSrc": [
+    "eta_ct_05"
+   ],
+   "side": "dial",
+   "needs": [
+    "main_plate"
+   ],
+   "needsStatus": "approximation",
+   "tool": "tweezers",
+   "fn": {
+    "en": "Locks the stem and moves the yoke between winding and hand-setting.",
+    "es": "Retiene la tija y mueve la báscula entre carga y puesta en hora."
+   },
+   "screws": [
+    {
+     "id": "setting_lever_screw",
+     "n": 1,
+     "code": null,
+     "driver": 1.2,
+     "thread": "right",
+     "s": "confirmed",
+     "src": [
+      "eta_ct_05"
+     ],
+     "stem": true,
+     "note": "ETA: loosen by two turns at most to release the stem."
+    }
+   ],
+   "price": 9,
+   "clean": "machine",
+   "lube": [
+    {
+     "id": "keyless",
+     "name": {
+      "en": "Keyless works friction points",
+      "es": "Puntos de roce del mecanismo de remontoir"
+     },
+     "ok": [
+      "9504"
+     ],
+     "s": "approximation",
+     "src": []
+    }
+   ],
+   "hard": [
+    "main_plate"
+   ]
+  },
+  {
+   "id": "winding_pinion",
+   "name": {
+    "en": "Winding pinion",
+    "es": "Piñón de remontoir"
+   },
+   "no": "410",
+   "noStatus": "confirmed",
+   "noSrc": [
+    "eta_ct_05"
+   ],
+   "side": "dial",
+   "needs": [
+    "main_plate"
+   ],
+   "needsStatus": "approximation",
+   "tool": "tweezers",
+   "fn": {
+    "en": "Meshes with the crown wheel to wind the watch.",
+    "es": "Engrana con la rueda de corona para dar cuerda."
+   },
+   "screws": [],
+   "price": 10,
+   "clean": "machine",
+   "lube": [],
+   "hard": [
+    "main_plate"
+   ]
+  },
+  {
+   "id": "sliding_pinion",
+   "name": {
+    "en": "Sliding pinion",
+    "es": "Piñón corredizo"
+   },
+   "no": "407",
+   "noStatus": "confirmed",
+   "noSrc": [
+    "eta_ct_05"
+   ],
+   "side": "dial",
+   "needs": [
+    "main_plate",
+    "winding_pinion"
+   ],
+   "needsStatus": "approximation",
+   "tool": "tweezers",
+   "fn": {
+    "en": "Slides on the stem square between winding and hand-setting.",
+    "es": "Se desliza por el cuadrado de la tija entre carga y puesta en hora."
+   },
+   "screws": [],
+   "price": 10,
+   "clean": "machine",
+   "lube": [],
+   "hard": [
+    "main_plate"
+   ]
+  },
+  {
+   "id": "yoke",
+   "name": {
+    "en": "Yoke",
+    "es": "Báscula"
+   },
+   "no": "435",
+   "noStatus": "confirmed",
+   "noSrc": [
+    "eta_ct_05"
+   ],
+   "side": "dial",
+   "needs": [
+    "main_plate",
+    "sliding_pinion"
+   ],
+   "needsStatus": "approximation",
+   "tool": "tweezers",
+   "fn": {
+    "en": "Fork that moves the sliding pinion.",
+    "es": "Horquilla que mueve el piñón corredizo."
+   },
+   "screws": [],
+   "price": 8,
+   "clean": "machine",
+   "lube": [],
+   "hard": [
+    "main_plate"
+   ]
+  },
+  {
+   "id": "yoke_spring",
+   "name": {
+    "en": "Yoke spring",
+    "es": "Muelle de báscula"
+   },
+   "no": "440",
+   "noStatus": "confirmed",
+   "noSrc": [
+    "eta_ct_05"
+   ],
+   "side": "dial",
+   "needs": [
+    "yoke"
+   ],
+   "needsStatus": "approximation",
+   "tool": "tweezers",
+   "fn": {
+    "en": "Holds the yoke towards the winding position. It can fly away if released carelessly.",
+    "es": "Mantiene la báscula en posición de carga. Puede salir disparado si se suelta sin cuidado."
+   },
+   "screws": [],
+   "price": 6,
+   "clean": "machine",
+   "lube": [],
+   "flies": true,
+   "hard": [
+    "yoke"
+   ]
+  },
+  {
+   "id": "setting_wheel",
+   "name": {
+    "en": "Setting wheel",
+    "es": "Rueda de transmisión"
+   },
+   "no": null,
+   "noStatus": "unverified",
+   "noSrc": [],
+   "side": "dial",
+   "needs": [
+    "main_plate"
+   ],
+   "needsStatus": "approximation",
+   "tool": "tweezers",
+   "fn": {
+    "en": "Links the sliding pinion to the minute wheel when setting the hands.",
+    "es": "Une el piñón corredizo con la rueda de minutería al poner en hora."
+   },
+   "screws": [],
+   "price": 8,
+   "clean": "machine",
+   "lube": [],
+   "hard": [
+    "main_plate"
+   ]
+  },
+  {
+   "id": "minute_wheel",
+   "name": {
+    "en": "Minute wheel",
+    "es": "Rueda de minutería"
+   },
+   "no": null,
+   "noStatus": "unverified",
+   "noSrc": [],
+   "side": "dial",
+   "needs": [
+    "main_plate",
+    "setting_wheel"
+   ],
+   "needsStatus": "approximation",
+   "tool": "tweezers",
+   "fn": {
+    "en": "First half of the 12:1 reduction from the minute hand to the hour hand.",
+    "es": "Primera mitad de la reducción 12:1 entre minutero y horario."
+   },
+   "screws": [],
+   "price": 9,
+   "clean": "machine",
+   "lube": [],
+   "hard": [
+    "main_plate"
+   ]
+  },
+  {
+   "id": "setting_jumper",
+   "name": {
+    "en": "Setting lever jumper",
+    "es": "Muelle flexible de tirete"
+   },
+   "no": "445",
+   "noStatus": "confirmed",
+   "noSrc": [
+    "eta_ct_05"
+   ],
+   "side": "dial",
+   "needs": [
+    "main_plate",
+    "minute_wheel",
+    "setting_lever",
+    "setting_wheel",
+    "yoke_spring"
+   ],
+   "needsStatus": "approximation",
+   "tool": "tweezers",
+   "fn": {
+    "en": "Clicks the setting lever into its two positions and covers the keyless works.",
+    "es": "Fija el tirete en sus dos posiciones y cubre el mecanismo."
+   },
+   "screws": [
+    {
+     "id": "jumper_screw",
+     "n": 1,
+     "code": null,
+     "driver": 1.2,
+     "thread": "right",
+     "s": "approximation",
+     "src": []
+    }
+   ],
+   "price": 12,
+   "clean": "machine",
+   "lube": [],
+   "hard": [
+    "main_plate"
+   ]
+  },
+  {
+   "id": "cannon_pinion",
+   "name": {
+    "en": "Cannon pinion",
+    "es": "Piñón de minutos"
+   },
+   "no": "240",
+   "noStatus": "confirmed",
+   "noSrc": [
+    "eta_ct_05"
+   ],
+   "side": "dial",
+   "needs": [
+    "centre_wheel",
+    "main_plate",
+    "train_bridge"
+   ],
+   "needsStatus": "approximation",
+   "tool": "cannon_tool",
+   "fn": {
+    "en": "Friction-fitted to the centre arbor. It drives the minute hand and slips when setting the time.",
+    "es": "Montado a fricción en el árbol de centro. Mueve el minutero y resbala al poner en hora."
+   },
+   "screws": [],
+   "price": 16,
+   "clean": "machine",
+   "lube": [
+    {
+     "id": "cannon_friction",
+     "name": {
+      "en": "Cannon pinion friction seat",
+      "es": "Asiento de fricción del piñón de minutos"
+     },
+     "ok": [
+      "hp1300",
+      "9504"
+     ],
+     "s": "approximation",
+     "src": []
+    }
+   ],
+   "hard": [
+    "centre_wheel",
+    "train_bridge"
+   ]
+  },
+  {
+   "id": "hour_wheel",
+   "name": {
+    "en": "Hour wheel",
+    "es": "Rueda de horas"
+   },
+   "no": null,
+   "noStatus": "unverified",
+   "noSrc": [],
+   "side": "dial",
+   "needs": [
+    "cannon_pinion",
+    "minute_wheel"
+   ],
+   "needsStatus": "approximation",
+   "tool": "tweezers",
+   "fn": {
+    "en": "Turns once in 12 hours and carries the hour hand.",
+    "es": "Da una vuelta en 12 horas y lleva la aguja horaria."
+   },
+   "screws": [],
+   "price": 10,
+   "clean": "machine",
+   "lube": [],
+   "hard": [
+    "cannon_pinion"
+   ]
+  }
+ ]
+}

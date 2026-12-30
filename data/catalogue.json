@@ -1,0 +1,644 @@
+{
+ "note": "Reference data only. Just one watch is playable. Audemars Piguet has three verified references, one short of the four required.",
+ "watches": [
+  {
+   "maker": "Tissot",
+   "model": "Heritage Petite Seconde",
+   "reference": "T119.405.16.037.00",
+   "calibre": "6498-1",
+   "movementMaker": "ETA",
+   "type": "Manual-winding",
+   "status": "partial",
+   "facts": {
+    "power_reserve": {
+     "v": "46 h",
+     "s": "partial",
+     "src": [
+      "monochrome"
+     ]
+    },
+    "water": {
+     "v": "5 bar",
+     "s": "partial",
+     "src": [
+      "watchmaxx"
+     ]
+    },
+    "jewels": {
+     "v": 17,
+     "s": "partial",
+     "src": [
+      "monochrome"
+     ]
+    }
+   },
+   "playable": true
+  },
+  {
+   "maker": "Tissot",
+   "model": "PRX Powermatic 80",
+   "reference": "T137.407.11.041.00",
+   "calibre": "Powermatic 80.111 (also listed as C07.111)",
+   "movementMaker": "ETA",
+   "type": "Automatic",
+   "status": "partial",
+   "facts": {
+    "power_reserve": {
+     "v": "up to 80 h",
+     "s": "confirmed",
+     "src": [
+      "tissot_prx80"
+     ]
+    },
+    "water": {
+     "v": "10 bar",
+     "s": "partial",
+     "src": [
+      "wp_prx80"
+     ]
+    },
+    "calibre_note": {
+     "v": "Retail databases disagree on the calibre designation",
+     "s": "partial",
+     "src": [
+      "wb_prx80",
+      "wp_prx80"
+     ]
+    }
+   },
+   "playable": false
+  },
+  {
+   "maker": "Tissot",
+   "model": "PRX Quartz 40 mm",
+   "reference": "T137.410.11.041.00",
+   "calibre": "F06.115",
+   "movementMaker": "ETA",
+   "type": "Quartz analogue",
+   "status": "partial",
+   "facts": {
+    "water": {
+     "v": "10 bar",
+     "s": "partial",
+     "src": [
+      "uhrenpark"
+     ]
+    },
+    "calibre": {
+     "v": "F06.115",
+     "s": "partial",
+     "src": [
+      "uhrenpark"
+     ]
+    },
+    "movement": {
+     "v": "Swiss quartz",
+     "s": "confirmed",
+     "src": [
+      "tissot_prxq"
+     ]
+    }
+   },
+   "playable": false
+  },
+  {
+   "maker": "Tissot",
+   "model": "T-Complication Squelette",
+   "reference": "T070.405.16.411.00",
+   "calibre": "6497-1",
+   "movementMaker": "ETA",
+   "type": "Manual-winding",
+   "status": "partial",
+   "facts": {
+    "calibre": {
+     "v": "6497-1",
+     "s": "partial",
+     "src": [
+      "wb_squelette"
+     ]
+    },
+    "movement": {
+     "v": "Swiss manual-winding",
+     "s": "confirmed",
+     "src": [
+      "tissot_squelette"
+     ]
+    },
+    "water": {
+     "v": "5 bar",
+     "s": "partial",
+     "src": [
+      "wb_squelette"
+     ]
+    }
+   },
+   "playable": false
+  },
+  {
+   "maker": "Tissot",
+   "model": "Seastar 1000 Powermatic 80",
+   "reference": "T120.407.11.041.03",
+   "calibre": "Powermatic 80 (exact number not documented)",
+   "movementMaker": "ETA",
+   "type": "Automatic",
+   "status": "partial",
+   "facts": {
+    "power_reserve": {
+     "v": "up to 80 h",
+     "s": "confirmed",
+     "src": [
+      "tissot_sea"
+     ]
+    },
+    "water": {
+     "v": "30 bar",
+     "s": "confirmed",
+     "src": [
+      "tissot_sea"
+     ]
+    }
+   },
+   "playable": false
+  },
+  {
+   "maker": "Rolex",
+   "model": "Submariner",
+   "reference": "124060",
+   "calibre": "3230",
+   "movementMaker": "Rolex",
+   "type": "Automatic",
+   "status": "confirmed",
+   "facts": {
+    "power_reserve": {
+     "v": "approx. 70 h",
+     "s": "confirmed",
+     "src": [
+      "rolex_124060"
+     ]
+    },
+    "water": {
+     "v": "300 m",
+     "s": "confirmed",
+     "src": [
+      "rolex_124060"
+     ]
+    },
+    "rate": {
+     "v": "-2/+2 s/day after casing",
+     "s": "confirmed",
+     "src": [
+      "rolex_124060"
+     ]
+    }
+   },
+   "playable": false
+  },
+  {
+   "maker": "Rolex",
+   "model": "Datejust 41",
+   "reference": "126334",
+   "calibre": "3235",
+   "movementMaker": "Rolex",
+   "type": "Automatic, date",
+   "status": "confirmed",
+   "facts": {
+    "power_reserve": {
+     "v": "approx. 70 h",
+     "s": "confirmed",
+     "src": [
+      "rolex_126334"
+     ]
+    },
+    "water": {
+     "v": "100 m",
+     "s": "confirmed",
+     "src": [
+      "rolex_126334"
+     ]
+    },
+    "rate": {
+     "v": "-2/+2 s/day after casing",
+     "s": "confirmed",
+     "src": [
+      "rolex_126334"
+     ]
+    }
+   },
+   "playable": false
+  },
+  {
+   "maker": "Rolex",
+   "model": "GMT-Master II",
+   "reference": "126710GRNR",
+   "calibre": "3285",
+   "movementMaker": "Rolex",
+   "type": "Automatic, GMT",
+   "status": "confirmed",
+   "facts": {
+    "power_reserve": {
+     "v": "approx. 70 h",
+     "s": "confirmed",
+     "src": [
+      "rolex_news_gmt"
+     ]
+    },
+    "water": {
+     "v": "100 m",
+     "s": "confirmed",
+     "src": [
+      "rolex_126710"
+     ]
+    }
+   },
+   "playable": false
+  },
+  {
+   "maker": "Rolex",
+   "model": "Cosmograph Daytona",
+   "reference": "126500LN",
+   "calibre": "4131",
+   "movementMaker": "Rolex",
+   "type": "Automatic chronograph",
+   "status": "confirmed",
+   "facts": {
+    "power_reserve": {
+     "v": "approx. 72 h",
+     "s": "confirmed",
+     "src": [
+      "rolex_126500"
+     ]
+    },
+    "water": {
+     "v": "100 m",
+     "s": "confirmed",
+     "src": [
+      "rolex_126500"
+     ]
+    }
+   },
+   "playable": false
+  },
+  {
+   "maker": "Seiko",
+   "model": "Seiko 5 Sports",
+   "reference": "SRPD55",
+   "calibre": "4R36",
+   "movementMaker": "Seiko",
+   "type": "Automatic with manual winding, day-date",
+   "status": "confirmed",
+   "facts": {
+    "power_reserve": {
+     "v": "approx. 41 h",
+     "s": "confirmed",
+     "src": [
+      "seiko_srpd55"
+     ]
+    },
+    "jewels": {
+     "v": 24,
+     "s": "confirmed",
+     "src": [
+      "seiko_srpd55"
+     ]
+    },
+    "water": {
+     "v": "10 bar",
+     "s": "confirmed",
+     "src": [
+      "seiko_srpd55_me"
+     ]
+    }
+   },
+   "playable": false
+  },
+  {
+   "maker": "Seiko",
+   "model": "Presage",
+   "reference": "SRPB41J1",
+   "calibre": "4R35",
+   "movementMaker": "Seiko",
+   "type": "Automatic with manual winding, date",
+   "status": "confirmed",
+   "facts": {
+    "power_reserve": {
+     "v": "approx. 41 h",
+     "s": "confirmed",
+     "src": [
+      "seiko_srpb41"
+     ]
+    },
+    "jewels": {
+     "v": 23,
+     "s": "confirmed",
+     "src": [
+      "seiko_srpb41"
+     ]
+    },
+    "frequency": {
+     "v": "21,600 vph",
+     "s": "confirmed",
+     "src": [
+      "seiko_srpb41"
+     ]
+    },
+    "water": {
+     "v": "5 bar",
+     "s": "confirmed",
+     "src": [
+      "seiko_srpb41"
+     ]
+    }
+   },
+   "playable": false
+  },
+  {
+   "maker": "Seiko",
+   "model": "Prospex",
+   "reference": "SPB143J1",
+   "calibre": "6R35",
+   "movementMaker": "Seiko",
+   "type": "Automatic with manual winding",
+   "status": "confirmed",
+   "facts": {
+    "power_reserve": {
+     "v": "approx. 70 h",
+     "s": "confirmed",
+     "src": [
+      "seiko_spb143"
+     ]
+    },
+    "jewels": {
+     "v": 24,
+     "s": "confirmed",
+     "src": [
+      "seiko_spb143"
+     ]
+    },
+    "rate": {
+     "v": "+25 to -15 s/day",
+     "s": "confirmed",
+     "src": [
+      "seiko_spb143"
+     ]
+    },
+    "water": {
+     "v": "200 m diver's",
+     "s": "confirmed",
+     "src": [
+      "seiko_spb143_ph"
+     ]
+    }
+   },
+   "playable": false
+  },
+  {
+   "maker": "Seiko",
+   "model": "Prospex Solar",
+   "reference": "SNE573",
+   "calibre": "V147",
+   "movementMaker": "Seiko",
+   "type": "Solar quartz",
+   "status": "confirmed",
+   "facts": {
+    "power_reserve": {
+     "v": "approx. 10 months",
+     "s": "confirmed",
+     "src": [
+      "seiko_sne573"
+     ]
+    },
+    "rate": {
+     "v": "+/-15 s/month",
+     "s": "confirmed",
+     "src": [
+      "seiko_sne573"
+     ]
+    },
+    "water": {
+     "v": "200 m diver's",
+     "s": "confirmed",
+     "src": [
+      "seiko_sne573"
+     ]
+    }
+   },
+   "playable": false
+  },
+  {
+   "maker": "Omega",
+   "model": "Speedmaster Moonwatch",
+   "reference": "310.30.42.50.01.001",
+   "calibre": "3861",
+   "movementMaker": "Omega",
+   "type": "Manual-winding chronograph, Co-Axial",
+   "status": "confirmed",
+   "facts": {
+    "certification": {
+     "v": "Master Chronometer (METAS)",
+     "s": "confirmed",
+     "src": [
+      "omega_3861"
+     ]
+    },
+    "power_reserve": {
+     "v": "50 h",
+     "s": "partial",
+     "src": [
+      "wb_3861"
+     ]
+    },
+    "water": {
+     "v": "5 bar",
+     "s": "partial",
+     "src": [
+      "wb_3861"
+     ]
+    }
+   },
+   "playable": false
+  },
+  {
+   "maker": "Omega",
+   "model": "Seamaster Diver 300M",
+   "reference": "210.30.42.20.01.001",
+   "calibre": "8800",
+   "movementMaker": "Omega",
+   "type": "Automatic, Co-Axial",
+   "status": "confirmed",
+   "facts": {
+    "certification": {
+     "v": "Master Chronometer (METAS)",
+     "s": "confirmed",
+     "src": [
+      "omega_8800"
+     ]
+    },
+    "water": {
+     "v": "Not read for this exact reference",
+     "s": "unverified",
+     "src": []
+    }
+   },
+   "playable": false
+  },
+  {
+   "maker": "Omega",
+   "model": "Speedmaster Calibre 321",
+   "reference": "311.30.40.30.01.001",
+   "calibre": "321",
+   "movementMaker": "Omega",
+   "type": "Manual-winding column-wheel chronograph",
+   "status": "confirmed",
+   "facts": {
+    "power_reserve": {
+     "v": "55 h",
+     "s": "confirmed",
+     "src": [
+      "omega_321"
+     ]
+    },
+    "water": {
+     "v": "5 bar",
+     "s": "confirmed",
+     "src": [
+      "omega_321"
+     ]
+    }
+   },
+   "playable": false
+  },
+  {
+   "maker": "Omega",
+   "model": "Constellation 28 mm",
+   "reference": "131.10.28.60.02.001",
+   "calibre": "4061",
+   "movementMaker": "Omega",
+   "type": "Quartz analogue",
+   "status": "confirmed",
+   "facts": {
+    "battery_life": {
+     "v": "48 months",
+     "s": "confirmed",
+     "src": [
+      "omega_4061"
+     ]
+    },
+    "water": {
+     "v": "3 bar",
+     "s": "confirmed",
+     "src": [
+      "omega_4061"
+     ]
+    }
+   },
+   "playable": false
+  },
+  {
+   "maker": "Audemars Piguet",
+   "model": "Royal Oak Selfwinding",
+   "reference": "15510ST.OO.1320ST.06",
+   "calibre": "4302",
+   "movementMaker": "Audemars Piguet",
+   "type": "Automatic",
+   "status": "confirmed",
+   "facts": {
+    "power_reserve": {
+     "v": "70 h",
+     "s": "confirmed",
+     "src": [
+      "ap_15510"
+     ]
+    },
+    "jewels": {
+     "v": 32,
+     "s": "confirmed",
+     "src": [
+      "ap_15510"
+     ]
+    },
+    "frequency": {
+     "v": "28,800 vph",
+     "s": "confirmed",
+     "src": [
+      "ap_15510"
+     ]
+    },
+    "diameter": {
+     "v": "32 mm",
+     "s": "confirmed",
+     "src": [
+      "ap_15510"
+     ]
+    },
+    "thickness": {
+     "v": "4.9 mm",
+     "s": "confirmed",
+     "src": [
+      "ap_15510"
+     ]
+    }
+   },
+   "playable": false
+  },
+  {
+   "maker": "Audemars Piguet",
+   "model": "Royal Oak \"Jumbo\" Extra-Thin",
+   "reference": "16202ST.OO.1240ST.02",
+   "calibre": "7121",
+   "movementMaker": "Audemars Piguet",
+   "type": "Automatic",
+   "status": "confirmed",
+   "facts": {
+    "power_reserve": {
+     "v": "52 h",
+     "s": "confirmed",
+     "src": [
+      "ap_16202"
+     ],
+     "note": "AP's heritage site says 55 h."
+    },
+    "jewels": {
+     "v": 33,
+     "s": "confirmed",
+     "src": [
+      "ap_16202"
+     ]
+    },
+    "frequency": {
+     "v": "28,800 vph",
+     "s": "confirmed",
+     "src": [
+      "ap_16202"
+     ]
+    },
+    "water": {
+     "v": "50 m",
+     "s": "confirmed",
+     "src": [
+      "ap_16202"
+     ]
+    }
+   },
+   "playable": false
+  },
+  {
+   "maker": "Audemars Piguet",
+   "model": "Royal Oak Selfwinding Chronograph",
+   "reference": "26240ST.OO.1320ST.06",
+   "calibre": "4401",
+   "movementMaker": "Audemars Piguet",
+   "type": "Automatic chronograph",
+   "status": "partial",
+   "facts": {
+    "water": {
+     "v": "50 m",
+     "s": "confirmed",
+     "src": [
+      "ap_26240"
+     ]
+    }
+   },
+   "playable": false
+  }
+ ]
+}

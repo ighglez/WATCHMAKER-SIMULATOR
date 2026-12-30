@@ -1,0 +1,439 @@
+{
+ "id": "tissot_t119",
+ "maker": "Tissot",
+ "model": "Heritage Petite Seconde",
+ "reference": "T119.405.16.037.00",
+ "movement": "eta_6498_1",
+ "category": "partially-documented",
+ "facts": {
+  "calibre": {
+   "v": "ETA 6498-1",
+   "s": "partial",
+   "src": [
+    "monochrome",
+    "sjx"
+   ]
+  },
+  "diameter": {
+   "v": 42,
+   "s": "partial",
+   "src": [
+    "monochrome"
+   ],
+   "unit": "mm"
+  },
+  "thickness": {
+   "v": 11.35,
+   "s": "partial",
+   "src": [
+    "monochrome"
+   ],
+   "unit": "mm",
+   "note": "Another listing gives 11.40 mm."
+  },
+  "case_material": {
+   "v": "316L stainless steel, brushed and polished",
+   "s": "partial",
+   "src": [
+    "monochrome"
+   ]
+  },
+  "crystal": {
+   "v": "Domed sapphire with anti-reflective coating; sapphire case back",
+   "s": "partial",
+   "src": [
+    "monochrome"
+   ]
+  },
+  "water_resistance_bar": {
+   "v": 5,
+   "s": "partial",
+   "src": [
+    "watchmaxx",
+    "monochrome"
+   ],
+   "unit": "bar",
+   "note": "5 bar / 50 m from retail listings. No Tissot page was read."
+  },
+  "caseback": {
+   "v": null,
+   "s": "unverified",
+   "src": [],
+   "note": "No source describes how the case back is fixed. The simulation uses a generic screw-down back."
+  },
+  "lug_width": {
+   "v": null,
+   "s": "unverified",
+   "src": [],
+   "note": "One excerpt gives a 20 mm figure labelled lug-to-lug, which is implausible for a 42 mm case."
+  },
+  "pressure_procedure": {
+   "v": null,
+   "s": "unverified",
+   "src": []
+  },
+  "production": {
+   "v": "Introduced 2018",
+   "s": "partial",
+   "src": [
+    "sjx"
+   ]
+  },
+  "market_price_usd": {
+   "v": 378,
+   "s": "partial",
+   "src": [
+    "watchcharts"
+   ],
+   "unit": "USD",
+   "note": "Pre-owned estimate, July 2026. It anchors in-game prices."
+  }
+ },
+ "note": {
+  "en": "Case construction is an educational approximation. It is not Tissot geometry.",
+  "es": "La construcción de la caja es una aproximación educativa. No es geometría de Tissot."
+ },
+ "parts": [
+  {
+   "id": "case_middle",
+   "name": {
+    "en": "Case with crystal",
+    "es": "Caja con cristal"
+   },
+   "no": null,
+   "noStatus": "unverified",
+   "noSrc": [],
+   "side": "base",
+   "needs": [],
+   "needsStatus": "approximation",
+   "tool": "holder",
+   "fn": {
+    "en": "Holds and protects the movement.",
+    "es": "Aloja y protege el movimiento."
+   },
+   "screws": [],
+   "price": 0,
+   "clean": "machine",
+   "lube": [],
+   "fixed": true,
+   "hard": []
+  },
+  {
+   "id": "dial",
+   "name": {
+    "en": "Dial",
+    "es": "Esfera"
+   },
+   "no": null,
+   "noStatus": "unverified",
+   "noSrc": [],
+   "side": "dial",
+   "needs": [
+    "hour_wheel",
+    "main_plate",
+    "setting_jumper"
+   ],
+   "needsStatus": "approximation",
+   "tool": "tweezers",
+   "fn": {
+    "en": "Held by feet clamped at the edge of the movement. Handle only by its rim.",
+    "es": "Sujeta por patas en el borde del movimiento. Cógela solo por el canto."
+   },
+   "screws": [
+    {
+     "id": "dial_screw",
+     "n": 2,
+     "code": null,
+     "driver": 1.2,
+     "thread": "right",
+     "s": "approximation",
+     "src": []
+    }
+   ],
+   "price": 85,
+   "clean": "none",
+   "lube": [],
+   "hard": [
+    "main_plate"
+   ]
+  },
+  {
+   "id": "hour_hand",
+   "name": {
+    "en": "Hour hand",
+    "es": "Aguja horaria"
+   },
+   "no": null,
+   "noStatus": "unverified",
+   "noSrc": [],
+   "side": "dial",
+   "needs": [
+    "dial",
+    "hour_wheel"
+   ],
+   "needsStatus": "approximation",
+   "tool": "hand_tool",
+   "fn": {
+    "en": "Pressed on the hour wheel.",
+    "es": "A presión sobre la rueda de horas."
+   },
+   "screws": [],
+   "price": 12,
+   "clean": "none",
+   "lube": [],
+   "hand": true,
+   "hard": [
+    "hour_wheel"
+   ]
+  },
+  {
+   "id": "minute_hand",
+   "name": {
+    "en": "Minute hand",
+    "es": "Minutero"
+   },
+   "no": null,
+   "noStatus": "unverified",
+   "noSrc": [],
+   "side": "dial",
+   "needs": [
+    "cannon_pinion",
+    "hour_hand"
+   ],
+   "needsStatus": "approximation",
+   "tool": "hand_tool",
+   "fn": {
+    "en": "Pressed on the cannon pinion. It must clear the hour hand.",
+    "es": "A presión sobre el piñón de minutos. Debe librar la aguja horaria."
+   },
+   "screws": [],
+   "price": 12,
+   "clean": "none",
+   "lube": [],
+   "hand": true,
+   "hard": [
+    "cannon_pinion"
+   ]
+  },
+  {
+   "id": "seconds_hand",
+   "name": {
+    "en": "Small seconds hand",
+    "es": "Segundero pequeño"
+   },
+   "no": null,
+   "noStatus": "unverified",
+   "noSrc": [],
+   "side": "dial",
+   "needs": [
+    "dial",
+    "fourth_wheel",
+    "train_bridge"
+   ],
+   "needsStatus": "approximation",
+   "tool": "hand_tool",
+   "fn": {
+    "en": "Pressed on the long fourth-wheel pivot at 6 o'clock.",
+    "es": "A presión sobre el pivote largo de la rueda de segundos, a las 6."
+   },
+   "screws": [],
+   "price": 10,
+   "clean": "none",
+   "lube": [],
+   "hand": true,
+   "hard": [
+    "fourth_wheel",
+    "train_bridge"
+   ]
+  },
+  {
+   "id": "movement_in_case",
+   "name": {
+    "en": "Movement in case",
+    "es": "Movimiento en caja"
+   },
+   "no": null,
+   "noStatus": "unverified",
+   "noSrc": [],
+   "side": "case",
+   "needs": [
+    "balance",
+    "crown_wheel",
+    "main_plate",
+    "minute_hand",
+    "ratchet_wheel",
+    "seconds_hand"
+   ],
+   "needsStatus": "approximation",
+   "tool": "tweezers",
+   "fn": {
+    "en": "The complete movement, dial and hands, held by case clamps.",
+    "es": "El movimiento completo con esfera y agujas, sujeto por bridas."
+   },
+   "screws": [
+    {
+     "id": "clamp_screw",
+     "n": 2,
+     "code": null,
+     "driver": 1.6,
+     "thread": "right",
+     "s": "approximation",
+     "src": []
+    }
+   ],
+   "price": 0,
+   "clean": "none",
+   "lube": [],
+   "virtual": true,
+   "hard": [
+    "main_plate"
+   ]
+  },
+  {
+   "id": "stem_crown",
+   "name": {
+    "en": "Stem and crown",
+    "es": "Tija y corona"
+   },
+   "no": "401",
+   "noStatus": "confirmed",
+   "noSrc": [
+    "eta_ct_05"
+   ],
+   "side": "case",
+   "needs": [
+    "movement_in_case",
+    "setting_lever"
+   ],
+   "needsStatus": "partial",
+   "tool": "tweezers",
+   "fn": {
+    "en": "Winds the watch and sets the hands. Released by easing the setting lever screw by two turns at most.",
+    "es": "Da cuerda y pone en hora. Se libera aflojando el tornillo del tirete dos vueltas como máximo."
+   },
+   "screws": [],
+   "price": 22,
+   "clean": "machine",
+   "lube": [],
+   "needsSrc": [
+    "eta_ct_05"
+   ],
+   "hard": [
+    "movement_in_case",
+    "setting_lever"
+   ]
+  },
+  {
+   "id": "crown_gasket",
+   "name": {
+    "en": "Crown gasket",
+    "es": "Junta de corona"
+   },
+   "no": null,
+   "noStatus": "unverified",
+   "noSrc": [],
+   "side": "case",
+   "needs": [],
+   "needsStatus": "approximation",
+   "tool": "tweezers",
+   "fn": {
+    "en": "Seals the crown against its tube.",
+    "es": "Sella la corona contra su tubo."
+   },
+   "screws": [],
+   "price": 4,
+   "clean": "none",
+   "lube": [],
+   "seal": true,
+   "on": "stem_crown",
+   "hard": []
+  },
+  {
+   "id": "caseback_gasket",
+   "name": {
+    "en": "Case back gasket",
+    "es": "Junta de fondo"
+   },
+   "no": null,
+   "noStatus": "unverified",
+   "noSrc": [],
+   "side": "case",
+   "needs": [
+    "movement_in_case"
+   ],
+   "needsStatus": "approximation",
+   "tool": "tweezers",
+   "fn": {
+    "en": "Seals the back. A hard or flattened gasket leaks.",
+    "es": "Sella el fondo. Una junta dura o aplastada pierde."
+   },
+   "screws": [],
+   "price": 4,
+   "clean": "none",
+   "lube": [],
+   "seal": true,
+   "hard": []
+  },
+  {
+   "id": "caseback",
+   "name": {
+    "en": "Case back",
+    "es": "Fondo"
+   },
+   "no": null,
+   "noStatus": "unverified",
+   "noSrc": [],
+   "side": "case",
+   "needs": [
+    "caseback_gasket",
+    "movement_in_case",
+    "stem_crown"
+   ],
+   "needsStatus": "approximation",
+   "tool": "case_wrench",
+   "fn": {
+    "en": "Closes the case. Sapphire window over the movement.",
+    "es": "Cierra la caja. Ventana de zafiro sobre el movimiento."
+   },
+   "screws": [
+    {
+     "id": "caseback_thread",
+     "n": 1,
+     "code": null,
+     "driver": 0,
+     "thread": "right",
+     "s": "approximation",
+     "src": []
+    }
+   ],
+   "price": 40,
+   "clean": "machine",
+   "lube": [],
+   "torque": true,
+   "hard": []
+  },
+  {
+   "id": "strap",
+   "name": {
+    "en": "Strap",
+    "es": "Correa"
+   },
+   "no": null,
+   "noStatus": "unverified",
+   "noSrc": [],
+   "side": "case",
+   "needs": [],
+   "needsStatus": "approximation",
+   "tool": "springbar_tool",
+   "fn": {
+    "en": "Leather strap on spring bars. Shield the lugs from scratches.",
+    "es": "Correa de piel con pasadores. Protege las asas de arañazos."
+   },
+   "screws": [],
+   "price": 35,
+   "clean": "none",
+   "lube": [],
+   "hard": []
+  }
+ ]
+}

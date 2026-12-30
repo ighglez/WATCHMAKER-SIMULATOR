@@ -1,0 +1,47 @@
+[
+ {
+  "item": "ETA 6498-1 lubrication diagram (locations and quantities)",
+  "impact": "Lubrication points are approximations; dose windows are invented for play",
+  "needed": "ETA CT 6498-1, full PDF"
+ },
+ {
+  "item": "ETA 6498-1 assembly order pages",
+  "impact": "Order comes from walkthrough excerpts plus mechanical necessity",
+  "needed": "ETA CT 6498-1, full PDF"
+ },
+ {
+  "item": "ETA rate, amplitude and positional tolerances",
+  "impact": "QC uses a hobbyist reference range",
+  "needed": "ETA CT 6498-1, full PDF"
+ },
+ {
+  "item": "ETA 6498-1 train tooth counts and mainspring data",
+  "impact": "Train is an approximation",
+  "needed": "Manufacturer drawing or a measured movement"
+ },
+ {
+  "item": "Exact 6498-1 part geometry",
+  "impact": "All 3D parts are educational approximations",
+  "needed": "Licensed CAD or measured movement"
+ },
+ {
+  "item": "Screw torque and thread dimensions",
+  "impact": "Torque scale is a unitless game value",
+  "needed": "Manufacturer data"
+ },
+ {
+  "item": "Tissot T119 case construction, gaskets and pressure procedure",
+  "impact": "Case back, clamps, gaskets and leak model are generic",
+  "needed": "Tissot service documentation"
+ },
+ {
+  "item": "Seiko 4R35/4R36 technical guide",
+  "impact": "Second playable movement cannot start",
+  "needed": "Seiko technical guide PDF"
+ },
+ {
+  "item": "Fourth Audemars Piguet reference",
+  "impact": "Catalogue quota of four not met",
+  "needed": "Official AP page for one more reference"
+ }
+]

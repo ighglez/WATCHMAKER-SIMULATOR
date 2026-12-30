@@ -1,0 +1,425 @@
+{
+ "note": "Every source was read as a search-engine excerpt. The build environment blocks these hosts, so no PDF or page was opened in full, and page numbers could not be recorded.",
+ "sources": [
+  {
+   "id": "eta_ct_05",
+   "title": "ETA Technical Communication CT 6498-1, FDE 482382 05",
+   "url": "https://horotec.ch/medias/article/documents/6902e5202fcc9_TECH_ETA.6498-1.pdf",
+   "publisher": "ETA SA (copy hosted by Horotec)",
+   "official": true,
+   "revision": "05, 16.09.2010",
+   "access": "search-excerpt",
+   "accessed": "2026-12-30"
+  },
+  {
+   "id": "eta_ct_esi",
+   "title": "ETA Technical Communication CT 6498-1, ESI 482403 05",
+   "url": "https://portal.eta.ch/en/technicaldocuments/index/pdf/id/1915/",
+   "publisher": "ETA SA",
+   "official": true,
+   "revision": "ESI 482403 05 (2014)",
+   "access": "search-excerpt",
+   "accessed": "2026-12-30"
+  },
+  {
+   "id": "eta_ct_shop",
+   "title": "ETA Technical Communication CT 6498-1 (FDE), current portal copy",
+   "url": "https://shopb2b.eta.ch/technicaldocuments/index/pdf/id/1914/",
+   "publisher": "ETA SA",
+   "official": true,
+   "revision": "Revisions 06 (2015) to 06.05.2025 seen in excerpts; exact portal revision not confirmed",
+   "access": "search-excerpt",
+   "accessed": "2026-12-30"
+  },
+  {
+   "id": "eta_ct_watchguy",
+   "title": "ETA Technical Communication CT 6498-1 (hosted copy)",
+   "url": "https://watchguy.co.uk/tmp/ETA_6498-1.pdf",
+   "publisher": "ETA SA (third-party copy)",
+   "official": true,
+   "revision": null,
+   "access": "search-excerpt",
+   "accessed": "2026-12-30"
+  },
+  {
+   "id": "eta_product",
+   "title": "ETA Mecaline 6498-1 Unitas product page",
+   "url": "https://www.eta.ch/en/our-products/mechanical-movements/mecaline/eta-mecaline-6498-1-unitas-unavailable",
+   "publisher": "ETA SA",
+   "official": true,
+   "revision": null,
+   "access": "search-excerpt",
+   "accessed": "2026-12-30"
+  },
+  {
+   "id": "emmywatch",
+   "title": "ETA 6498-1 movement and parts listing",
+   "url": "https://www.emmywatch.com/db/movement/eta--6498-1/",
+   "publisher": "EmmyWatch",
+   "official": false,
+   "revision": null,
+   "access": "search-excerpt",
+   "accessed": "2026-12-30"
+  },
+  {
+   "id": "calibercorner",
+   "title": "ETA/Unitas Caliber 6498-1",
+   "url": "https://calibercorner.com/eta-caliber-6498-1/",
+   "publisher": "Caliber Corner",
+   "official": false,
+   "revision": null,
+   "access": "search-excerpt",
+   "accessed": "2026-12-30"
+  },
+  {
+   "id": "ranfft",
+   "title": "ETA 6498-1 caliber information",
+   "url": "https://ranfft.org/caliber/4258-ETA-6498-1",
+   "publisher": "Ranfft DB",
+   "official": false,
+   "revision": null,
+   "access": "search-excerpt",
+   "accessed": "2026-12-30"
+  },
+  {
+   "id": "wrt_build",
+   "title": "Building an ETA 6498 watch (walkthrough)",
+   "url": "https://www.watchrepairtalk.com/topic/2651-building-an-eta-6498-watch/",
+   "publisher": "Watch Repair Talk",
+   "official": false,
+   "revision": null,
+   "access": "search-excerpt",
+   "accessed": "2026-12-30"
+  },
+  {
+   "id": "wus_assembly",
+   "title": "Need help with 6498 assembly",
+   "url": "https://www.watchuseek.com/threads/need-help-with-6498-assembly.4562009/",
+   "publisher": "WatchUSeek",
+   "official": false,
+   "revision": null,
+   "access": "search-excerpt",
+   "accessed": "2026-12-30"
+  },
+  {
+   "id": "atlas",
+   "title": "6497-1 reconstruction with train tooth counts",
+   "url": "https://github.com/chelslava/movement-atlas/pull/19",
+   "publisher": "movement-atlas (community)",
+   "official": false,
+   "revision": null,
+   "access": "search-excerpt",
+   "accessed": "2026-12-30"
+  },
+  {
+   "id": "monochrome",
+   "title": "Tissot Heritage Petite Seconde review",
+   "url": "https://monochrome-watches.com/tissot-heritage-petite-seconde-value-proposition-review-price/",
+   "publisher": "Monochrome Watches",
+   "official": false,
+   "revision": null,
+   "access": "search-excerpt",
+   "accessed": "2026-12-30"
+  },
+  {
+   "id": "watchmaxx",
+   "title": "Tissot T119.405.16.037.00 listing",
+   "url": "https://www.watchmaxx.com/tissot-watch-t119-405-16-037-00",
+   "publisher": "WatchMaxx",
+   "official": false,
+   "revision": null,
+   "access": "search-excerpt",
+   "accessed": "2026-12-30"
+  },
+  {
+   "id": "watchcharts",
+   "title": "Tissot Heritage Petite Seconde 42 market data",
+   "url": "https://watchcharts.com/watch_model/14066-tissot-heritage-petite-seconde-42-t119-405-16-037-00/overview",
+   "publisher": "WatchCharts",
+   "official": false,
+   "revision": null,
+   "access": "search-excerpt",
+   "accessed": "2026-12-30"
+  },
+  {
+   "id": "sjx",
+   "title": "Hands-on: Tissot Heritage Petite Second",
+   "url": "https://watchesbysjx.com/2018/09/tissot-heritage-petite-second-review.html",
+   "publisher": "SJX Watches",
+   "official": false,
+   "revision": null,
+   "access": "search-excerpt",
+   "accessed": "2026-12-30"
+  },
+  {
+   "id": "rolex_124060",
+   "title": "Submariner m124060-0001",
+   "url": "https://www.rolex.com/en-us/watches/submariner/m124060-0001",
+   "publisher": "Rolex",
+   "official": true,
+   "revision": null,
+   "access": "search-excerpt",
+   "accessed": "2026-12-30"
+  },
+  {
+   "id": "rolex_126334",
+   "title": "Datejust 41 m126334-0001",
+   "url": "https://www.rolex.com/en-us/watches/datejust/m126334-0001",
+   "publisher": "Rolex",
+   "official": true,
+   "revision": null,
+   "access": "search-excerpt",
+   "accessed": "2026-12-30"
+  },
+  {
+   "id": "rolex_126710",
+   "title": "GMT-Master II m126710grnr-0003",
+   "url": "https://www.rolex.com/en-us/watches/gmt-master-ii/m126710grnr-0003",
+   "publisher": "Rolex",
+   "official": true,
+   "revision": null,
+   "access": "search-excerpt",
+   "accessed": "2026-12-30"
+  },
+  {
+   "id": "rolex_126500",
+   "title": "Cosmograph Daytona m126500ln-0001",
+   "url": "https://www.rolex.com/en-us/watches/cosmograph-daytona/m126500ln-0001",
+   "publisher": "Rolex",
+   "official": true,
+   "revision": null,
+   "access": "search-excerpt",
+   "accessed": "2026-12-30"
+  },
+  {
+   "id": "rolex_news_gmt",
+   "title": "The Rolex GMT-Master II models",
+   "url": "https://newsroom.rolex.com/watches/oyster-collection/gmt-master-ii",
+   "publisher": "Rolex",
+   "official": true,
+   "revision": null,
+   "access": "search-excerpt",
+   "accessed": "2026-12-30"
+  },
+  {
+   "id": "tissot_prx80",
+   "title": "PRX Powermatic 80 T137.407.11.041.00",
+   "url": "https://www.tissotwatches.com/en-us/t1374071104100.html",
+   "publisher": "Tissot",
+   "official": true,
+   "revision": null,
+   "access": "search-excerpt",
+   "accessed": "2026-12-30"
+  },
+  {
+   "id": "wb_prx80",
+   "title": "Tissot T137.407.11.041.00",
+   "url": "https://watchbase.com/tissot/x/t137-407-11-041-00",
+   "publisher": "WatchBase",
+   "official": false,
+   "revision": null,
+   "access": "search-excerpt",
+   "accessed": "2026-12-30"
+  },
+  {
+   "id": "wp_prx80",
+   "title": "Tissot PRX Powermatic 80 T137.407.11.041.00",
+   "url": "https://www.thewatchpages.com/watches/tissot-prx-powermatic-80-t1374071104100",
+   "publisher": "The Watch Pages",
+   "official": false,
+   "revision": null,
+   "access": "search-excerpt",
+   "accessed": "2026-12-30"
+  },
+  {
+   "id": "tissot_prxq",
+   "title": "PRX 40mm T137.410.11.041.00",
+   "url": "https://www.tissotwatches.com/en-za/T1374101104100.html",
+   "publisher": "Tissot",
+   "official": true,
+   "revision": null,
+   "access": "search-excerpt",
+   "accessed": "2026-12-30"
+  },
+  {
+   "id": "uhrenpark",
+   "title": "Tissot PRX T137.410.11.041.00 listing",
+   "url": "https://www.uhren-park.de/product_info.php/language/en/info/p23945_TISSOT--PRX--T137-410-11-041-00.html",
+   "publisher": "Uhren-Park",
+   "official": false,
+   "revision": null,
+   "access": "search-excerpt",
+   "accessed": "2026-12-30"
+  },
+  {
+   "id": "tissot_sea",
+   "title": "Seastar 1000 Powermatic 80 T120.407.11.041.03",
+   "url": "https://tissotwatches.com/en-us/T1204071104103.html",
+   "publisher": "Tissot",
+   "official": true,
+   "revision": null,
+   "access": "search-excerpt",
+   "accessed": "2026-12-30"
+  },
+  {
+   "id": "wb_squelette",
+   "title": "T-Complication Squelette T070.405.16.411.00",
+   "url": "https://watchbase.com/tissot/t-classic/t070-405-16-411-00",
+   "publisher": "WatchBase",
+   "official": false,
+   "revision": null,
+   "access": "search-excerpt",
+   "accessed": "2026-12-30"
+  },
+  {
+   "id": "tissot_squelette",
+   "title": "T-Complication Squelette T070.405.16.411.00",
+   "url": "https://www.tissotwatches.com/en-us/T0704051641100.html",
+   "publisher": "Tissot",
+   "official": true,
+   "revision": null,
+   "access": "search-excerpt",
+   "accessed": "2026-12-30"
+  },
+  {
+   "id": "seiko_srpd55",
+   "title": "Seiko 5 Sports SRPD55",
+   "url": "https://www.seikowatches.com/us-en/products/5sports/SRPD55",
+   "publisher": "Seiko",
+   "official": true,
+   "revision": null,
+   "access": "search-excerpt",
+   "accessed": "2026-12-30"
+  },
+  {
+   "id": "seiko_srpd55_me",
+   "title": "Seiko 5 Sports SRPD55 (Middle East page)",
+   "url": "https://www.seikowatches.com/middleeast-en/products/5sports/srpd55",
+   "publisher": "Seiko",
+   "official": true,
+   "revision": null,
+   "access": "search-excerpt",
+   "accessed": "2026-12-30"
+  },
+  {
+   "id": "seiko_srpb41",
+   "title": "Presage SRPB41J1",
+   "url": "https://www.seikowatches.com/us-en/products/presage/srpb41j1",
+   "publisher": "Seiko",
+   "official": true,
+   "revision": null,
+   "access": "search-excerpt",
+   "accessed": "2026-12-30"
+  },
+  {
+   "id": "seiko_spb143",
+   "title": "Prospex SPB143J1",
+   "url": "https://www.seikowatches.com/au-en/products/prospex/spb143j1",
+   "publisher": "Seiko",
+   "official": true,
+   "revision": null,
+   "access": "search-excerpt",
+   "accessed": "2026-12-30"
+  },
+  {
+   "id": "seiko_spb143_ph",
+   "title": "Prospex SPB143J1 (Philippines page)",
+   "url": "https://www.seikowatches.com/ph-en/products/prospex/SPB143J1",
+   "publisher": "Seiko",
+   "official": true,
+   "revision": null,
+   "access": "search-excerpt",
+   "accessed": "2026-12-30"
+  },
+  {
+   "id": "seiko_sne573",
+   "title": "Prospex SNE573",
+   "url": "https://www-sc.seikowatches.com/us-en/products/prospex/sne573",
+   "publisher": "Seiko",
+   "official": true,
+   "revision": null,
+   "access": "search-excerpt",
+   "accessed": "2026-12-30"
+  },
+  {
+   "id": "omega_3861",
+   "title": "Speedmaster Moonwatch 310.30.42.50.01.001 product sheet",
+   "url": "https://www.omegawatches.com/media/pdf/watches/product-sheet/dk/en-gb/31030425001001-en-gb.pdf",
+   "publisher": "Omega",
+   "official": true,
+   "revision": null,
+   "access": "search-excerpt",
+   "accessed": "2026-12-30"
+  },
+  {
+   "id": "wb_3861",
+   "title": "Omega 310.30.42.50.01.001",
+   "url": "https://watchbase.com/omega/speedmaster/310-30-42-50-01-001",
+   "publisher": "WatchBase",
+   "official": false,
+   "revision": null,
+   "access": "search-excerpt",
+   "accessed": "2026-12-30"
+  },
+  {
+   "id": "omega_8800",
+   "title": "Seamaster Diver 300M 210.30.42.20.01.001 product sheet",
+   "url": "https://www.omegawatches.com/media/pdf/watches/product-sheet/se/en-gb/21030422001001-en-gb.pdf",
+   "publisher": "Omega",
+   "official": true,
+   "revision": null,
+   "access": "search-excerpt",
+   "accessed": "2026-12-30"
+  },
+  {
+   "id": "omega_321",
+   "title": "Speedmaster Calibre 321 311.30.40.30.01.001",
+   "url": "https://www.omegawatches.com/en-us/watch-omega-speedmaster-calibre-321-chronograph-39-7-mm-31130403001001",
+   "publisher": "Omega",
+   "official": true,
+   "revision": null,
+   "access": "search-excerpt",
+   "accessed": "2026-12-30"
+  },
+  {
+   "id": "omega_4061",
+   "title": "Constellation 28 mm 131.10.28.60.02.001",
+   "url": "https://www.omegawatches.com/en-us/watch-omega-constellation-quartz-28-mm-13110286002001",
+   "publisher": "Omega",
+   "official": true,
+   "revision": null,
+   "access": "search-excerpt",
+   "accessed": "2026-12-30"
+  },
+  {
+   "id": "ap_16202",
+   "title": "Royal Oak \"Jumbo\" 16202ST.OO.1240ST.02",
+   "url": "https://www.audemarspiguet.com/us/en/watch-collection/royal-oak/16202ST.OO.1240ST.02",
+   "publisher": "Audemars Piguet",
+   "official": true,
+   "revision": null,
+   "access": "search-excerpt",
+   "accessed": "2026-12-30"
+  },
+  {
+   "id": "ap_15510",
+   "title": "Royal Oak Selfwinding 15510ST.OO.1320ST.06",
+   "url": "https://www.audemarspiguet.com/en/watch-collection/royal-oak/15510ST.OO.1320ST.06",
+   "publisher": "Audemars Piguet",
+   "official": true,
+   "revision": null,
+   "access": "search-excerpt",
+   "accessed": "2026-12-30"
+  },
+  {
+   "id": "ap_26240",
+   "title": "Royal Oak Chronograph 26240ST.OO.1320ST.06",
+   "url": "https://www.audemarspiguet.com/com/en/watch-collection/royal-oak/26240ST.OO.1320ST.06.html",
+   "publisher": "Audemars Piguet",
+   "official": true,
+   "revision": null,
+   "access": "search-excerpt",
+   "accessed": "2026-12-30"
+  }
+ ]
+}
