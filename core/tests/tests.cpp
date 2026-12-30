@@ -36,7 +36,7 @@ static bool follow(Session& s, const std::function<bool(const json&)>& stop, boo
         else if (st == "install") r = D(s, "install", {{"part", part}, {"tool", h["tool"]}, {"offset", 0.1}});
         else if (st == "inspect") { r = D(s, "inspect", {{"part", part}, {"with", "loupe"}}); if (r["code"] == "inspect_unsure") r = D(s, "inspect", {{"part", part}, {"with", "microscope"}}); }
         else if (st == "inspect_fine") r = D(s, "inspect", {{"part", part}, {"with", "microscope"}});
-        else if (st == "replace") r = D(s, "replace", {{"part", part}, {"grade", "genuine"}});
+        else if (st == "replace" || st == "exchange") r = D(s, "replace", {{"part", part}, {"grade", "genuine"}});
         else if (st == "clean") { json a = json::array(), g = json::array(); const json w = W(s);
             for (auto* src : {&MV, &WA}) for (auto& p : (*src)["parts"]) if (!w["p"][p["id"].get<string>()]["in"]) { if (p["clean"] == "machine") a.push_back(p["id"]); if (p["clean"] == "gentle") g.push_back(p["id"]); }
             D(s, "clean", {{"method", "machine"}, {"parts", a}}); r = D(s, "clean", {{"method", "gentle"}, {"parts", g}}); D(s, "clean", {{"method", "blower"}}); }
@@ -121,6 +121,14 @@ int main() {
         auto with = [&](const string& pt, json v) { Session q(MV, WA, 1); json j = q.save(); j["w"]["l"][pt] = v; q.load(j); return q.evaluate()["amplitude"].get<double>(); };
         CHECK(with("pallet_stones", {{"oil", ""}, {"dose", 0}}) < base - 10); CHECK(with("escape_pivots", {{"oil", "9010"}, {"dose", 1.6}}) < base - 3);
         CHECK(with("balance_jewels", {{"oil", "9504"}, {"dose", 0.5}}) < base - 5); CHECK(with("pallet_pivots", {{"oil", "9010"}, {"dose", 0.4}}) < base - 5);
+    }
+    {   // ETA: the barrel is exchanged, never washed; the dial fasteners need half a turn; the documented products and order
+        Session s(MV, WA, 1); json j = s.save(); j["w"]["p"]["barrel"]["in"] = false; j["equipment"] = {"cleaner"}; s.load(j);
+        CHECK(D(s, "clean", {{"method", "machine"}, {"parts", {"barrel"}}})["code"] == "clean_damage"); CHECK(W(s)["p"]["barrel"]["fault"] == "prelube_washed");
+        for (auto& p : WA["parts"]) if (p["id"] == "dial") CHECK(freeAt(p["screws"][0]) == 0.5);
+        std::map<string, string> oil; std::map<string, int> at; int k = 0; for (auto& p : MV["parts"]) { at[p["id"]] = k++; for (auto& l : p["lube"]) if (!l["ok"].empty()) oil[l["id"]] = l["ok"][0]; }
+        CHECK(oil["third_pivots"] == "hp1300"); CHECK(oil["fourth_pivots"] == "9010"); CHECK(oil["cannon_friction"] == "9501"); CHECK(oil["crown_ring_seat"] == "hp1300sc"); CHECK(oil["winding_pinion_teeth"] == "9504");
+        CHECK(at["setting_jumper"] < at["escape_wheel"] && at["fourth_wheel"] < at["third_wheel"] && at["ratchet_wheel"] < at["cannon_pinion"] && at["cannon_pinion"] < at["pallet_fork"] && at["balance"] < at["hour_wheel"]);
     }
     {   // magnetism runs fast; the wrong balance beats at 21,600
         Session s(MV, WA, 1); json j = s.save(); j["w"]["magnet"] = 0.7; s.load(j); CHECK(s.evaluate()["rate"] > 200);

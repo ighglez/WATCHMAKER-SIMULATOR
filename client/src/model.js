@@ -85,7 +85,7 @@ export function buildParts() {
   const m = Object.fromEntries(Object.entries(mats).map(([k, f]) => [k, f()])), P = {}; const spin = {};
   const G = (id, ...ch) => { const g = new THREE.Group(); ch.forEach(c => c && g.add(c)); return P[id] = g; };
   const wheel = (id, pos, ...ch) => { const s = new THREE.Group(); ch.forEach(c => s.add(c)); at(s, pos); spin[id] = s; return G(id, s); };
-  const { C, T, F, E, B, BA, CW, MW, SW, MOD, TRAIN, Z } = L, Pp = L.P;
+  const { C, T, F, E, B, BA, CW, MW, SW, SW2, MOD, TRAIN, Z } = L, Pp = L.P;
 
   // Main plate: bridge side up to z=1.2, with lower jewels and tapped posts.
   const plate = G('main_plate', ext(disc(18.3, [[...C, .8], [...T, .5], [...F, .5], [...E, .5], [...BA, 1.2], [...B, .7], [...Pp, .4], [-15.4, -1.6, .45]]), 0, 1.2, m.perlage, m.polished, .15, 90));
@@ -140,9 +140,9 @@ export function buildParts() {
   G('winding_pinion', lift(ax(1.05, -13.2, -11.5, 14, m.steel))); { const g = new THREE.Group(); g.add(ax(1.0, -11.2, -10.6, 14, m.steel), ax(1.0, -9.6, -9.0, 14, m.steel)); const c = mesh(new THREE.CylinderGeometry(.62, .62, 1.2, 28), m.steel); c.rotation.z = PI / 2; c.position.x = -10.1; g.add(c); G('sliding_pinion', lift(g)); }
   G('yoke', ext(strip([[-7.6, -5.6, .6], [-8.8, -3.6, .42], [-10.0, -1.5, .32], [-10.1, -.2, .2]], [[-7.6, -5.6, .28]]), -1.0, -.62, m.steel, m.polished));
   G('yoke_spring', ext(strip([[-14.2, -7.8, .3], [-12.6, -8.0, .13], [-10.4, -6.6, .09], [-9.4, -4.6, .09], [-9.35, -3.5, .09]]), -.95, -.65, m.steel, m.polished, .03));
-  wheel('setting_wheel', SW, gear(22, .18, -.75, -.4, m.steel, { bore: .3 }), cyl(.45, -.8, -.05, m.steel));
+  for (const [id, at2] of [['setting_wheel', SW], ['setting_wheel_2', SW2]]) wheel(id, at2, gear(14, .18, -.75, -.4, m.steel, { bore: .3 }), cyl(.45, -.8, -.05, m.steel));
   wheel('minute_wheel', MW, gear(30, .18, -.75, -.45, m.brass, { bore: .3 }), pinion(8, .18, -1.3, -.76, m.steel), cyl(.28, -1.35, -.05, m.steel));
-  G('setting_jumper', ext(strip([[-13.4, -2.6, .45], [-12.6, -4.0, 1.0], [-11.6, -5.6, 1.35], [-9.6, -5.0, 1.1], [-7.9, -2.4, .9], [-6.6, -2.0, .6]], [[-11.6, -5.6, .4]]), -1.32, -1.05, m.steelBrushed, m.polished, .07));
+  G('setting_jumper', ext(strip([[-13.4, -2.6, .45], [-12.6, -4.0, 1.0], [-11.6, -5.6, 1.35], [-9.6, -5.0, 1.1], [-7.9, -2.0, .9], [-6.4, .2, .6]], [[-11.6, -5.6, .4]]), -1.32, -1.05, m.steelBrushed, m.polished, .07));
   wheel('cannon_pinion', C, pinion(10, .18, -.8, -.35, m.steel), ext(disc(.78, [[0, 0, .56]]), -2.75, -.2, m.steel, m.steel, .04));
   wheel('hour_wheel', C, gear(32, .18, -1.28, -1.0, m.brass, { bore: .82 }), ext(disc(1.15, [[0, 0, .82]]), -2.35, -.95, m.brass, m.brass, .04));
 

@@ -28,6 +28,7 @@
 - **The crown wheel screw is left-handed.** Turn it right to loosen it.
 - **The setting lever screw** needs one to two turns. More than two and the lever drops inside.
 - **The pallet fork and balance** need gentle cleaning. The machine damages them.
+- **Never wash the barrel.** ETA supplies it lubricated inside. Exchange it instead.
 - **Pass a dry pressure test** before a wet one.
 
 A loupe cannot resolve worn pivots or chipped stones. Those need the microscope from **Supplies**.

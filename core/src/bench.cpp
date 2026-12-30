@@ -10,6 +10,8 @@ using std::string;
 json fail(const string& c, json e) { e["ok"] = false; e["code"] = c; return e; }
 json good(const string& c, json e) { e["ok"] = true; e["code"] = c; return e; }
 
+double freeAt(const json& screw) { return screw.value("free", screw.value("stem", false) ? 1.0 : 3.0); }
+
 json Session::screwDef(const string& id, string& owner) const {
     for (auto& [pid, p] : parts.items())
         for (auto& s : p["screws"])
@@ -104,7 +106,7 @@ json Session::turn(const json& c) {
         s["out"] = std::min(out, 3.0);
         return good(out >= 1 ? "stem_released" : "turned", {{"out", out}, {"torque", tq}});
     }
-    if (out >= 3) { s["out"] = 3; return good("screw_free", {{"out", 3}, {"torque", 0}}); }
+    if (const double f = freeAt(d); out >= f) { s["out"] = f; return good("screw_free", {{"out", f}, {"torque", 0}}); }
     return good(tq > mv["sim"]["screw_ok"][1].get<double>() ? "too_tight" : tq >= mv["sim"]["screw_ok"][0].get<double>() ? "tight" : "turned", {{"out", out}, {"torque", tq}});
 }
 
@@ -122,7 +124,7 @@ json Session::removePart(const json& c) {
         const string k = s["id"].get<string>() + "_" + std::to_string(i);
         auto& st = S["w"]["s"][k];
         if (st["sheared"]) { if (!has("staking")) return fail("sheared_needs_tool", {{"screw", k}}); }
-        else if (st["in"] && st["out"].get<double>() < (s.value("stem", false) ? 1.0 : 3.0)) return fail("screw_holds", {{"screw", k}});
+        else if (st["in"] && st["out"].get<double>() < freeAt(s)) return fail("screw_holds", {{"screw", k}});
     }
     if (id == "stem_crown" && S["w"]["s"]["setting_lever_screw_1"]["out"].get<double>() < 1) return fail("stem_locked");
 
@@ -175,7 +177,7 @@ json Session::installPart(const json& c) {
     for (auto& n : d["needs"]) if (!in(n)) miss.push_back(n);
     for (auto& s : d["screws"]) for (int i = 1; i <= s["n"].get<int>(); ++i) {
         auto& st = S["w"]["s"][s["id"].get<string>() + "_" + std::to_string(i)];
-        st["in"] = true; st["out"] = s.value("stem", false) ? 1.5 : 3.0; st["torque"] = 0;
+        st["in"] = true; st["out"] = s.value("stem", false) ? 1.5 : freeAt(s); st["torque"] = 0;
     }
     if (id == "movement_in_case") S["w"]["up"] = "case";
     if (id == "caseback" && S["w"]["dust"].get<double>() > 0.5) log("dust_inside");
@@ -193,6 +195,7 @@ json Session::clean(const json& c) {
     for (auto& j : c.at("parts")) {
         const string id = j; auto& p = S["w"]["p"][id]; const string want = parts[id]["clean"];
         if (p["in"] || p["lost"] || parts[id].value("virtual", false)) continue;
+        if (want == "exchange") { damage(id, "prelube_washed"); hurt.push_back(id); continue; } // sealed with its own grease: exchange, never wash
         if (want == "none" || (want == "gentle" && m == "machine")) { damage(id, want == "none" ? "finish_ruined" : "shellac_loosened"); hurt.push_back(id); continue; }
         p["dirt"] = m == "machine" ? 0.0 : std::max(0.0, p["dirt"].get<double>() - (want == "gentle" ? 1.0 : 0.6));
         for (auto& l : parts[id]["lube"]) S["w"]["l"][l["id"]] = {{"oil", ""}, {"dose", 0}};
@@ -242,7 +245,7 @@ json Session::replace(const json& c) {
     // Same family, wrong calibre: a 6498-2 balance fits but beats at 3 Hz; a 6497 fourth wheel does not fit at all.
     if (grade == "variant") p["variant"] = id == "balance" ? "fast" : "wrong";
     if (parts[id]["screws"].size()) for (auto& s : parts[id]["screws"]) for (int i = 1; i <= s["n"].get<int>(); ++i)
-        S["w"]["s"][s["id"].get<string>() + "_" + std::to_string(i)] = {{"in", false}, {"out", 3}, {"torque", 0}, {"sheared", false}, {"scratched", false}};
+        S["w"]["s"][s["id"].get<string>() + "_" + std::to_string(i)] = {{"in", false}, {"out", freeAt(s)}, {"torque", 0}, {"sheared", false}, {"scratched", false}};
     for (auto& l : parts[id]["lube"]) S["w"]["l"][l["id"]] = {{"oil", ""}, {"dose", 0}};
     if (id == "balance") { S["w"]["magnet"] = 0; S["w"]["index"] = 35; S["w"]["beat"] = 1.6; }
     spend(5); log("replaced", {{"part", id}, {"grade", grade}});
@@ -254,6 +257,7 @@ json Session::lube(const json& c) {
     if (!S["w"]["l"].contains(pt)) return fail("unknown_point");
     for (auto& [id, d] : parts.items()) for (auto& l : d["lube"]) if (l["id"] == pt) {
         if (S["w"]["p"][id]["lost"]) return fail("part_lost");
+        if (d["side"] == "case" && in("caseback")) return fail("closed");
         if (in(id)) { if (auto r = reachable(id); !r.empty() && id != "setting_lever") return fail(r, {{"need", d["side"]}}); }
         else if (id != "barrel" && id != "cannon_pinion" && id != "crown_ring" && id != "setting_lever" && id != "pallet_fork") return fail("fit_first");
         if (S["w"]["p"][id]["dirt"].get<double>() > 0.3) log("oil_on_dirt", {{"part", id}});
@@ -329,6 +333,7 @@ json Session::evaluate(const string& pos) const {
         const auto& p = w["p"][id]; double e = 1 - 0.10 * p["dirt"].get<double>();
         if (p["fault"] == "pivot_worn") e *= 0.70;
         if (p["fault"] == "stone_chipped") e *= 0.66;
+        if (p["fault"] == "prelube_washed") e *= 0.82;
         if (p["offset"].get<double>() > 0.6) e *= 0.95;
         return e;
     };

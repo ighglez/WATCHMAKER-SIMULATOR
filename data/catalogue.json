@@ -11,10 +11,10 @@
    "status": "partial",
    "facts": {
     "power_reserve": {
-     "v": "46 h",
-     "s": "partial",
+     "v": "at least 46 h, typically 52 h",
+     "s": "confirmed",
      "src": [
-      "monochrome"
+      "eta12"
      ]
     },
     "water": {
@@ -26,9 +26,9 @@
     },
     "jewels": {
      "v": 17,
-     "s": "partial",
+     "s": "confirmed",
      "src": [
-      "monochrome"
+      "eta12"
      ]
     }
    },

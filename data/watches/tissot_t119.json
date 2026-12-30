@@ -143,11 +143,15 @@
     {
      "id": "dial_screw",
      "n": 2,
-     "code": null,
+     "code": "1-2",
      "driver": 1.2,
      "thread": "right",
-     "s": "approximation",
-     "src": []
+     "s": "confirmed",
+     "src": [
+      "eta12"
+     ],
+     "free": 0.5,
+     "note": "Dial fasteners, ETA p. 3 and 19. About 180 degrees unlocks them."
     }
    ],
    "price": 85,
@@ -295,10 +299,10 @@
     "en": "Stem and crown",
     "es": "Tija y corona"
    },
-   "no": "401",
+   "no": "Pos. 5, GTIN 7613226053786",
    "noStatus": "confirmed",
    "noSrc": [
-    "eta_ct_05"
+    "eta12"
    ],
    "side": "case",
    "needs": [
@@ -314,10 +318,27 @@
    "screws": [],
    "price": 22,
    "clean": "machine",
-   "lube": [],
-   "needsSrc": [
-    "eta_ct_05"
+   "lube": [
+    {
+     "id": "stem_points",
+     "name": {
+      "en": "Winding stem",
+      "es": "Tija de remontoir"
+     },
+     "ok": [
+      "hp1300"
+     ],
+     "s": "confirmed",
+     "src": [
+      "eta12"
+     ]
+    }
    ],
+   "needsSrc": [
+    "eta12"
+   ],
+   "page": "6, 18",
+   "noNote": "ETA fits the stem first, to hold the pinions. Here it goes in after casing, as on a finished watch.",
    "hard": [
     "movement_in_case",
     "setting_lever"

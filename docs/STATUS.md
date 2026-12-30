@@ -11,14 +11,15 @@ Every fact in `data/` has a status and its sources:
 | `approximation` | A value or arrangement made for the simulation |
 | `unverified` | Not documented. Left empty |
 
-**Sources were read as search-engine excerpts.** The build environment blocked the manufacturer sites, so no PDF was opened in full, and page numbers are not recorded. Check the originals before relying on anything here for real work.
+**How sources were read.** ETA's Technical Communication CT 6498-1, revision 12 (6 May 2025), was opened and read in full, and page numbers are recorded in the movement data. Everything marked `search-excerpt` in `data/sources.json`, including all brand catalogue pages, was seen only as a search-engine excerpt. Check those originals before relying on them.
 
 ### ETA 6498-1
 
-- **From ETA's Technical Communication:** most part names and numbers, screw codes and counts for the main bridges, the left-hand crown wheel screw, the two-turn limit on the setting lever screw, and the named lubricants. Those lubricants changed between revisions.
-- **From other references:** 18,000 vph, 17 jewels, 44° lift angle, 46 h reserve (ETA's product page says a typical 52 h), and the order of the train.
-- **Approximations:** all 3D geometry, barrel and centre-pinion tooth counts, most lubrication points, all oil doses, screwdriver widths, the torque scale, friction and balance values, case construction, the leak model and prices.
-- **Not found:** ETA rate and amplitude tolerances, the lubrication diagram, mainspring data, and Tissot case and pressure-test procedures. See `data/missing_documentation.json`.
+- **From ETA's document:** dimensions, 18,000 vph, 17 jewels, 44° lift angle, 46 h minimum and 52 h typical reserve, part names and position numbers, GTINs where given, screw codes and counts, assembly order, oil points and products, the left-hand crown wheel screw, the two-turn limit on the setting lever screw, the half-turn dial fasteners, and the rule that the barrel is exchanged and never washed.
+- **ETA contradicts itself once:** the parts list calls position 13 the third wheel and 14 the seconds wheel, while the drawing on page 10 shows them the other way round. Part numbers follow the list and the order follows the drawing.
+- **Simplified:** ETA fits the stem first to hold the pinions, and coats three parts with epilame. Here the stem goes in after casing and there is no epilame step. Upper and lower pivots share one oil point. The balance and its bridge are one part.
+- **Approximations:** all 3D geometry, all tooth counts used for the train, all oil doses, screwdriver widths, the torque scale, friction and balance values, case construction, the leak model and prices.
+- **Not found:** ETA rate and amplitude tolerances, ETA Specific Information IS 29 (escape wheel), mainspring data, and Tissot case and pressure-test procedures. See `data/missing_documentation.json`.
 
 The movement is therefore classed as **partially documented**, not as an exact replica.
 
@@ -43,7 +44,7 @@ The movement is therefore classed as **partially documented**, not as an exact r
 
 ## What was tested
 
-- 278 core checks, including a comparison of the amplitude formula with a direct integration of the balance motion.
+- 343 core checks, including a comparison of the amplitude formula with a direct integration of the balance motion.
 - All seven complaint types, completed from start to finish with real mouse clicks.
 - The desktop shell started on Linux and ran the simulation. **The Windows `.exe` has not been run on Windows.**
 - Frame rate on a real graphics card has not been measured. Tests used software rendering.

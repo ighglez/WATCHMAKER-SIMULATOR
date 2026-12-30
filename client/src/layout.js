@@ -19,7 +19,7 @@ const ba = Math.atan2(7.93, -4.5);
 export const BA = [D.bc * Math.cos(ba), D.bc * Math.sin(ba)];
 const cwd = dist(MOD.ratchet, 56, 36), cwx = -12.2;
 export const CW = [cwx, BA[1] - Math.sqrt(cwd ** 2 - (cwx - BA[0]) ** 2)];
-export const MW = [-3.12, -1.8], SW = [-7.72, -0.93];
+export const MW = [-3.12, -1.8], SW = [-8.4, -0.93], SW2 = [-6.33, 0.52]; // two identical setting wheels; SW2 meshes with SW and the minute wheel
 export const Z = { plate: [0, 1.2], barrel: 1.35, fourth: 1.45, third: 2.0, escape: 2.4, centre: 2.85, bridge: [3.25, 4.2], wind: 4.32, pallet: 2.35, balance: 3.45, dial: -2.0 };
 
 /** Screws: id -> [x, y, z of the seated head's underside, direction (+1 bridge side, -1 dial side), head radius]. */
@@ -36,5 +36,6 @@ export const SCREWS = {
 export const OIL = {
   escape_pivots: [...E, 4.3, 1], fourth_pivots: [...F, 4.3, 1], third_pivots: [...T, 4.3, 1], centre_pivots: [...C, 4.3, 1], barrel_arbor: [...BA, 4.4, 1],
   crown_ring_seat: [...CW, 4.5, 1], pallet_stones: [E[0] + 1.5, E[1] + 2.6, 2.8, 1], pallet_pivots: [...P, 3.1, 1], balance_jewels: [...B, 5.2, 1],
-  keyless: [-12.6, -2.2, -1.0, -1], cannon_friction: [0.0, 0.0, -1.6, -1],
+  setting_lever_pivot: [-15.4, -1.6, -0.9, -1], winding_pinion_teeth: [-12.35, 0.6, -1.5, -1], sliding_pinion_groove: [-10.1, 0.6, -1.5, -1], yoke_pivot: [-7.6, -5.6, -1.2, -1],
+  setting_post_1: [...SW, -1.0, -1], setting_post_2: [...SW2, -1.0, -1], jumper_notch: [-13.2, -2.9, -1.5, -1], cannon_friction: [0, 0, -2.9, -1], hour_wheel_seat: [1.5, 0.9, -2.7, -1], stem_points: [-17.9, 0, 4.6, 1],
 };

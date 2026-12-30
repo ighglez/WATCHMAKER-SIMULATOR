@@ -7,12 +7,10 @@ using std::string;
 
 Session::Session(const json& m, const json& w, unsigned seed) : mv(m), watch(w), parts(json::object()) {
     for (auto* src : {&m, &w}) for (auto& p : (*src)["parts"]) parts[p["id"].get<string>()] = p;
-    // Assembly order: setting lever, bridge side, dial side, then the case. Tests check it against every dependency.
-    order.push_back("setting_lever");
-    for (const char* side : {"bridge", "dial"}) for (auto* src : {&m, &w}) for (auto& p : (*src)["parts"])
-        if (p["side"] == side && p["id"] != "setting_lever") order.push_back(p["id"]);
+    // Assembly order: the movement data lists parts in the manufacturer's order; dial, hands and case follow. Tests check it against every dependency.
+    for (auto* src : {&m, &w}) for (auto& p : (*src)["parts"]) if (p["side"] == "bridge" || p["side"] == "dial") order.push_back(p["id"]);
     for (const char* id : {"movement_in_case", "crown_gasket", "stem_crown", "caseback_gasket", "caseback", "strap"}) order.push_back(id);
-    S = {{"version", 1}, {"seed", seed}, {"rng", seed * 2654435761u + 1}, {"cash", 1500}, {"minutes", 9 * 60}, {"rep", 10}, {"xp", 0}, {"equipment", json::array()},
+    S = {{"version", 2}, {"seed", seed}, {"rng", seed * 2654435761u + 1}, {"cash", 1500}, {"minutes", 9 * 60}, {"rep", 10}, {"xp", 0}, {"equipment", json::array()},
          {"ledger", json::array()}, {"log", json::array()}, {"job", nullptr}, {"history", json::array()}, {"offers", json::array()}, {"rentDay", 0}, {"mode", "learn"}};
     setupWatch(json::array(), true);
 }
@@ -36,7 +34,7 @@ void Session::spend(double m) {
     while (S["rentDay"].get<int>() < day) { S["rentDay"] = S["rentDay"].get<int>() + 1; ledger("rent", -22, "workshop"); }
 }
 
-void Session::load(const json& s) { if (s.value("version", 0) != 1) throw std::runtime_error("unsupported save version"); S = s; }
+void Session::load(const json& s) { if (s.value("version", 0) != 2) throw std::runtime_error("unsupported save version"); S = s; }
 
 json Session::view() const {
     json v = S; v["maxTurns"] = maxTurns(); v["truth"] = evaluate(); v["hint"] = hint(); v["order"] = order;
@@ -69,9 +67,9 @@ json Session::hint() const {
             if (needUp(id)) return {{"step", "flip"}, {"side", parts[id]["side"]}};
             for (auto& s : parts[id]["screws"]) for (int i = 1; i <= s["n"].get<int>(); ++i) {
                 const string k = s["id"].get<string>() + "_" + std::to_string(i); auto& st = w["s"][k]; const bool stem = s.value("stem", false);
-                if (!st["sheared"] && st["out"].get<double>() < (stem ? 1.0 : 3.0)) {
+                if (!st["sheared"] && st["out"].get<double>() < freeAt(s)) {
                     if (stem && w["up"] != "bridge") return {{"step", "flip"}, {"side", "bridge"}};
-                    return {{"step", "unscrew"}, {"part", id}, {"screw", k}, {"left", s["thread"] == "left"}};
+                    return {{"step", "unscrew"}, {"part", id}, {"screw", k}, {"left", s["thread"] == "left"}, {"free", freeAt(s)}};
                 }
             }
             return {{"step", "remove"}, {"part", id}, {"tool", parts[id]["tool"]}};
@@ -81,6 +79,7 @@ json Session::hint() const {
     if (work) {
         for (auto& id : order) if (!in(id) && !w["p"][id]["seen"] && !w["p"][id]["known"]) return {{"step", "inspect"}, {"part", id}};
         for (auto& id : order) if (!in(id) && w["p"][id]["fault"] != "") return {{"step", w["p"][id]["known"] ? "replace" : "inspect_fine"}, {"part", id}};
+        for (auto& id : order) if (!in(id) && parts[id]["clean"] == "exchange" && w["p"][id]["dirt"].get<double>() > 0.3) return {{"step", "exchange"}, {"part", id}};
         return {{"step", "clean"}};
     }
     if (w["magnet"].get<double>() > 0.05 && !in("caseback")) return {{"step", "demag"}};

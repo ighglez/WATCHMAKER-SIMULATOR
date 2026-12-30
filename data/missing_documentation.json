@@ -1,18 +1,18 @@
 [
  {
-  "item": "ETA 6498-1 lubrication diagram (locations and quantities)",
-  "impact": "Lubrication points are approximations; dose windows are invented for play",
-  "needed": "ETA CT 6498-1, full PDF"
- },
- {
-  "item": "ETA 6498-1 assembly order pages",
-  "impact": "Order comes from walkthrough excerpts plus mechanical necessity",
-  "needed": "ETA CT 6498-1, full PDF"
- },
- {
   "item": "ETA rate, amplitude and positional tolerances",
-  "impact": "QC uses a hobbyist reference range",
-  "needed": "ETA CT 6498-1, full PDF"
+  "impact": "QC uses a hobbyist reference range. CT 6498-1 rev. 12 gives none",
+  "needed": "An ETA quality or tolerance document"
+ },
+ {
+  "item": "ETA Specific Information IS 29 (escape wheel)",
+  "impact": "CT 6498-1 p. 11 refers to it for position 12. Its content is unknown",
+  "needed": "IS 29 from the ETA portal"
+ },
+ {
+  "item": "Oil quantities",
+  "impact": "ETA gives them only in words. The dose window is invented for play",
+  "needed": "ETA or Moebius application data"
  },
  {
   "item": "ETA 6498-1 train tooth counts and mainspring data",
@@ -36,8 +36,8 @@
  },
  {
   "item": "Seiko 4R35/4R36 technical guide",
-  "impact": "Second playable movement cannot start",
-  "needed": "Seiko technical guide PDF"
+  "impact": "The closely related 4R37A guide has been read, but no Seiko movement is modelled yet",
+  "needed": "Seiko guide for the exact calibre"
  },
  {
   "item": "Fourth Audemars Piguet reference",

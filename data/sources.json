@@ -1,44 +1,34 @@
 {
- "note": "Every source was read as a search-engine excerpt. The build environment blocks these hosts, so no PDF or page was opened in full, and page numbers could not be recorded.",
+ "note": "access says how each source was read. full-document was opened and read, with page numbers recorded in the movement data. search-excerpt was seen only as a search-engine excerpt, so check the original.",
  "sources": [
   {
-   "id": "eta_ct_05",
-   "title": "ETA Technical Communication CT 6498-1, FDE 482382 05",
-   "url": "https://horotec.ch/medias/article/documents/6902e5202fcc9_TECH_ETA.6498-1.pdf",
-   "publisher": "ETA SA (copy hosted by Horotec)",
+   "id": "eta12",
+   "title": "ETA Technical Communication CT 6498-1, FDE 482382 12",
+   "url": "https://portal.eta.ch/en/technicaldocuments/index/pdf/id/1914/",
+   "publisher": "ETA SA",
    "official": true,
-   "revision": "05, 16.09.2010",
-   "access": "search-excerpt",
+   "revision": "12, 06.05.2025",
+   "access": "full-document",
    "accessed": "2026-12-30"
   },
   {
-   "id": "eta_ct_esi",
-   "title": "ETA Technical Communication CT 6498-1, ESI 482403 05",
+   "id": "eta12_esi",
+   "title": "ETA Technical Communication CT 6498-1, ESI 482403 12 (English, Spanish, Italian)",
    "url": "https://portal.eta.ch/en/technicaldocuments/index/pdf/id/1915/",
    "publisher": "ETA SA",
    "official": true,
-   "revision": "ESI 482403 05 (2014)",
-   "access": "search-excerpt",
+   "revision": "12",
+   "access": "full-document",
    "accessed": "2026-12-30"
   },
   {
-   "id": "eta_ct_shop",
-   "title": "ETA Technical Communication CT 6498-1 (FDE), current portal copy",
-   "url": "https://shopb2b.eta.ch/technicaldocuments/index/pdf/id/1914/",
-   "publisher": "ETA SA",
-   "official": true,
-   "revision": "Revisions 06 (2015) to 06.05.2025 seen in excerpts; exact portal revision not confirmed",
-   "access": "search-excerpt",
-   "accessed": "2026-12-30"
-  },
-  {
-   "id": "eta_ct_watchguy",
-   "title": "ETA Technical Communication CT 6498-1 (hosted copy)",
-   "url": "https://watchguy.co.uk/tmp/ETA_6498-1.pdf",
-   "publisher": "ETA SA (third-party copy)",
+   "id": "seiko_4r37a",
+   "title": "Seiko Cal. 4R37A Parts List / Technical Guide",
+   "url": "https://www.cousinsuk.com/pdf/skus/9024_4r37a.pdf",
+   "publisher": "Seiko (copy hosted by Cousins UK)",
    "official": true,
    "revision": null,
-   "access": "search-excerpt",
+   "access": "full-document",
    "accessed": "2026-12-30"
   },
   {

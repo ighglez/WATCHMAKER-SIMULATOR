@@ -49,6 +49,7 @@ private:
     std::string reachable(const std::string& id) const;
 };
 
+double freeAt(const json& screw); // turns out at which a screw or fastener lets go
 json fail(const std::string& code, json extra = json::object());
 json good(const std::string& code, json extra = json::object());
 } // namespace ws

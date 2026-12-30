@@ -86,6 +86,12 @@ json Session::deliver(const json& c) {
     add("beat", run && flat["beatError"].get<double>() <= 0.5, 6, flat["beatError"]);
     add("sealed", seal["leak"].get<double>() < 0.02, 10);
     add("wr_tested", !S["w"]["wr"].is_null() && S["w"]["wr"].value("pass", false), 6);
+    bool oiled = true; // right product, enough of it, and nothing on the points that must stay dry
+    for (auto& [id, d] : parts.items()) for (auto& q : d["lube"]) {
+        const auto& l = S["w"]["l"][q["id"].get<string>()]; const double dose = l["dose"];
+        oiled &= q["ok"].empty() ? dose < 0.02 : dose >= mv["sim"]["dose_window"][0].get<double>() && std::find(q["ok"].begin(), q["ok"].end(), l["oil"]) != q["ok"].end();
+    }
+    add("oiled", oiled, 8);
     add("clean", S["w"]["dust"].get<double>() < 0.5, 3);
     add("no_scratches", S["w"]["scratches"] == 0, 3);
     add("no_damage", S["w"]["mistakes"].empty(), 4);
