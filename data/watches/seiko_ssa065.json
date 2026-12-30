@@ -1,0 +1,472 @@
+{
+ "id": "seiko_ssa065",
+ "maker": "Seiko",
+ "model": "Seiko 5 Sports 24-hour",
+ "reference": "SSA065K1",
+ "movement": "seiko_4r37a",
+ "category": "partially-documented",
+ "facts": {
+  "calibre": {
+   "v": "4R37",
+   "s": "partial",
+   "src": [
+    "kibble",
+    "s5finder"
+   ]
+  },
+  "diameter": {
+   "v": 42,
+   "s": "partial",
+   "src": [
+    "kibble",
+    "s5finder"
+   ],
+   "unit": "mm",
+   "note": "Without crown. Two other listings give 43 mm."
+  },
+  "thickness": {
+   "v": 13,
+   "s": "partial",
+   "src": [
+    "s5finder",
+    "watchspree"
+   ],
+   "unit": "mm",
+   "note": "Other listings give 12 and 12.5 mm."
+  },
+  "crystal": {
+   "v": "Hardlex",
+   "s": "partial",
+   "src": [
+    "watchspree"
+   ]
+  },
+  "caseback": {
+   "v": "Transparent, screw-down",
+   "s": "partial",
+   "src": [
+    "s5finder"
+   ]
+  },
+  "crown": {
+   "v": "Not screw-down",
+   "s": "partial",
+   "src": [
+    "s5finder"
+   ],
+   "note": "Crown position was not found. It is drawn at 3 o'clock here."
+  },
+  "dial": {
+   "v": "Black, 24-hour subdial at 10 o'clock, date window at 4:30",
+   "s": "partial",
+   "src": [
+    "kibble"
+   ]
+  },
+  "water_resistance_bar": {
+   "v": 10,
+   "s": "partial",
+   "src": [
+    "watchspree",
+    "s5finder"
+   ],
+   "unit": "bar"
+  },
+  "pressure_procedure": {
+   "v": "For a 10 bar marking: air leak test, water pressure test and condensation test at 10 bar",
+   "s": "confirmed",
+   "src": [
+    "seiko_4r37a"
+   ],
+   "page": "20"
+  },
+  "lug_width": {
+   "v": null,
+   "s": "unverified",
+   "src": [],
+   "note": "Listings disagree: 20 and 22 mm."
+  },
+  "production": {
+   "v": "A 2013 example was found",
+   "s": "partial",
+   "src": [
+    "kibble"
+   ]
+  },
+  "market_price_usd": {
+   "v": 160,
+   "s": "approximation",
+   "src": [],
+   "unit": "USD",
+   "note": "No sale price was found for this reference. Game value."
+  }
+ },
+ "note": {
+  "en": "Case, bracelet and holding ring are educational approximations. They are not Seiko geometry.",
+  "es": "Caja, brazalete y aro de sujeción son aproximaciones educativas. No son geometría de Seiko."
+ },
+ "parts": [
+  {
+   "id": "case_middle",
+   "name": {
+    "en": "Case with crystal",
+    "es": "Caja con cristal"
+   },
+   "no": null,
+   "noStatus": "unverified",
+   "noSrc": [],
+   "side": "base",
+   "needs": [],
+   "needsStatus": "approximation",
+   "tool": "holder",
+   "fn": {
+    "en": "Holds and protects the movement.",
+    "es": "Aloja y protege el movimiento."
+   },
+   "screws": [],
+   "price": 0,
+   "clean": "machine",
+   "lube": [],
+   "fixed": true,
+   "hard": []
+  },
+  {
+   "id": "dial",
+   "name": {
+    "en": "Dial",
+    "es": "Esfera"
+   },
+   "no": null,
+   "noStatus": "unverified",
+   "noSrc": [],
+   "side": "dial",
+   "needs": [
+    "date_guard",
+    "dial_spacer",
+    "hour_wheel"
+   ],
+   "needsStatus": "approximation",
+   "tool": "tweezers",
+   "fn": {
+    "en": "Rests on the holding spacer. Handle only by its rim.",
+    "es": "Descansa sobre el aro portaesfera. Cógela solo por el canto."
+   },
+   "screws": [],
+   "price": 45,
+   "clean": "none",
+   "lube": [],
+   "hard": [
+    "dial_spacer"
+   ]
+  },
+  {
+   "id": "h24_hand",
+   "name": {
+    "en": "24-hour hand",
+    "es": "Aguja de 24 horas"
+   },
+   "no": null,
+   "noStatus": "unverified",
+   "noSrc": [],
+   "side": "dial",
+   "needs": [
+    "day24_wheel",
+    "dial"
+   ],
+   "needsStatus": "approximation",
+   "tool": "hand_tool",
+   "fn": {
+    "en": "Fit it at midnight, just as the date changes.",
+    "es": "Se monta a medianoche, justo cuando cambia la fecha."
+   },
+   "screws": [],
+   "price": 6,
+   "clean": "none",
+   "lube": [],
+   "hand": true,
+   "hard": [
+    "day24_wheel"
+   ]
+  },
+  {
+   "id": "hour_hand",
+   "name": {
+    "en": "Hour hand",
+    "es": "Aguja horaria"
+   },
+   "no": null,
+   "noStatus": "unverified",
+   "noSrc": [],
+   "side": "dial",
+   "needs": [
+    "dial",
+    "hour_wheel"
+   ],
+   "needsStatus": "approximation",
+   "tool": "hand_tool",
+   "fn": {
+    "en": "Fit it at 12, just as the date changes.",
+    "es": "Se monta a las 12, justo cuando cambia la fecha."
+   },
+   "screws": [],
+   "price": 8,
+   "clean": "none",
+   "lube": [],
+   "hand": true,
+   "hard": [
+    "hour_wheel"
+   ]
+  },
+  {
+   "id": "minute_hand",
+   "name": {
+    "en": "Minute hand",
+    "es": "Minutero"
+   },
+   "no": null,
+   "noStatus": "unverified",
+   "noSrc": [],
+   "side": "dial",
+   "needs": [
+    "cannon_pinion",
+    "hour_hand"
+   ],
+   "needsStatus": "approximation",
+   "tool": "hand_tool",
+   "fn": {
+    "en": "Pressed on the cannon pinion. It must clear the hour hand.",
+    "es": "A presión sobre el cañón. Debe librar la aguja horaria."
+   },
+   "screws": [],
+   "price": 8,
+   "clean": "none",
+   "lube": [],
+   "hand": true,
+   "hard": [
+    "cannon_pinion"
+   ]
+  },
+  {
+   "id": "seconds_hand",
+   "name": {
+    "en": "Seconds hand",
+    "es": "Segundero"
+   },
+   "no": null,
+   "noStatus": "unverified",
+   "noSrc": [],
+   "side": "dial",
+   "needs": [
+    "barrel_bridge",
+    "fourth_wheel",
+    "minute_hand"
+   ],
+   "needsStatus": "approximation",
+   "tool": "hand_tool",
+   "fn": {
+    "en": "Pressed on the thin fourth wheel arbor at the centre.",
+    "es": "A presión sobre el eje fino de la rueda de segundos, en el centro."
+   },
+   "screws": [],
+   "price": 8,
+   "clean": "none",
+   "lube": [],
+   "hand": true,
+   "hard": [
+    "fourth_wheel",
+    "barrel_bridge"
+   ]
+  },
+  {
+   "id": "movement_in_case",
+   "name": {
+    "en": "Movement in case",
+    "es": "Movimiento en caja"
+   },
+   "no": null,
+   "noStatus": "unverified",
+   "noSrc": [],
+   "side": "case",
+   "needs": [
+    "h24_hand",
+    "main_plate",
+    "minute_hand",
+    "rotor",
+    "seconds_hand"
+   ],
+   "needsStatus": "approximation",
+   "tool": "tweezers",
+   "fn": {
+    "en": "The complete movement, dial and hands, under a generic holding ring.",
+    "es": "El movimiento completo con esfera y agujas, bajo un aro genérico."
+   },
+   "screws": [],
+   "price": 0,
+   "clean": "none",
+   "lube": [],
+   "virtual": true,
+   "hard": [
+    "main_plate"
+   ]
+  },
+  {
+   "id": "stem_crown",
+   "name": {
+    "en": "Stem and crown",
+    "es": "Tija y corona"
+   },
+   "no": "Pos. 49, 0351 *** (depends on case)",
+   "noStatus": "confirmed",
+   "noSrc": [
+    "seiko_4r37a"
+   ],
+   "side": "case",
+   "needs": [
+    "movement_in_case",
+    "setting_lever"
+   ],
+   "needsStatus": "approximation",
+   "tool": "tweezers",
+   "fn": {
+    "en": "Winds, sets the date and sets the time. It comes out when the setting lever is pressed, with the crown pushed in.",
+    "es": "Da cuerda, cambia la fecha y pone la hora. Sale al presionar el tirete con la corona dentro."
+   },
+   "screws": [],
+   "price": 14,
+   "clean": "machine",
+   "lube": [
+    {
+     "id": "stem_points",
+     "name": {
+      "en": "Winding stem",
+      "es": "Tija de remontoir"
+     },
+     "ok": [
+      "s6"
+     ],
+     "s": "confirmed",
+     "src": [
+      "seiko_4r37a"
+     ]
+    }
+   ],
+   "page": "7, 11",
+   "hard": [
+    "movement_in_case",
+    "setting_lever"
+   ]
+  },
+  {
+   "id": "crown_gasket",
+   "name": {
+    "en": "Crown gasket",
+    "es": "Junta de corona"
+   },
+   "no": null,
+   "noStatus": "unverified",
+   "noSrc": [],
+   "side": "case",
+   "needs": [],
+   "needsStatus": "approximation",
+   "tool": "tweezers",
+   "fn": {
+    "en": "Seals the crown against its tube.",
+    "es": "Sella la corona contra su tubo."
+   },
+   "screws": [],
+   "price": 3,
+   "clean": "none",
+   "lube": [],
+   "seal": true,
+   "on": "stem_crown",
+   "hard": []
+  },
+  {
+   "id": "caseback_gasket",
+   "name": {
+    "en": "Case back gasket",
+    "es": "Junta de fondo"
+   },
+   "no": null,
+   "noStatus": "unverified",
+   "noSrc": [],
+   "side": "case",
+   "needs": [
+    "movement_in_case"
+   ],
+   "needsStatus": "approximation",
+   "tool": "tweezers",
+   "fn": {
+    "en": "Seals the back. A hard or flattened gasket leaks.",
+    "es": "Sella el fondo. Una junta dura o aplastada pierde."
+   },
+   "screws": [],
+   "price": 3,
+   "clean": "none",
+   "lube": [],
+   "seal": true,
+   "hard": []
+  },
+  {
+   "id": "caseback",
+   "name": {
+    "en": "Case back",
+    "es": "Fondo"
+   },
+   "no": null,
+   "noStatus": "unverified",
+   "noSrc": [],
+   "side": "case",
+   "needs": [
+    "caseback_gasket",
+    "movement_in_case",
+    "stem_crown"
+   ],
+   "needsStatus": "approximation",
+   "tool": "case_wrench",
+   "fn": {
+    "en": "Closes the case, with a window over the weight.",
+    "es": "Cierra la caja, con ventana sobre el rotor."
+   },
+   "screws": [
+    {
+     "id": "caseback_thread",
+     "n": 1,
+     "code": null,
+     "driver": 0,
+     "thread": "right",
+     "s": "approximation",
+     "src": []
+    }
+   ],
+   "price": 28,
+   "clean": "machine",
+   "lube": [],
+   "torque": true,
+   "hard": []
+  },
+  {
+   "id": "strap",
+   "name": {
+    "en": "Bracelet",
+    "es": "Brazalete"
+   },
+   "no": null,
+   "noStatus": "unverified",
+   "noSrc": [],
+   "side": "case",
+   "needs": [],
+   "needsStatus": "approximation",
+   "tool": "springbar_tool",
+   "fn": {
+    "en": "Steel bracelet on spring bars. Shield the lugs from scratches.",
+    "es": "Brazalete de acero con pasadores. Protege las asas de arañazos."
+   },
+   "screws": [],
+   "price": 40,
+   "clean": "none",
+   "lube": [],
+   "hard": []
+  }
+ ]
+}

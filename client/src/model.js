@@ -1,10 +1,10 @@
 import * as THREE from 'three';
 import * as L from './layout.js';
 const { PI, cos, sin, hypot, max, min } = Math;
-const V2 = (x, y) => new THREE.Vector2(x, y);
+export const V2 = (x, y) => new THREE.Vector2(x, y);
 
 // ---------- finishes ----------
-function canvasTex(w, h, draw, srgb = false, repeat = 1) {
+export function canvasTex(w, h, draw, srgb = false, repeat = 1) {
   const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
   const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; t.repeat.set(repeat, repeat);
   if (srgb) t.colorSpace = THREE.SRGBColorSpace; return t;
@@ -17,7 +17,7 @@ const perlage = canvasTex(512, 512, (g, w, h) => { g.fillStyle = '#808080'; g.fi
 const brushed = canvasTex(512, 512, (g, w, h) => { g.fillStyle = '#888'; g.fillRect(0, 0, w, h); for (let i = 0; i < 2600; i++) { const v = Math.random() * 255 | 0; g.fillStyle = `rgba(${v},${v},${v},.16)`; g.fillRect(Math.random() * w - 100, Math.random() * h, 80 + Math.random() * 300, 1); } }, false, 1 / 14);
 const micro = canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#808080'; g.fillRect(0, 0, w, h); noise(g, w, h, 5000, .22); }, false, 1 / 5);
 
-const M = (o) => new THREE.MeshPhysicalMaterial({ metalness: 1, roughness: .28, ...o });
+export const M = (o) => new THREE.MeshPhysicalMaterial({ metalness: 1, roughness: .28, ...o });
 const NICKEL = 0xd6d3cb, BRASS = 0xd9b266;
 export const mats = {
   geneva: () => M({ color: NICKEL, roughness: .26, bumpMap: geneva, bumpScale: 5 }),
@@ -35,28 +35,28 @@ export const mats = {
 };
 
 // ---------- geometry helpers ----------
-const mesh = (g, m) => { const o = new THREE.Mesh(g, m); o.castShadow = o.receiveShadow = true; return o; };
-function ext(shape, z0, z1, mat, side = mat, bevel = .06, curve = 24) {
+export const mesh = (g, m) => { const o = new THREE.Mesh(g, m); o.castShadow = o.receiveShadow = true; return o; };
+export function ext(shape, z0, z1, mat, side = mat, bevel = .06, curve = 24) {
   const b = min(bevel, (z1 - z0) / 3);
   const g = new THREE.ExtrudeGeometry(shape, { depth: z1 - z0 - 2 * b, bevelEnabled: b > 0, bevelSize: b, bevelThickness: b, bevelOffset: -b, bevelSegments: 2, curveSegments: curve });
   g.translate(0, 0, z0 + b); return mesh(g, [mat, side]);
 }
-const circle = (x, y, r) => { const p = new THREE.Path(); p.absarc(x, y, r, 0, 2 * PI, true); return p; };
-const disc = (r, holes = [], x = 0, y = 0) => { const s = new THREE.Shape(); s.absarc(x, y, r, 0, 2 * PI); holes.forEach(h => s.holes.push(circle(...h))); return s; };
-function cyl(r, z0, z1, mat, x = 0, y = 0, r2 = r, seg = 40) { const g = new THREE.CylinderGeometry(r2, r, z1 - z0, seg); g.rotateX(PI / 2); g.translate(x, y, (z0 + z1) / 2); return mesh(g, mat); }
+export const circle = (x, y, r) => { const p = new THREE.Path(); p.absarc(x, y, r, 0, 2 * PI, true); return p; };
+export const disc = (r, holes = [], x = 0, y = 0) => { const s = new THREE.Shape(); s.absarc(x, y, r, 0, 2 * PI); holes.forEach(h => s.holes.push(circle(...h))); return s; };
+export function cyl(r, z0, z1, mat, x = 0, y = 0, r2 = r, seg = 40) { const g = new THREE.CylinderGeometry(r2, r, z1 - z0, seg); g.rotateX(PI / 2); g.translate(x, y, (z0 + z1) / 2); return mesh(g, mat); }
 /** Clip a convex polygon by a half-plane a*x + b*y < c. */
-const clip = (pts, a, b, c) => { const out = []; pts.forEach((p, i) => { const q = pts[(i + 1) % pts.length], dp = a * p.x + b * p.y - c, dq = a * q.x + b * q.y - c; if (dp < 0) out.push(p); if (dp * dq < 0) { const t = dp / (dp - dq); out.push(V2(p.x + (q.x - p.x) * t, p.y + (q.y - p.y) * t)); } }); return out; };
-const ngon = (r, n = 160) => Array.from({ length: n }, (_, i) => V2(r * cos(i / n * 2 * PI), r * sin(i / n * 2 * PI)));
-const poly = (pts, holes = []) => { const s = new THREE.Shape(pts); holes.forEach(h => s.holes.push(circle(...h))); return s; };
+export const clip = (pts, a, b, c) => { const out = []; pts.forEach((p, i) => { const q = pts[(i + 1) % pts.length], dp = a * p.x + b * p.y - c, dq = a * q.x + b * q.y - c; if (dp < 0) out.push(p); if (dp * dq < 0) { const t = dp / (dp - dq); out.push(V2(p.x + (q.x - p.x) * t, p.y + (q.y - p.y) * t)); } }); return out; };
+export const ngon = (r, n = 160) => Array.from({ length: n }, (_, i) => V2(r * cos(i / n * 2 * PI), r * sin(i / n * 2 * PI)));
+export const poly = (pts, holes = []) => { const s = new THREE.Shape(pts); holes.forEach(h => s.holes.push(circle(...h))); return s; };
 /** Capsule-chain outline, for levers, springs and cocks. pts: [x, y, halfWidth]. */
-function strip(pts, holes = []) {
+export function strip(pts, holes = []) {
   const l = [], r = [];
   pts.forEach((p, i) => { const a = pts[max(0, i - 1)], b = pts[min(pts.length - 1, i + 1)], d = hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / d, ny = (b[0] - a[0]) / d; l.push(V2(p[0] + nx * p[2], p[1] + ny * p[2])); r.push(V2(p[0] - nx * p[2], p[1] - ny * p[2])); });
   const cap = (p, q, w) => { const t = Math.atan2(p[1] - q[1], p[0] - q[0]); return Array.from({ length: 9 }, (_, i) => V2(p[0] + w * cos(t + PI / 2 - (i + 1) * PI / 10), p[1] + w * sin(t + PI / 2 - (i + 1) * PI / 10))); };
   const n = pts.length; return poly([...l, ...cap(pts[n - 1], pts[n - 2], pts[n - 1][2]).slice(), ...r.reverse(), ...cap(pts[0], pts[1], pts[0][2])], holes);
 }
 /** Gear blank with rounded teeth. */
-function gearShape(n, m, { spokes = 0, bore = .3, hub = 1.1, rim = .9, wolf = false } = {}) {
+export function gearShape(n, m, { spokes = 0, bore = .3, hub = 1.1, rim = .9, wolf = false } = {}) {
   const rp = n * m / 2, ro = rp + m * 1.0, ri = rp - m * 1.25, s = new THREE.Shape(), st = 2 * PI / n;
   for (let i = 0; i < n; i++) { const a = i * st, P = (r, t) => [r * cos(a + t * st), r * sin(a + t * st)];
     const seq = wolf ? [[ri, -.32], [rp, -.27], [ro, .12], [ro, .2], [rp, .27], [ri, .32]] : [[ri, -.3], [rp, -.25], [rp + m * .6, -.16], [ro, -.05], [ro, .05], [rp + m * .6, .16], [rp, .25], [ri, .3]];
@@ -66,10 +66,10 @@ function gearShape(n, m, { spokes = 0, bore = .3, hub = 1.1, rim = .9, wolf = fa
     h.absarc(0, 0, r2, a0 + d2, a1 - d2, false); h.absarc(0, 0, r1, a1 - d1, a0 + d1, true); h.closePath(); s.holes.push(h); } }
   return s;
 }
-const gear = (n, m, z0, z1, mat, o) => ext(gearShape(n, m, o), z0, z1, mat, mat, .03, 16);
-function pinion(n, m, z0, z1, mat) { return ext(gearShape(n, m, { bore: .12 }), z0, z1, mat, mat, .03, 8); }
-const at = (o, p) => { o.position.set(p[0], p[1], 0); return o; };
-const jewel = (p, z0, z1, m, r = .85) => { const g = new THREE.Group(); g.add(ext(disc(r, [[0, 0, .16]]), z0, z1, m.ruby, m.ruby, .08)); return at(g, p); };
+export const gear = (n, m, z0, z1, mat, o) => ext(gearShape(n, m, o), z0, z1, mat, mat, .03, 16);
+export function pinion(n, m, z0, z1, mat) { return ext(gearShape(n, m, { bore: .12 }), z0, z1, mat, mat, .03, 8); }
+export const at = (o, p) => { o.position.set(p[0], p[1], 0); return o; };
+export const jewel = (p, z0, z1, m, r = .85) => { const g = new THREE.Group(); g.add(ext(disc(r, [[0, 0, .16]]), z0, z1, m.ruby, m.ruby, .08)); return at(g, p); };
 
 export function screwMesh(r, kind) {
   const g = new THREE.Group(), m = mats.blued(), slot = r * .15;
@@ -171,5 +171,12 @@ export function buildParts() {
   { const t = mesh(new THREE.TorusGeometry(19.2, .3, 14, 140), m.rubber); t.position.z = 5.25; G('caseback_gasket', t); }
   { const g = G('caseback', lathe([[15.4, 5.5], [15.4, 6.3], [18.6, 6.3], [19.9, 5.9], [20.1, 5.25], [18.4, 5.2], [18.4, 4.6], [17.6, 4.6], [17.2, 5.5], [15.4, 5.5]], m.steelBrushed)); const w = ext(disc(15.5), 5.75, 6.1, m.sapphire, m.sapphire, .05, 80); w.castShadow = false; g.add(w); for (let i = 0; i < 6; i++) { const a = i * PI / 3, n = mesh(new THREE.BoxGeometry(1.4, .9, .5), M({ color: 0x44474a, roughness: .5 })); n.position.set(18.2 * cos(a), 18.2 * sin(a), 6.15); n.rotation.z = a; g.add(n); } }
   { const g = G('strap'); for (const s of [1, -1]) { const st = ext(poly([V2(-10.3, s * 21.6), V2(10.3, s * 21.6), V2(8.6, s * 58), V2(6, s * 60.5), V2(-6, s * 60.5), V2(-8.6, s * 58)]), -2.4, .4, m.leather, m.leather, .7); g.add(st); const b = mesh(new THREE.CylinderGeometry(.5, .5, 21.4, 16), m.steel); b.rotation.z = PI / 2; b.position.set(0, s * 22.6, -1); g.add(b); } }
-  return { parts: P, spin };
+  const small = ['escape_wheel', 'fourth_wheel', 'third_wheel', 'centre_wheel', 'pallet_fork', 'pallet_bridge', 'click', 'click_spring', 'crown_ring', 'crown_wheel', 'ratchet_wheel', 'setting_lever', 'winding_pinion', 'sliding_pinion', 'yoke', 'yoke_spring', 'setting_wheel', 'minute_wheel', 'setting_jumper', 'cannon_pinion', 'hour_wheel', 'hour_hand', 'seconds_hand', 'minute_hand', 'crown_gasket', 'setting_wheel_2'];
+  return { parts: P, spin, SCREWS: L.SCREWS, OIL: L.OIL, holder: 1, noFlip: ['winding_pinion', 'sliding_pinion'],
+    slots: () => { const o = {}; small.forEach((id, i) => o[id] = [34 + (i % 4) * 13.5, -40 + Math.floor(i / 4) * 13]); return Object.assign(o, { movement_in_case: [-60, 40], minute_hand: [70, 34], barrel: [94, -38], balance: [94, -14], train_bridge: [96, 12], barrel_bridge: [96, 38], dial: [132, -26], caseback: [134, 22], caseback_gasket: [134, 22], case_middle: [-58, -6], strap: [-112, 0], stem_crown: [70, 51] }); },
+    /** The train at its true ratios, stepped by the escapement. */
+    run({ th, e, L: lock, st }) {
+      spin.balance.rotation.z = th; spin.hairspring.rotation.z = th * .5; spin.pallet_fork.rotation.z = ang + lock; spin.escape_wheel.rotation.z = -e; const w4 = e * TRAIN.escapePinion / TRAIN.fourth; spin.fourth_wheel.rotation.z = w4; const w3 = w4 * TRAIN.fourthPinion / TRAIN.third; spin.third_wheel.rotation.z = -w3; const wc = w3 * TRAIN.thirdPinion / TRAIN.centre; spin.centre_wheel.rotation.z = wc; spin.barrel.rotation.z = -wc * TRAIN.centrePinion / TRAIN.barrel;
+      spin.seconds_hand.rotation.z = w4; if (st.truth.handsDriven) { spin.minute_hand.rotation.z = wc + .9; spin.cannon_pinion.rotation.z = wc; spin.minute_wheel.rotation.z = -wc / 3; spin.hour_hand.rotation.z = wc / 12 - 1.05 + .3; spin.hour_wheel.rotation.z = wc / 12; }
+    } };
 }

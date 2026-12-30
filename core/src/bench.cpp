@@ -46,6 +46,19 @@ double Session::maxTurns() const { // turns of the barrel that give the document
     return mv["facts"]["power_reserve"]["v"].get<double>() / (t["barrel"].get<double>() / t["centre_pinion"].get<double>()) + 0.3;
 }
 
+bool Session::stemHeld() const {
+    if (mv["stem"] == "push") return !S["w"]["stemFree"].get<bool>();
+    return S["w"]["s"]["setting_lever_screw_1"]["out"].get<double>() < 1;
+}
+bool Session::allSound(const json& ids) const { // fitted, tight and undamaged
+    for (auto& j : ids) { const string id = j; if (!in(id) || S["w"]["p"][id]["fault"] != "" || !screwsTight(id)) return false; }
+    return true;
+}
+bool Session::autoWinds() const { return !mv["auto"].empty() && allSound(mv["auto"]) && allSound({"barrel", "barrel_bridge", "click"}); }
+bool Session::dateWorks() const { return !mv["calendar"].empty() && allSound(mv["calendar"]); }
+double Session::shownHour() const { return S["w"]["timeSet"] ? std::fmod(S["minutes"].get<double>() / 60, 24) : S["w"]["shown"].get<double>(); }
+bool Session::dateDanger() const { const double h = shownHour(); return h >= 21 || h < 1; }
+
 /// "" if the part can be worked on from here, else a reason code.
 string Session::reachable(const string& id) const {
     const string side = parts[id]["side"];
@@ -126,7 +139,7 @@ json Session::removePart(const json& c) {
         if (st["sheared"]) { if (!has("staking")) return fail("sheared_needs_tool", {{"screw", k}}); }
         else if (st["in"] && st["out"].get<double>() < freeAt(s)) return fail("screw_holds", {{"screw", k}});
     }
-    if (id == "stem_crown" && S["w"]["s"]["setting_lever_screw_1"]["out"].get<double>() < 1) return fail("stem_locked");
+    if (id == "stem_crown" && stemHeld()) return fail(mv["stem"] == "push" ? "stem_locked_push" : "stem_locked");
 
     const string tool = c.value("tool", ""), need = d["tool"];
     json extra = json::object();
@@ -137,7 +150,7 @@ json Session::removePart(const json& c) {
     }
     // Stored energy is the classic beginner's accident.
     const double wound = S["w"]["wound"];
-    if (wound > 0.3 && (id == "pallet_fork" || id == "ratchet_wheel" || id == "click" || id == "barrel_bridge" || id == "train_bridge" || id == "pallet_bridge")) {
+    if (wound > 0.3 && std::find(mv["hazard"].begin(), mv["hazard"].end(), id) != mv["hazard"].end()) {
         S["w"]["wound"] = 0;
         damage(id == "pallet_fork" || id == "pallet_bridge" ? "escape_wheel" : "click", "power_released");
         extra["warn"] = "power_released";
@@ -149,6 +162,9 @@ json Session::removePart(const json& c) {
     if (id == "movement_in_case") S["w"]["up"] = "dial";
     if (id == "setting_lever") S["w"]["leverDropped"] = false;
     if (id == "caseback") S["w"]["opened"] = true;
+    if (id == "rotor" || id == "first_reduction") S["w"]["aligned"] = false;
+    if (id == "stem_crown") S["w"]["stemFree"] = true;
+    if (d.value("hand", false) || std::find(mv["calendar"].begin(), mv["calendar"].end(), id) != mv["calendar"].end()) { S["w"]["timeSet"] = S["w"]["dateSet"] = false; S["w"]["shown"] = 0; } // hands go back on at midnight
     spend(1.5);
     log("removed", {{"part", id}});
     return good("removed", extra);
@@ -169,7 +185,8 @@ json Session::installPart(const json& c) {
     const string tool = c.value("tool", ""), need = d["tool"];
     if (tool != need) return fail("wrong_tool", {{"need", need}});
     if (id == "stem_crown" && S["w"]["leverDropped"]) return fail("lever_dropped_fit");
-    if (id == "stem_crown" && S["w"]["s"]["setting_lever_screw_1"]["out"].get<double>() < 1) return fail("stem_locked");
+    if (id == "stem_crown" && mv["stem"] == "screw" && stemHeld()) return fail("stem_locked"); // the push type clicks in by itself
+    if (id == "rotor" && !S["w"]["aligned"].get<bool>()) return fail("not_aligned");
     const double off = c.value("offset", 0.0); // mm from the true seat
     if (off > 1.2) return fail("misplaced", {{"offset", off}});
     p["in"] = true; p["offset"] = off;
@@ -180,6 +197,7 @@ json Session::installPart(const json& c) {
         st["in"] = true; st["out"] = s.value("stem", false) ? 1.5 : freeAt(s); st["torque"] = 0;
     }
     if (id == "movement_in_case") S["w"]["up"] = "case";
+    if (id == "stem_crown") S["w"]["stemFree"] = false;
     if (id == "caseback" && S["w"]["dust"].get<double>() > 0.5) log("dust_inside");
     spend(2);
     log("installed", {{"part", id}});
@@ -220,7 +238,7 @@ json Session::inspect(const json& c) {
     spend(with == "microscope" ? 3 : 1);
     const string f = p["fault"];
     // Pivot and stone wear are too small for a bench loupe, or hidden while fitted.
-    static const std::vector<string> fine = {"pivot_worn", "stone_chipped", "cannon_loose"};
+    static const std::vector<string> fine = {"pivot_worn", "stone_chipped", "cannon_loose", "pawl_worn"};
     const bool isFine = std::find(fine.begin(), fine.end(), f) != fine.end();
     if (f.empty() || p["known"]) p["seen"] = true;
     if (!f.empty() && p["in"] && (isFine || f == "mainspring_broken")) return good("inspect_hidden", {{"dirt", p["dirt"]}});
@@ -274,7 +292,7 @@ json Session::wind(const json& c) {
     const bool crown = in("stem_crown");
     if (!crown && !(in("ratchet_wheel") && in("click"))) return fail("cannot_wind");
     if (!in("barrel") || !in("barrel_bridge")) return fail("cannot_wind");
-    if (crown && (!in("crown_wheel") || !in("winding_pinion") || !in("sliding_pinion") || !in("ratchet_wheel"))) return fail("winding_dead");
+    if (crown && (!in("ratchet_wheel") || std::any_of(mv["crown_winding"].begin(), mv["crown_winding"].end(), [&](const json& id) { return !in(id); }))) return fail("winding_dead");
     if (!in("click") || S["w"]["p"]["click"]["fault"] != "") return fail("click_dead");
     if (S["w"]["p"]["barrel"]["fault"] == "mainspring_broken") return fail("spring_slips");
     if (!screwsTight("barrel_bridge") || !screwsTight("ratchet_wheel")) return fail("winding_loose");
@@ -289,6 +307,55 @@ json Session::letDown(const json&) {
     if (in("caseback")) return fail("closed");
     if (!in("click") || !in("ratchet_wheel")) return fail("cannot_let_down");
     S["w"]["wound"] = 0; spend(2); log("let_down"); return good("let_down");
+}
+
+json Session::pressLever() { // the lever is pushed from the open back; the crown must be pushed in
+    if (mv["stem"] != "push") return fail("no_push_lever");
+    if (in("caseback")) return fail("closed");
+    if (!in("setting_lever")) return fail("not_installed");
+    S["w"]["stemFree"] = true; spend(0.3); return good("stem_released");
+}
+
+json Session::alignRotor() {
+    if (mv["auto"].empty()) return fail("not_automatic");
+    if (!in("first_reduction") || !in("balance")) return fail("align_first_fit");
+    if (in("rotor")) return fail("rotor_in_way");
+    if (auto r = reachable("first_reduction"); !r.empty()) return fail(r, {{"need", "bridge"}});
+    S["w"]["aligned"] = true; spend(0.5); log("aligned"); return good("aligned");
+}
+
+/// A spell on the wrist. The spring gains turns while the weight swings, and its slipping end stops it from overwinding.
+json Session::wear(const json& c) {
+    if (mv["auto"].empty()) return fail("not_automatic");
+    if (!in("caseback")) return fail("open_case");
+    const double h = c.value("hours", 8.0), from = S["w"]["wound"], use = maxTurns() / mv["facts"]["power_reserve"]["v"].get<double>();
+    const double gain = autoWinds() ? mv["sim"]["wear_turns_per_h"].get<double>() : 0;
+    for (double t = 0; t < h; t += 0.25) {
+        const double w = S["w"]["wound"], burn = evaluate()["running"] ? use : 0;
+        S["w"]["wound"] = std::clamp(w + (gain - burn) * 0.25, 0.0, maxTurns());
+    }
+    const bool alive = evaluate()["running"]; spend(h * 60);
+    if (!alive) S["w"]["timeSet"] = S["w"]["dateSet"] = false;
+    S["w"]["worn"] = {{"from", from / maxTurns() * 100}, {"to", S["w"]["wound"].get<double>() / maxTurns() * 100}, {"ok", autoWinds()}};
+    log("worn", S["w"]["worn"]); return good(autoWinds() ? "worn_ok" : "worn_bad", S["w"]["worn"]);
+}
+
+/// Crown positions: first click for the date, second for the time.
+json Session::setClock(const json& c) {
+    if (mv["calendar"].empty()) return fail("no_calendar");
+    if (!in("stem_crown")) return fail("cannot_wind");
+    const string what = c.at("what"); auto& w = S["w"];
+    if (what == "date") {
+        if (!allSound({"date_wheel_a", "date_wheel_b", "date_wheel_c", "date_wheel_e", "date_setting_wheel"}) || !dateWorks()) return fail("date_dead");
+        if (dateDanger()) {
+            if (S["mode"] != "pro") return fail("date_danger");
+            damage("date_setting_wheel", "teeth_worn"); w["dateSet"] = false; return fail("date_damage");
+        }
+        w["dateSet"] = true; spend(1); return good("date_set");
+    }
+    if (what == "safe") { w["timeSet"] = false; w["shown"] = 6; spend(1); return good("time_safe"); }
+    if (!evaluate()["running"]) return fail("clock_stopped");
+    w["timeSet"] = true; spend(1); return good("time_set");
 }
 
 json Session::demag(const json&) { S["w"]["magnet"] = 0; spend(2); log("demagnetised"); return good("demagnetised"); }
@@ -306,12 +373,12 @@ json Session::evaluate(const string& pos) const {
     json r = {{"running", false}, {"amplitude", 0}, {"rate", 0}, {"beatError", 0}, {"reasons", json::array()}};
     auto why = [&](const string& code, const string& part) { r["reasons"].push_back({{"code", code}, {"part", part}}); };
     // 1. Is there an unbroken path from barrel to balance?
-    for (const char* id : {"barrel", "barrel_bridge", "ratchet_wheel", "click", "centre_wheel", "third_wheel", "fourth_wheel", "escape_wheel", "train_bridge", "pallet_fork", "pallet_bridge", "balance"}) {
+    for (const string id : mv["path"]) {
         if (!in(id)) { why("missing", id); continue; }
         const string f = w["p"][id]["fault"];
         if (f == "mainspring_broken" || f == "power_released" || f == "shellac_loosened") why("broken", id);
     }
-    for (const char* id : {"barrel_bridge", "train_bridge", "pallet_bridge", "balance", "ratchet_wheel"}) if (in(id) && !screwsTight(id)) why("loose", id);
+    for (const string id : mv["tight"]) if (in(id) && !screwsTight(id)) why("loose", id);
     if (w["wound"].get<double>() <= 0.02) why("unwound", "barrel");
     if (!r["reasons"].empty()) return r;
 
@@ -351,7 +418,7 @@ json Session::evaluate(const string& pos) const {
     const double E = impulsePerBeat(escT, mv["facts"]["train"]["v"]["escape"], escEff);
 
     // 3. The oscillator.
-    const double nominal = w.value("clone", false) ? 3.0 : mv["facts"]["frequency_vph"]["v"].get<double>() / 7200; // a look-alike keeps time, at its own beat
+    const double nominal = mv["facts"]["frequency_vph"]["v"].get<double>() / 7200 * (w.value("clone", false) ? 1.2 : 1.0); // a look-alike keeps time, at its own beat
     const bool fast = nominal < 2.9 && w["p"]["balance"].value("variant", "") == "fast";
     Oscillator o; o.inertia = sim["balance_inertia_kgm2"]; o.freqHz = fast ? 3.0 : nominal; o.Q = sim["Q"]; o.coulomb = sim["coulomb_Nm"];
     const bool vertical = pos != "DU" && pos != "DD";
@@ -376,6 +443,7 @@ json Session::evaluate(const string& pos) const {
     r["running"] = true; r["rate"] = rate; r["beatError"] = std::fabs(w["beat"].get<double>()); r["freqHz"] = o.freqHz;
     const bool cannon = in("cannon_pinion") && w["p"]["cannon_pinion"]["fault"] != "cannon_loose";
     r["handsDriven"] = cannon && in("minute_wheel") && in("hour_wheel");
+    if (!mv["auto"].empty()) { r["autoWinds"] = autoWinds(); r["dateWorks"] = dateWorks(); }
     return r;
 }
 
@@ -399,8 +467,7 @@ json Session::timegrapher(const json& c) {
 }
 
 json Session::advance(double h, bool charge) {
-    const double perTurn = maxTurns() / (mv["facts"]["power_reserve"]["v"].get<double>());
-    
+    const double perTurn = maxTurns() / mv["facts"]["power_reserve"]["v"].get<double>();
     json e = evaluate();
     double ran = 0;
     if (e["running"]) {
@@ -409,6 +476,7 @@ json Session::advance(double h, bool charge) {
     }
 
     if (charge) spend(h * 60);
+    if (ran < h) S["w"]["timeSet"] = S["w"]["dateSet"] = false;
     S["w"]["ran"] = ran;
     log("ran", {{"hours", ran}, {"of", h}});
     return good("ran", {{"hours", ran}, {"of", h}});

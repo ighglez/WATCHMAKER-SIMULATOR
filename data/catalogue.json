@@ -1,5 +1,5 @@
 {
- "note": "Reference data only. Just one watch is playable. Audemars Piguet has three verified references, one short of the four required.",
+ "note": "Reference data only. Two watches are playable. Audemars Piguet has three verified references, one short of the four required.",
  "watches": [
   {
    "maker": "Tissot",
@@ -639,6 +639,46 @@
     }
    },
    "playable": false
+  },
+  {
+   "maker": "Seiko",
+   "model": "Seiko 5 Sports 24-hour",
+   "reference": "SSA065K1",
+   "calibre": "4R37",
+   "movementMaker": "Seiko",
+   "type": "Automatic with manual winding, date, 24-hour hand",
+   "status": "partial",
+   "facts": {
+    "power_reserve": {
+     "v": "approx. 41 h",
+     "s": "confirmed",
+     "src": [
+      "seiko_manual"
+     ]
+    },
+    "jewels": {
+     "v": 24,
+     "s": "confirmed",
+     "src": [
+      "seiko_4r37a"
+     ]
+    },
+    "frequency": {
+     "v": "21,600 vph",
+     "s": "confirmed",
+     "src": [
+      "seiko_4r37a"
+     ]
+    },
+    "water": {
+     "v": "10 bar",
+     "s": "partial",
+     "src": [
+      "watchspree"
+     ]
+    }
+   },
+   "playable": true
   }
  ]
 }

@@ -41,11 +41,17 @@ static bool follow(Session& s, const std::function<bool(const json&)>& stop, boo
             for (auto* src : {&MV, &WA}) for (auto& p : (*src)["parts"]) if (!w["p"][p["id"].get<string>()]["in"]) { if (p["clean"] == "machine") a.push_back(p["id"]); if (p["clean"] == "gentle") g.push_back(p["id"]); }
             D(s, "clean", {{"method", "machine"}, {"parts", a}}); r = D(s, "clean", {{"method", "gentle"}, {"parts", g}}); D(s, "clean", {{"method", "blower"}}); }
         else if (st == "demag") r = D(s, "demag");
+        else if (st == "press_lever") r = D(s, "press_lever");
+        else if (st == "align") r = D(s, "align");
+        else if (st == "wear") r = D(s, "wear", {{"hours", 8}});
+        else if (st == "set_safe") r = D(s, "set", {{"what", "safe"}});
+        else if (st == "set_date") r = D(s, "set", {{"what", "date"}});
+        else if (st == "set_time") r = D(s, "set", {{"what", "now"}});
         else if (st == "oil") r = D(s, "lube", {{"point", h["point"]}, {"oil", h["oil"]}, {"dose", 0.5}});
         else if (st == "wind") r = D(s, "wind", {{"turns", 10}});
         else if (st == "beat") r = D(s, "regulate", {{"stud", -W(s)["beat"].get<double>()}});
         else if (st == "rate") r = D(s, "regulate", {{"index", -s.evaluate()["rate"].get<double>()}});
-        else if (st == "pressure") r = D(s, "pressure", {{"mode", "dry"}, {"bar", 5}});
+        else if (st == "pressure") r = D(s, "pressure", {{"mode", "dry"}, {"bar", WA["facts"]["water_resistance_bar"]["v"]}});
         else { std::printf("  no handler for %s\n", st.c_str()); return false; }
         if (trace) std::printf("   %s -> %s\n", h.dump().c_str(), r.value("code", "?").c_str());
         if (!r.value("ok", true)) { std::printf("  step %s refused: %s\n", h.dump().c_str(), r.dump().c_str()); return false; }
@@ -150,6 +156,51 @@ int main() {
         Session a = rich(9); D(a, "new_job"); D(a, "timegrapher"); Session b(MV, WA, 77); b.load(json::parse(a.save().dump()));
         CHECK(D(a, "timegrapher").dump() == D(b, "timegrapher").dump()); CHECK(a.save() == b.save());
         CHECK(D(b, "load", {{"state", {{"version", 9}}}})["ok"] == false);
+    }
+    std::printf("Seiko 4R37A\n");
+    const json MV1 = MV, WA1 = WA; MV = rd("/movements/seiko_4r37a.json"); WA = rd("/watches/seiko_ssa065.json");
+    {
+        json src = rd("/sources.json"); std::map<string, bool> ids; for (auto& s : src["sources"]) ids[s["id"]] = true;
+        std::function<void(const json&)> walk = [&](const json& j) { if (j.is_object() && j.contains("src") && j.contains("s")) { for (auto& x : j["src"]) CHECK(ids.count(x)); if (j["s"] == "confirmed" || j["s"] == "partial") CHECK(!j["src"].empty()); } if (j.is_structured()) for (auto& x : j) walk(x); };
+        walk(MV); walk(WA);
+        auto t = MV["facts"]["train"]["v"]; auto g = [&](const char* k) { return t[k].get<double>(); };
+        NEAR(g("centre") / g("third_pinion") * g("third") / g("fourth_pinion") * g("fourth") / g("escape_pinion") * 2 * g("escape"), 21600, 1e-6);
+        NEAR(g("centre") / g("third_pinion") * g("third") / g("fourth_pinion"), 60, 1e-9); // centre seconds: one turn a minute
+        std::map<string, int> at; int k = 0; for (auto* s : {&MV, &WA}) for (auto& p : (*s)["parts"]) at[p["id"]] = k++;
+        for (auto* s : {&MV, &WA}) for (auto& p : (*s)["parts"]) for (auto& n : p["needs"]) CHECK(at.count(n) && at[n] < at[p["id"]]);
+        int screws = 0; for (auto& p : MV["parts"]) for (auto& q : p["screws"]) screws += q["n"].get<int>(); CHECK(screws == 19); // the guide lists 20; one belongs to the lower plate, kept on its bridge
+    }
+    {
+        Session s(MV, WA, 3); const json e = s.evaluate(); std::printf("  amplitude %.0f, vertical %.0f, rate %.1f\n", e["amplitude"].get<double>(), s.evaluate("CD")["amplitude"].get<double>(), e["rate"].get<double>());
+        CHECK(e["running"]); CHECK(e["amplitude"] > 275 && e["amplitude"] < 312); CHECK(e["autoWinds"]); CHECK(e["dateWorks"]);
+        const double a = D(s, "advance", {{"hours", 24}})["hours"], b = D(s, "advance", {{"hours", 60}})["hours"]; std::printf("  runs %.1f h\n", a + b); NEAR(a + b, 41, 3);
+        CHECK(!s.evaluate()["running"]); CHECK(D(s, "wear", {{"hours", 12}})["code"] == "worn_ok"); CHECK(s.evaluate()["running"]); CHECK(W(s)["wound"] > 4); // the weight alone brings it back
+        D(s, "wear", {{"hours", 200}}); CHECK(W(s)["wound"] <= s.view()["maxTurns"]);
+        json j = s.save(); j["w"]["p"]["pawl_lever"]["fault"] = "pawl_worn"; s.load(j); D(s, "wear", {{"hours", 60}}); CHECK(!s.evaluate()["running"]); CHECK(D(s, "wind", {{"turns", 9}})["ok"]); CHECK(s.evaluate()["running"]); // crown still winds
+    }
+    for (int type = 0; type < 9; ++type) {
+        Session s = rich(10 + type); D(s, "new_job", {{"type", type}}); const bool ok = follow(s, until("deliver")); CHECK(ok); if (!ok) { std::printf("  type %d\n", type); continue; }
+        const json r = D(s, "deliver"); CHECK(r["ok"]); const double sc = r["report"]["score"]; std::printf("  type %d score %.0f net %.0f\n", type, sc, r["report"]["net"].get<double>()); CHECK(sc >= 94);
+        if (sc < 100) std::printf("%s\n", r["report"]["checks"].dump().c_str());
+    }
+    for (int type = 0; type < 9; ++type) { Session s = rich(30 + type); D(s, "new_job", {{"type", type}}); D(s, "timegrapher"); D(s, "quote", {{"total", 200}}); const json r = D(s, "deliver"); CHECK(r["report"]["score"] < 65); }
+    {   // the stem is released by a push, not a screw
+        Session s(MV, WA, 1); CHECK(D(s, "press_lever")["code"] == "closed"); D(s, "turn", {{"screw", "caseback_thread_1"}, {"turns", -3}, {"tool", "case_wrench"}}); D(s, "remove", {{"part", "caseback"}, {"tool", "case_wrench"}});
+        CHECK(D(s, "remove", {{"part", "stem_crown"}, {"tool", "tweezers"}})["code"] == "stem_locked_push"); CHECK(D(s, "press_lever")["ok"]); CHECK(D(s, "remove", {{"part", "stem_crown"}, {"tool", "tweezers"}})["ok"]);
+    }
+    {   // weight alignment, p. 14
+        Session s = rich(6); D(s, "new_job", {{"type", 0}}); CHECK(follow(s, until("align"))); CHECK(D(s, "install", {{"part", "rotor"}, {"tool", "tweezers"}})["code"] == "not_aligned"); CHECK(D(s, "align")["ok"]); CHECK(D(s, "install", {{"part", "rotor"}, {"tool", "tweezers"}})["ok"]);
+    }
+    {   // never change the date between 9 p.m. and 1 a.m.
+        Session s(MV, WA, 1); json j = s.save(); j["w"]["timeSet"] = false; j["w"]["shown"] = 22; s.load(j); CHECK(D(s, "set", {{"what", "date"}})["code"] == "date_danger"); D(s, "set", {{"what", "safe"}}); CHECK(D(s, "set", {{"what", "date"}})["ok"]);
+        j["mode"] = "pro"; s.load(j); CHECK(D(s, "set", {{"what", "date"}})["code"] == "date_damage"); CHECK(W(s)["p"]["date_setting_wheel"]["fault"] == "teeth_worn");
+    }
+    {   // both watches in one workshop
+        Session s(json::array({MV1, MV}), json::array({WA1, WA}), 8); CHECK(s.save()["watch"] == "tissot_t119"); D(s, "new_job"); CHECK(s.save()["watch"] == "tissot_t119"); Session b(json::array({MV1, MV}), json::array({WA1, WA}), 9);
+        json j = s.save(); j["job"] = nullptr; j["history"] = json::array({{{"id", 1}}}); s.load(j); D(s, "new_job"); CHECK(s.save()["watch"] == "seiko_ssa065"); CHECK(s.save()["job"]["complaint"] == "not_self_winding"); CHECK(D(s, "timegrapher", {{"lift", 53}})["vph"] == 21600);
+        b.load(s.save()); CHECK(b.save() == s.save()); CHECK(b.view()["order"] == s.view()["order"]); CHECK(D(b, "load", {{"state", {{"version", 3}, {"watch", "nope"}}}})["ok"] == false); CHECK(b.view()["watch"] == "seiko_ssa065");
+        json old = Session(MV1, WA1, 4).save(); old["version"] = 2; old.erase("watch"); for (const char* k : {"stemFree", "aligned", "timeSet", "dateSet", "shown", "worn"}) old["w"].erase(k); b.load(old); CHECK(b.save()["watch"] == "tissot_t119"); CHECK(b.evaluate()["running"]); // an older save still opens
+        bool seenS = false, seenT = false; for (int i = 0; i < 6; ++i) { const json l = D(b, "dealer", {{"act", "list"}, {"refresh", true}}); for (auto& o : l["offers"]) (o["watch"] == "seiko_ssa065" ? seenS : seenT) = true; } CHECK(seenS && seenT);
     }
     std::printf("%d checks, %d failed\n", checks, failed); return failed ? 1 : 0;
 }

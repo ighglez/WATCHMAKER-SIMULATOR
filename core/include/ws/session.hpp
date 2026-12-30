@@ -10,19 +10,21 @@ using json = nlohmann::json;
 
 class Session {
 public:
+    /// One movement and one watch, or two equally long arrays: every model the workshop can receive.
     Session(const json& movement, const json& watch, unsigned seed = 1);
 
     json handle(const json& cmd);          ///< {"op":"remove","part":"balance",...} -> {"ok","code",...}
     json view() const;                     ///< Full state plus derived values, for the UI.
     json save() const { return S; }
-    void load(const json& s);
+    void load(json s);
 
     // Used by the UI and by tests.
     json evaluate(const std::string& pos = "DU") const; ///< True physical condition of the movement now.
     json hint() const;                                  ///< Next step for Learn mode.
 
 private:
-    json mv, watch;
+    json models;     // [{mv, watch}]
+    json mv, watch;  // the model on the bench
     json parts;      // id -> definition, movement and case merged
     std::vector<std::string> order;
     json S;          // everything mutable
@@ -37,7 +39,7 @@ private:
     void ledger(const std::string& cat, double amount, const std::string& note);
 
     double rnd();
-    bool in(const std::string& id) const { return S["w"]["p"][id]["in"]; }
+    bool in(const std::string& id) const { auto& p = S["w"]["p"]; return p.contains(id) && p[id]["in"].get<bool>(); }
     bool screwsTight(const std::string& id) const;
     json screwDef(const std::string& id, std::string& owner) const;
     void log(const std::string& code, const json& params = json::object());
@@ -47,6 +49,10 @@ private:
     double maxTurns() const, ratio() const;
     void spend(double minutes);
     std::string reachable(const std::string& id) const;
+    void use(const std::string& watchId);
+    bool stemHeld() const, allSound(const json& ids) const, autoWinds() const, dateWorks() const;
+    double shownHour() const; bool dateDanger() const;
+    json pressLever(), alignRotor(), wear(const json&), setClock(const json&);
 };
 
 double freeAt(const json& screw); // turns out at which a screw or fastener lets go

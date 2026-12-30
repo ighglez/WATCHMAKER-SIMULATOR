@@ -35,9 +35,14 @@
   "needed": "Tissot service documentation"
  },
  {
-  "item": "Seiko 4R35/4R36 technical guide",
-  "impact": "The closely related 4R37A guide has been read, but no Seiko movement is modelled yet",
-  "needed": "Seiko guide for the exact calibre"
+  "item": "Seiko 4R37A tooth counts, amplitude and mainspring data",
+  "impact": "Train counts and torque are invented to give the documented beat and reserve",
+  "needed": "Seiko drawing or a measured movement"
+ },
+ {
+  "item": "Seiko SSA065K1 official product page",
+  "impact": "Case data come from retail listings, which disagree on thickness and lug width",
+  "needed": "Seiko specification sheet for the reference"
  },
  {
   "item": "Fourth Audemars Piguet reference",

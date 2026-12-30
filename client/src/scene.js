@@ -1,15 +1,11 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { computeBoundsTree, acceleratedRaycast } from 'three-mesh-bvh';
-import { buildParts, screwMesh, mats } from './model.js';
-import { SCREWS, OIL, TRAIN } from './layout.js';
+import { buildParts, screwMesh } from './model.js';
+import { buildSeiko } from './model_seiko.js';
+const KITS = { eta_6498_1: buildParts, seiko_4r37a: buildSeiko };
 
 THREE.BufferGeometry.prototype.computeBoundsTree = computeBoundsTree; THREE.Mesh.prototype.raycast = acceleratedRaycast;
-
-// Tray slots in world mm [x, z].
-const SLOT = {}; const small = ['escape_wheel', 'fourth_wheel', 'third_wheel', 'centre_wheel', 'pallet_fork', 'pallet_bridge', 'click', 'click_spring', 'crown_ring', 'crown_wheel', 'ratchet_wheel', 'setting_lever', 'winding_pinion', 'sliding_pinion', 'yoke', 'yoke_spring', 'setting_wheel', 'minute_wheel', 'setting_jumper', 'cannon_pinion', 'hour_wheel', 'hour_hand', 'seconds_hand', 'minute_hand', 'crown_gasket', 'setting_wheel_2'];
-small.forEach((id, i) => SLOT[id] = [34 + (i % 4) * 13.5, -40 + Math.floor(i / 4) * 13]);
-Object.assign(SLOT, { movement_in_case: [-60, 40], minute_hand: [70, 34], barrel: [94, -38], balance: [94, -14], train_bridge: [96, 12], barrel_bridge: [96, 38], dial: [132, -26], caseback: [134, 22], caseback_gasket: [134, 22], case_middle: [-58, -6], strap: [-112, 0], stem_crown: [70, 51] });
 
 /** A dark studio with softboxes. Polished metal only looks like metal when it has something bright AND something dark to reflect. */
 function studio() {
@@ -30,13 +26,21 @@ export class Scene {
     const fill = new THREE.DirectionalLight(0xdfeaff, .25); fill.position.set(80, 60, 60); s.add(fill);
     this.bench();
     this.pivot = new THREE.Group(); s.add(this.pivot); this.flipQ = new THREE.Quaternion();
-    const { parts, spin } = buildParts(); this.parts = parts; this.spin = spin; this.info = {};
-    for (const [id, g] of Object.entries(parts)) { s.add(g); const b = new THREE.Box3().setFromObject(g); this.info[id] = { c: b.getCenter(new THREE.Vector3()), min: b.min.z, max: b.max.z, hand: id.endsWith('_hand') || ['hour_wheel', 'setting_jumper', 'yoke', 'yoke_spring', 'setting_lever', 'minute_wheel', 'cannon_pinion', 'setting_wheel', 'setting_wheel_2'].includes(id), r: b.getSize(new THREE.Vector3()).length() / 2, t: 1, where: null }; g.traverse(o => { if (o.isMesh) { o.userData.part = id; o.geometry.computeBoundsTree(); } }); }
-    this.screws = {}; for (const [k, v] of Object.entries(SCREWS)) if (v) { const g = screwMesh(v[4], k.startsWith('crown_wheel') ? 'left' : ''); g.traverse(o => { if (o.isMesh) { o.userData.screw = k; } }); s.add(g); this.screws[k] = { g, v, ang: Math.random() * 3, out: 0, vis: true }; }
-    this.oil = {}; for (const [k, v] of Object.entries(OIL)) { const m = new THREE.Mesh(new THREE.TorusGeometry(.95, .1, 10, 36), new THREE.MeshBasicMaterial({ color: 0xffd23c, depthTest: false, transparent: true })); m.renderOrder = 9; m.userData.oil = k; const hit = new THREE.Mesh(new THREE.CircleGeometry(1.3, 20), new THREE.MeshBasicMaterial({ visible: false, side: 2 })); hit.userData.oil = k; const g = new THREE.Group(); g.add(m, hit); g.visible = false; s.add(g); this.oil[k] = { g, m, v }; }
     this.seat = new THREE.Mesh(new THREE.RingGeometry(1.0, 1.2, 40), new THREE.MeshBasicMaterial({ color: 0xffd23c, transparent: true, opacity: .9, depthTest: false, side: 2 })); this.seat.renderOrder = 9; this.seat.visible = false; s.add(this.seat);
-    this.ray = new THREE.Raycaster(); this.mouse = new THREE.Vector2(9, 9); this.hl = new Set(); this.time = 0; this.slow = 1; this.truth = {}; this.beatN = 0;
+    this.hl = new Set(); this.ray = new THREE.Raycaster(); this.mouse = new THREE.Vector2(9, 9); this.time = 0; this.slow = 1; this.truth = {}; this.beatN = 0;
     this.view('watch', true); addEventListener('resize', () => this.size()); this.size();
+  }
+  /** Puts the parts of another watch on the bench. Built models are kept, so switching back is instant. */
+  use(movement, defs) {
+    if (this.model === movement) return; this.model = movement; this.highlight([]); this.carry = null; this.showOil = null; this.swing = 0;
+    if (this.kit) { for (const g of Object.values(this.parts)) this.s.remove(g); for (const x of Object.values(this.screws)) this.s.remove(x.g); for (const o of Object.values(this.oil)) this.s.remove(o.g); }
+    const s = this.s; this.built ||= {}; const old = this.built[movement]; if (old) { Object.assign(this, old); this.holder.scale.set(this.kit.holder, 1, this.kit.holder); for (const g of [...Object.values(this.parts), ...Object.values(this.screws).map(x => x.g), ...Object.values(this.oil).map(o => o.g)]) s.add(g); return; }
+    const kit = this.kit = KITS[movement]();
+    const { parts, spin } = kit; this.parts = parts; this.spin = spin; this.slot = kit.slots(); this.info = {}; this.holder.scale.set(kit.holder, 1, kit.holder);
+    for (const [id, g] of Object.entries(parts)) { s.add(g); const b = new THREE.Box3().setFromObject(g); this.info[id] = { c: b.getCenter(new THREE.Vector3()), min: b.min.z, max: b.max.z, hand: defs[id]?.side === 'dial' && id !== 'dial' && !kit.noFlip?.includes(id), r: b.getSize(new THREE.Vector3()).length() / 2, t: 1, where: null }; g.traverse(o => { if (o.isMesh) { o.userData.part = id; o.geometry.computeBoundsTree(); } }); }
+    this.screws = {}; for (const [k, v] of Object.entries(kit.SCREWS)) if (v) { const g = screwMesh(v[4], defs[Object.keys(defs).find(p => defs[p].screws.some(q => k.startsWith(q.id + '_')))]?.screws[0].thread === 'left' ? 'left' : ''); g.traverse(o => { if (o.isMesh) { o.userData.screw = k; } }); s.add(g); this.screws[k] = { g, v, ang: Math.random() * 3, out: 0, vis: true }; }
+    this.oil = {}; for (const [k, v] of Object.entries(kit.OIL)) { const m = new THREE.Mesh(new THREE.TorusGeometry(.95, .1, 10, 36), new THREE.MeshBasicMaterial({ color: 0xffd23c, depthTest: false, transparent: true })); m.renderOrder = 9; m.userData.oil = k; const hit = new THREE.Mesh(new THREE.CircleGeometry(1.3, 20), new THREE.MeshBasicMaterial({ visible: false, side: 2 })); hit.userData.oil = k; const g = new THREE.Group(); g.add(m, hit); g.visible = false; s.add(g); this.oil[k] = { g, m, v }; }
+    this.built[movement] = { kit, parts: this.parts, spin: this.spin, slot: this.slot, info: this.info, screws: this.screws, oil: this.oil };
   }
   bench() {
     const c = document.createElement('canvas'); c.width = c.height = 1024; const g = c.getContext('2d'); g.fillStyle = '#5d6d66'; g.fillRect(0, 0, 1024, 1024); for (let i = 0; i < 26000; i++) { const v = 76 + Math.random() * 44 | 0; g.fillStyle = `rgba(${v},${v + 12},${v + 6},.22)`; g.fillRect(Math.random() * 1024, Math.random() * 1024, 2, 2); }
@@ -57,7 +61,7 @@ export class Scene {
   focus(id, screw) { const o = screw && this.screws[screw] ? this.screws[screw].g : this.parts[id]; if (!o) return; const c = new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3()), r = screw && this.screws[screw] ? 5 : Math.max(5, this.info[id].r); const d = r * 3.4 + 12; this.fly = { t: c, p: c.clone().add(new THREE.Vector3(0, d * .93, d * .36)) }; }
   /** Mirror the simulation state: where every part and screw is. */
   sync(st, first) {
-    this.st = st; const w = st.w; this.truth = st.truth; const cased = w.p.movement_in_case.in; this.cased = cased;
+    this.st = st; const w = st.w; this.kit.pose?.(st); this.truth = st.truth; const cased = w.p.movement_in_case.in; this.cased = cased;
     const dialUp = cased ? !!this.peek : w.up === 'dial'; this.flipTo = dialUp ? Math.PI : 0; this.holder.visible = !cased;
     for (const [id, i] of Object.entries(this.info)) { const p = w.p[id]; let where = p.in ? 'home' : 'tray'; if (id === 'case_middle') where = cased ? 'home' : 'tray'; if (id === 'crown_gasket' && p.in && !w.p.stem_crown.in) where = 'stem'; if (p.lost) where = 'lost'; if (i.where !== where) { i.from = i.where && !first ? this.parts[id].matrixWorld.clone() : null; i.t = i.from ? 0 : 1; i.where = where; } this.parts[id].visible = where !== 'lost'; }
     for (const [k, q] of Object.entries(this.screws)) { const x = w.s[k]; q.vis = x.in; if (q.out !== x.out) { q.ang += (q.out - x.out) * 2 * Math.PI; q.out = x.out; } }
@@ -88,7 +92,7 @@ export class Scene {
         const d = this.disp || new THREE.Vector2(20, 0), up = this.st.w.up === 'dial' ? -1 : 1, near = Math.max(0, Math.min(1, (d.length() - .4) / 4)); g.matrix.copy(this.pivot.matrixWorld).multiply(new THREE.Matrix4().makeTranslation(d.x, d.y, up * (.8 + 2.4 * near))); i.t = 1; i.from = null;
         this.seat.visible = this.showSeat; this.seat.position.copy(h); this.seat.position.y += 2; this.seat.rotation.x = -Math.PI / 2; const s = Math.max(1.2, Math.min(6, i.r * .5)); this.seat.scale.setScalar(s); this.seat.material.color.set(d.length() < .6 ? 0x5dff9a : d.length() < 1.2 ? 0xffd23c : 0xff6b4a); g.matrixWorldNeedsUpdate = true; continue;
       }
-      if (i.where === 'home') m.copy(this.pivot.matrixWorld); else { const [x, z] = SLOT[id] || [120, 0], over = id === 'dial' || i.hand; const flat = id === 'stem_crown' || id === 'crown_gasket'; m.compose(v.set(x - i.c.x, (id === 'case_middle' || id === 'strap' || id === 'movement_in_case' ? -6.2 : -5.4) - i.min + (id === 'caseback' ? .7 : 0), z + i.c.y), base, one); if (over) { m.compose(v.set(x + i.c.x, -5.4 + i.max, z + i.c.y), base.clone().multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI)), one); } if (flat) m.elements[13] += .1; if (i.where === 'stem') m.compose(v.set(SLOT.stem_crown[0] - this.info.stem_crown.c.x, -5.3 - this.info.stem_crown.min, SLOT.stem_crown[1] + this.info.stem_crown.c.y), base, one); }
+      if (i.where === 'home') m.copy(this.pivot.matrixWorld); else { const [x, z] = this.slot[id] || [120, 0], over = id === 'dial' || i.hand; const flat = id === 'stem_crown' || id === 'crown_gasket'; m.compose(v.set(x - i.c.x, (id === 'case_middle' || id === 'strap' || id === 'movement_in_case' ? -6.2 : -5.4) - i.min + (id === 'caseback' ? .7 : 0), z + i.c.y), base, one); if (over) { m.compose(v.set(x + i.c.x, -5.4 + i.max, z + i.c.y), base.clone().multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI)), one); } if (flat) m.elements[13] += .1; if (i.where === 'stem') m.compose(v.set(this.slot.stem_crown[0] - this.info.stem_crown.c.x, -5.3 - this.info.stem_crown.min, this.slot.stem_crown[1] + this.info.stem_crown.c.y), base, one); }
       if (i.t < 1 && i.from) { i.t = Math.min(1, i.t + dt * 1.9); const e = i.t * i.t * (3 - 2 * i.t), p0 = new THREE.Vector3(), q0 = new THREE.Quaternion(); i.from.decompose(p0, q0, sc); m.decompose(v, q, sc); v.lerpVectors(p0, v.clone(), e); v.y += Math.sin(e * Math.PI) * 16; q.slerpQuaternions(q0, q.clone(), e); m.compose(v, q, one); }
       g.matrix.copy(m); g.matrixWorldNeedsUpdate = true;
     }
@@ -97,13 +101,11 @@ export class Scene {
     for (const [k, o] of Object.entries(this.oil)) { o.g.visible = !!this.showOil?.has(k); if (!o.g.visible) continue; const [x, y, z, d] = o.v; o.g.matrixAutoUpdate = false; const s = 1 + .12 * Math.sin(this.time * 5); o.g.matrix.copy(this.pivot.matrixWorld).multiply(m.makeTranslation(x, y, z + d * .3)).multiply(new THREE.Matrix4().makeScale(s, s, 1)); o.g.matrixWorldNeedsUpdate = true; }
     if (this.headless) this.s.updateMatrixWorld(); else this.r.render(this.s, this.cam);
   }
-  /** Runs the train at its true ratios, stepped by the escapement. */
+  /** Swings the oscillator and steps the escapement; each movement turns its own wheels. */
   animate(dt) {
-    const t = this.truth, sp = this.spin; if (!t?.running) return; const f = t.freqHz, A = t.amplitude * Math.PI / 180; this.ph = (this.ph || 0) + dt * this.slow * f * 2 * Math.PI;
-    const th = A * Math.sin(this.ph); sp.balance.rotation.z = th; sp.hairspring.rotation.z = th * .5; sp.hairspring.scale.setScalar(1 - .012 * th); const n = Math.floor(this.ph / Math.PI), fr = (this.ph / Math.PI) % 1, b = n + Math.min(1, fr / .09);
+    this.kit.always?.(dt, this); const t = this.truth; if (!t?.running) return; const f = t.freqHz, A = t.amplitude * Math.PI / 180; this.ph = (this.ph || 0) + dt * this.slow * f * 2 * Math.PI;
+    const th = A * Math.sin(this.ph), n = Math.floor(this.ph / Math.PI), fr = (this.ph / Math.PI) % 1, b = n + Math.min(1, fr / .09); this.spin.hairspring.scale.setScalar(1 - .012 * th);
     if (n !== this.beatN) { this.beatN = n; this.onBeat?.(n); }
-    const L = .087 * (n % 2 ? 1 : -1); sp.pallet_fork.rotation.z = Math.atan2(.657, .754) + (fr < .09 ? -L + 2 * L * fr / .09 : L);
-    const e = b * Math.PI / TRAIN.escape; sp.escape_wheel.rotation.z = -e; const w4 = e * TRAIN.escapePinion / TRAIN.fourth; sp.fourth_wheel.rotation.z = w4; const w3 = w4 * TRAIN.fourthPinion / TRAIN.third; sp.third_wheel.rotation.z = -w3; const wc = w3 * TRAIN.thirdPinion / TRAIN.centre; sp.centre_wheel.rotation.z = wc; sp.barrel.rotation.z = -wc * TRAIN.centrePinion / TRAIN.barrel;
-    sp.seconds_hand.rotation.z = w4; if (t.handsDriven) { sp.minute_hand.rotation.z = wc + .9; sp.cannon_pinion.rotation.z = wc; sp.minute_wheel.rotation.z = -wc / 3; sp.hour_hand.rotation.z = wc / 12 - 1.05 + .3; sp.hour_wheel.rotation.z = wc / 12; }
+    const L = .087 * (n % 2 ? 1 : -1); this.kit.run({ th, e: b * Math.PI / 15, L: fr < .09 ? -L + 2 * L * fr / .09 : L, st: this.st });
   }
 }

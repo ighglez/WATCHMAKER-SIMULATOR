@@ -1,9 +1,12 @@
 # Watchmaker Simulator
 
-A technically grounded watch-repair simulator. This is **Phase 1**: one watch, serviced from reception to delivery.
+A technically grounded watch-repair simulator. Two watches can be serviced from reception to delivery:
 
-- **Watch:** Tissot Heritage Petite Seconde T119.405.16.037.00
-- **Movement:** ETA 6498-1, hand-wound, 18,000 vph
+| Watch | Movement | Type |
+|---|---|---|
+| Tissot Heritage Petite Seconde T119.405.16.037.00 | ETA 6498-1 | Hand-wound, 18,000 vph |
+| Seiko 5 Sports SSA065K1 | Seiko 4R37A | Automatic, date and 24-hour hand, 21,600 vph |
+
 - **Languages:** English and Spanish
 
 See [docs/STATUS.md](docs/STATUS.md) for what is built, what is approximate and what does not exist yet.
@@ -29,10 +32,10 @@ Game client, needs Node 20 or later:
 cd client && npm install && npm run build
 ```
 
-Play test, using real mouse input. The argument is the fault type, 0 to 6. It needs Playwright:
+Play test, using real mouse input. The arguments are the fault type (0 to 6, or 0 to 8 for the Seiko), the language and the watch. It needs Playwright:
 
 ```bash
-cd client && node test/play.mjs 0 en
+cd client && node test/play.mjs 7 en seiko_ssa065
 ```
 
 Windows package, written to `release/`:
@@ -47,7 +50,7 @@ tools/package_desktop.sh win32-x64
 emcmake cmake -S core -B build/wasm -G Ninja && cmake --build build/wasm && cp build/wasm/ws.js client/src/ws-core.js
 ```
 
-`data/*.json` is generated. Edit `tools/generate_data.py`, then run it with Python 3.
+`data/*.json` is generated. Edit `tools/generate_data.py` or `tools/data_seiko.py`, then run `generate_data.py` with Python 3.
 
 ## Layout
 
@@ -61,4 +64,4 @@ emcmake cmake -S core -B build/wasm -G Ninja && cmake --build build/wasm && cp b
 
 ## Third-party code
 
-nlohmann/json, Three.js, three-mesh-bvh, esbuild and Electron, all MIT licensed. Tissot and ETA are trademarks of their owners. This project is not affiliated with them, and contains none of their drawings, manuals or CAD.
+nlohmann/json, Three.js, three-mesh-bvh, esbuild and Electron, all MIT licensed. Tissot, ETA and Seiko are trademarks of their owners. This project is not affiliated with them, and contains none of their drawings, manuals or CAD.

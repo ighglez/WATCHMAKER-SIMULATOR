@@ -3,6 +3,54 @@
  "maker": "ETA SA",
  "name": "ETA 6498-1",
  "category": "partially-documented",
+ "document": "CT 6498-1 rev. 12",
+ "path": [
+  "barrel",
+  "barrel_bridge",
+  "ratchet_wheel",
+  "click",
+  "centre_wheel",
+  "third_wheel",
+  "fourth_wheel",
+  "escape_wheel",
+  "train_bridge",
+  "pallet_fork",
+  "pallet_bridge",
+  "balance"
+ ],
+ "tight": [
+  "barrel_bridge",
+  "train_bridge",
+  "pallet_bridge",
+  "balance",
+  "ratchet_wheel"
+ ],
+ "crown_winding": [
+  "crown_wheel",
+  "winding_pinion",
+  "sliding_pinion"
+ ],
+ "hazard": [
+  "pallet_fork",
+  "ratchet_wheel",
+  "click",
+  "barrel_bridge",
+  "train_bridge",
+  "pallet_bridge"
+ ],
+ "stem": "screw",
+ "auto": [],
+ "calendar": [],
+ "variants": [
+  "balance",
+  "fourth_wheel"
+ ],
+ "limits": {
+  "s": "approximation",
+  "src": [],
+  "kind": "mean",
+  "note": "Game criteria. CT 6498-1 gives no rate tolerances."
+ },
  "facts": {
   "type": {
    "v": "manual-winding",

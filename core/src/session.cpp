@@ -5,14 +5,25 @@
 namespace ws {
 using std::string;
 
-Session::Session(const json& m, const json& w, unsigned seed) : mv(m), watch(w), parts(json::object()) {
-    for (auto* src : {&m, &w}) for (auto& p : (*src)["parts"]) parts[p["id"].get<string>()] = p;
-    // Assembly order: the movement data lists parts in the manufacturer's order; dial, hands and case follow. Tests check it against every dependency.
-    for (auto* src : {&m, &w}) for (auto& p : (*src)["parts"]) if (p["side"] == "bridge" || p["side"] == "dial") order.push_back(p["id"]);
-    for (const char* id : {"movement_in_case", "crown_gasket", "stem_crown", "caseback_gasket", "caseback", "strap"}) order.push_back(id);
-    S = {{"version", 2}, {"seed", seed}, {"rng", seed * 2654435761u + 1}, {"cash", 1500}, {"minutes", 9 * 60}, {"rep", 10}, {"xp", 0}, {"equipment", json::array()},
+Session::Session(const json& m, const json& w, unsigned seed) : models(json::array()) {
+    if (m.is_array()) { if (m.empty() || m.size() != w.size()) throw std::runtime_error("models"); for (size_t i = 0; i < m.size(); ++i) models.push_back({{"mv", m[i]}, {"watch", w[i]}}); }
+    else models.push_back({{"mv", m}, {"watch", w}});
+    S = {{"version", 3}, {"seed", seed}, {"rng", seed * 2654435761u + 1}, {"cash", 1500}, {"minutes", 9 * 60}, {"rep", 10}, {"xp", 0}, {"equipment", json::array()},
          {"ledger", json::array()}, {"log", json::array()}, {"job", nullptr}, {"history", json::array()}, {"offers", json::array()}, {"rentDay", 0}, {"mode", "learn"}};
-    setupWatch(json::array(), true);
+    use(models[0]["watch"]["id"]); setupWatch(json::array(), true);
+}
+
+/// Puts another model on the bench. The caller then fills in its condition with setupWatch() or a saved state.
+void Session::use(const string& id) {
+    for (auto& md : models) if (md["watch"]["id"] == id) {
+        mv = md["mv"]; watch = md["watch"]; parts = json::object(); order.clear(); S["watch"] = id;
+        for (auto* src : {&mv, &watch}) for (auto& p : (*src)["parts"]) parts[p["id"].get<string>()] = p;
+        // Assembly order: the movement data lists parts in the manufacturer's order; dial, hands and case follow. Tests check it against every dependency.
+        for (auto* src : {&mv, &watch}) for (auto& p : (*src)["parts"]) if (p["side"] == "bridge" || p["side"] == "dial") order.push_back(p["id"]);
+        for (const char* c : {"movement_in_case", "crown_gasket", "stem_crown", "caseback_gasket", "caseback", "strap"}) order.push_back(c);
+        return;
+    }
+    throw std::runtime_error("unknown watch");
 }
 
 double Session::rnd() { // small LCG so saves replay identically
@@ -34,10 +45,18 @@ void Session::spend(double m) {
     while (S["rentDay"].get<int>() < day) { S["rentDay"] = S["rentDay"].get<int>() + 1; ledger("rent", -22, "workshop"); }
 }
 
-void Session::load(const json& s) { if (s.value("version", 0) != 2) throw std::runtime_error("unsupported save version"); S = s; }
+void Session::load(json s) {
+    if (s.value("version", 0) == 2) { // before the second watch
+        s["version"] = 3; s["watch"] = "tissot_t119"; s["w"].update({{"stemFree", false}, {"aligned", true}, {"timeSet", true}, {"dateSet", true}, {"shown", 0}, {"worn", nullptr}});
+        for (auto& o : s["offers"]) o["watch"] = "tissot_t119";
+    }
+    if (s.value("version", 0) != 3) throw std::runtime_error("unsupported save version");
+    const json old = S; S = s; try { use(s.at("watch")); } catch (...) { S = old; use(old["watch"]); throw; }
+}
 
 json Session::view() const {
     json v = S; v["maxTurns"] = maxTurns(); v["truth"] = evaluate(); v["hint"] = hint(); v["order"] = order;
+    if (!mv["calendar"].empty()) { v["shownHour"] = shownHour(); v["dateDanger"] = dateDanger(); }
     double net = 0; for (auto& l : S["ledger"]) net += l["amount"].get<double>(); v["net"] = net;
     return v;
 }
@@ -58,11 +77,12 @@ json Session::hint() const {
     for (auto& id : order) work |= dirty(id);
     work |= dirty("main_plate");
     for (auto& id : order) if (in(id) && id != "strap" && (id != "crown_gasket" || w["p"][id]["fault"] != "")) off = false;
+    auto stemStep = [&]() -> json { if (mv["stem"] == "push") return {{"step", "press_lever"}, {"part", "setting_lever"}}; return {{"step", "release_stem"}, {"part", "setting_lever"}, {"screw", "setting_lever_screw_1"}}; };
     auto needUp = [&](const string& id) { const string s = parts[id]["side"]; return s != "case" && w["up"] != s; };
     if (work && !off) {
         for (auto it = order.rbegin(); it != order.rend(); ++it) {
             const string id = *it; if (!in(id) || (id == "crown_gasket" && w["p"][id]["fault"] == "")) continue;
-            if (id == "stem_crown" && w["s"]["setting_lever_screw_1"]["out"].get<double>() < 1) return {{"step", "release_stem"}, {"part", "setting_lever"}, {"screw", "setting_lever_screw_1"}};
+            if (id == "stem_crown" && stemHeld()) return stemStep();
             if (!in("caseback") && w["wound"].get<double>() > 0.3 && in("click") && in("ratchet_wheel")) return {{"step", "let_down"}};
             if (needUp(id)) return {{"step", "flip"}, {"side", parts[id]["side"]}};
             for (auto& s : parts[id]["screws"]) for (int i = 1; i <= s["n"].get<int>(); ++i) {
@@ -95,8 +115,9 @@ json Session::hint() const {
         }
         if (!in(id)) {
             if (d["side"] != "case" && in("movement_in_case")) return {{"step", "uncase"}};
-            if (id == "stem_crown" && w["s"]["setting_lever_screw_1"]["out"].get<double>() < 1) return {{"step", "release_stem"}, {"part", "setting_lever"}, {"screw", "setting_lever_screw_1"}};
+            if (id == "stem_crown" && mv["stem"] == "screw" && stemHeld()) return stemStep();
             if (needUp(id)) return {{"step", "flip"}, {"side", d["side"]}};
+            if (id == "rotor" && !w["aligned"].get<bool>()) return {{"step", "align"}, {"part", "first_reduction"}};
             return {{"step", "install"}, {"part", id}, {"tool", d["tool"]}};
         }
         for (auto& s : d["screws"]) for (int i = 1; i <= s["n"].get<int>(); ++i) {
@@ -111,9 +132,14 @@ json Session::hint() const {
             if (needUp(id)) return {{"step", "flip"}, {"side", d["side"]}};
             return {{"step", "oil"}, {"part", id}, {"point", l["id"]}, {"oil", l["ok"][0]}};
         }
-        if (id == "stem_crown" && w["s"]["setting_lever_screw_1"]["torque"].get<double>() < 0.5) return {{"step", "tighten"}, {"part", "setting_lever"}, {"screw", "setting_lever_screw_1"}, {"left", false}};
+        if (id == "stem_crown" && mv["stem"] == "screw" && w["s"]["setting_lever_screw_1"]["torque"].get<double>() < 0.5) return {{"step", "tighten"}, {"part", "setting_lever"}, {"screw", "setting_lever_screw_1"}, {"left", false}};
     }
     if (w["wr"].is_null() || !w["wr"].value("pass", false)) return {{"step", "pressure"}};
+    if (!mv["auto"].empty() && w["worn"].is_null()) return {{"step", "wear"}};
+    if (!mv["calendar"].empty()) {
+        if (!w["dateSet"]) return {{"step", dateDanger() ? "set_safe" : "set_date"}};
+        if (!w["timeSet"]) return {{"step", w["wound"].get<double>() < maxTurns() * 0.1 ? "wind" : "set_time"}};
+    }
     return {{"step", "deliver"}};
 }
 
@@ -141,6 +167,10 @@ json Session::handle(const json& c) {
         if (op == "wind") return wind(c);
         if (op == "letdown") return letDown(c);
         if (op == "demag") return demag(c);
+        if (op == "press_lever") return pressLever();
+        if (op == "align") return alignRotor();
+        if (op == "wear") return wear(c);
+        if (op == "set") return setClock(c);
         if (op == "regulate") return regulate(c);
         if (op == "timegrapher") {
             json r = timegrapher(c);

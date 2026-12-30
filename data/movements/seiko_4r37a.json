@@ -1,0 +1,2075 @@
+{
+ "id": "seiko_4r37a",
+ "maker": "Seiko",
+ "name": "Seiko 4R37A",
+ "category": "partially-documented",
+ "document": "Seiko 4R37A guide",
+ "facts": {
+  "type": {
+   "v": "automatic, with manual winding",
+   "s": "confirmed",
+   "src": [
+    "seiko_4r37a"
+   ],
+   "page": "1"
+  },
+  "base": {
+   "v": "Based on Cal. 4R35B, with a 24-hour hand towards 10 o'clock",
+   "s": "confirmed",
+   "src": [
+    "seiko_4r37a"
+   ],
+   "page": "2"
+  },
+  "functions": {
+   "v": "Hours, minutes, centre seconds, date, 24-hour hand, stop seconds",
+   "s": "confirmed",
+   "src": [
+    "seiko_4r37a"
+   ],
+   "page": "1"
+  },
+  "frequency_vph": {
+   "v": 21600,
+   "s": "confirmed",
+   "src": [
+    "seiko_4r37a"
+   ],
+   "unit": "vph",
+   "page": "1",
+   "note": "The guide says \"5 beats per second\" beside 21,600 per hour, which is 6. Seiko's online manual says 6."
+  },
+  "jewels": {
+   "v": 24,
+   "s": "confirmed",
+   "src": [
+    "seiko_4r37a"
+   ],
+   "page": "1"
+  },
+  "lift_angle": {
+   "v": 53,
+   "s": "confirmed",
+   "src": [
+    "seiko_4r37a"
+   ],
+   "unit": "deg",
+   "page": "1"
+  },
+  "power_reserve": {
+   "v": 41,
+   "s": "confirmed",
+   "src": [
+    "seiko_manual",
+    "seiko_4r37a"
+   ],
+   "unit": "h",
+   "page": "21",
+   "note": "The specification table on p. 1 says about 40 hours. The duration test on p. 21 and the online manual say about 41."
+  },
+  "diameter": {
+   "v": 27.4,
+   "s": "confirmed",
+   "src": [
+    "seiko_4r37a"
+   ],
+   "unit": "mm",
+   "page": "1",
+   "note": "Casing diameter 27.0 mm."
+  },
+  "height": {
+   "v": 5.32,
+   "s": "confirmed",
+   "src": [
+    "seiko_4r37a"
+   ],
+   "unit": "mm",
+   "page": "1"
+  },
+  "regulator": {
+   "v": "Etachron",
+   "s": "confirmed",
+   "src": [
+    "seiko_4r37a"
+   ],
+   "page": "1, 17"
+  },
+  "daily_rate_worn": {
+   "v": "+45 to -35 s/day between 5 and 35 °C",
+   "s": "confirmed",
+   "src": [
+    "seiko_4r37a",
+    "seiko_manual"
+   ],
+   "page": "1"
+  },
+  "rate_tolerance": {
+   "v": "Fully wound: dial up ±20, 6 o'clock up ±30, 9 o'clock up ±30 s/day. Dial up after 24 h may differ by ±30 s/day",
+   "s": "confirmed",
+   "src": [
+    "seiko_4r37a"
+   ],
+   "page": "1, 21"
+  },
+  "date_caution": {
+   "v": "Do not set the date between 9 p.m. and 1 a.m.",
+   "s": "confirmed",
+   "src": [
+    "seiko_manual"
+   ]
+  },
+  "crown": {
+   "v": "Pushed in: winding, clockwise only. First click: date, counterclockwise. Second click: time, seconds stopped",
+   "s": "confirmed",
+   "src": [
+    "seiko_4r37a"
+   ],
+   "page": "1"
+  },
+  "rotor_alignment": {
+   "v": "Turn the first reduction wheel until its hole lines up with the gilt dot on the balance cock, then fit the oscillating weight",
+   "s": "confirmed",
+   "src": [
+    "seiko_4r37a"
+   ],
+   "page": "14"
+  },
+  "amplitude": {
+   "v": null,
+   "s": "unverified",
+   "src": [],
+   "note": "The guide gives no amplitude figure."
+  },
+  "escape_teeth": {
+   "v": 15,
+   "s": "approximation",
+   "src": []
+  },
+  "train": {
+   "v": {
+    "barrel": 90,
+    "centre_pinion": 12,
+    "centre": 75,
+    "third_pinion": 10,
+    "third": 80,
+    "fourth_pinion": 10,
+    "fourth": 84,
+    "escape_pinion": 7,
+    "escape": 15
+   },
+   "s": "approximation",
+   "src": [],
+   "note": "Invented counts that produce exactly 21,600 vph and one turn a minute for the seconds. The guide gives no tooth counts."
+  },
+  "screw_torque": {
+   "v": null,
+   "s": "unverified",
+   "src": []
+  },
+  "oil_quantity": {
+   "v": "Two symbols: normal and liberal",
+   "s": "partial",
+   "src": [
+    "seiko_4r37a"
+   ],
+   "page": "3"
+  },
+  "mainspring": {
+   "v": null,
+   "s": "unverified",
+   "src": [],
+   "note": "The barrel is listed as one unit, complete with mainspring."
+  }
+ },
+ "lubricants": [
+  {
+   "id": "ao3",
+   "name": "Seiko AO-3 (Moebius A)",
+   "role": {
+    "en": "Watch oil",
+    "es": "Aceite de reloj"
+   },
+   "s": "confirmed",
+   "src": [
+    "seiko_4r37a"
+   ]
+  },
+  {
+   "id": "s6",
+   "name": "Seiko S-6",
+   "role": {
+    "en": "Watch grease",
+    "es": "Grasa de reloj"
+   },
+   "s": "confirmed",
+   "src": [
+    "seiko_4r37a"
+   ],
+   "note": "The guide calls it \"watch oil\" in the diagrams and \"watch grease\" on p. 10."
+  },
+  {
+   "id": "s4",
+   "name": "Seiko S-4",
+   "role": {
+    "en": "Watch grease, first reduction wheel only",
+    "es": "Grasa de reloj, solo para la primera rueda reductora"
+   },
+   "s": "confirmed",
+   "src": [
+    "seiko_4r37a"
+   ]
+  }
+ ],
+ "sim": {
+  "s": "approximation",
+  "note": "Educational parameters tuned to give plausible behaviour. None of these is a Seiko figure.",
+  "barrel_torque_Nmm": 7.7,
+  "balance_inertia_kgm2": 1e-09,
+  "Q": 205,
+  "coulomb_Nm": 2.6e-09,
+  "escapement_eff": 0.4,
+  "stage_eff": 0.95,
+  "dose_window": [
+   0.35,
+   0.75
+  ],
+  "screw_ok": [
+   0.5,
+   1.25
+  ],
+  "screw_shear": 1.75,
+  "wear_turns_per_h": 0.95
+ },
+ "path": [
+  "barrel",
+  "barrel_bridge",
+  "ratchet_wheel",
+  "click",
+  "centre_wheel",
+  "centre_bridge",
+  "third_wheel",
+  "fourth_wheel",
+  "escape_wheel",
+  "pallet_fork",
+  "pallet_bridge",
+  "balance"
+ ],
+ "tight": [
+  "barrel_bridge",
+  "centre_bridge",
+  "pallet_bridge",
+  "balance",
+  "ratchet_wheel"
+ ],
+ "crown_winding": [
+  "winding_pinion",
+  "clutch_wheel"
+ ],
+ "hazard": [
+  "pallet_fork",
+  "ratchet_wheel",
+  "click",
+  "barrel_bridge",
+  "pallet_bridge"
+ ],
+ "variants": [],
+ "stem": "push",
+ "auto": [
+  "rotor",
+  "auto_bridge",
+  "first_reduction",
+  "pawl_lever",
+  "second_reduction",
+  "ratchet_wheel"
+ ],
+ "calendar": [
+  "date_dial",
+  "date_jumper",
+  "date_guard",
+  "day24_wheel",
+  "date_driving_wheel",
+  "hour_wheel",
+  "minute_wheel",
+  "cannon_pinion"
+ ],
+ "limits": {
+  "s": "confirmed",
+  "src": [
+   "seiko_4r37a"
+  ],
+  "kind": "positions",
+  "dial_up": 20,
+  "vertical": 30,
+  "isochronism": 30
+ },
+ "parts": [
+  {
+   "id": "main_plate",
+   "name": {
+    "en": "Main plate",
+    "es": "Platina"
+   },
+   "no": "Pos. 53, 0104 182",
+   "noStatus": "confirmed",
+   "noSrc": [
+    "seiko_4r37a"
+   ],
+   "side": "base",
+   "needs": [],
+   "needsStatus": "approximation",
+   "tool": "holder",
+   "fn": {
+    "en": "The foundation. The setting parts sit on its bridge side and the calendar on its dial side.",
+    "es": "La base. El mecanismo de puesta en hora va por el lado de los puentes y el calendario por el de la esfera."
+   },
+   "screws": [],
+   "price": 60,
+   "clean": "machine",
+   "lube": [],
+   "fixed": true,
+   "page": "7",
+   "hard": []
+  },
+  {
+   "id": "date_wheel_a",
+   "name": {
+    "en": "Date setting transmission wheel A",
+    "es": "Rueda de transmisión de fecha A"
+   },
+   "no": "Pos. 52, 0962 183",
+   "noStatus": "confirmed",
+   "noSrc": [
+    "seiko_4r37a"
+   ],
+   "side": "bridge",
+   "needs": [
+    "main_plate"
+   ],
+   "needsStatus": "confirmed",
+   "tool": "tweezers",
+   "fn": {
+    "en": "Sits on the stem and starts the quick date change.",
+    "es": "Va sobre la tija e inicia el cambio rápido de fecha."
+   },
+   "screws": [],
+   "price": 6,
+   "clean": "machine",
+   "lube": [],
+   "needsSrc": [
+    "seiko_4r37a"
+   ],
+   "page": "7",
+   "hard": [
+    "main_plate"
+   ]
+  },
+  {
+   "id": "winding_pinion",
+   "name": {
+    "en": "Winding pinion",
+    "es": "Piñón de remontoir"
+   },
+   "no": "Pos. 51, 0283 020",
+   "noStatus": "confirmed",
+   "noSrc": [
+    "seiko_4r37a"
+   ],
+   "side": "bridge",
+   "needs": [
+    "main_plate"
+   ],
+   "needsStatus": "confirmed",
+   "tool": "tweezers",
+   "fn": {
+    "en": "Turns with the crown to wind the mainspring by hand.",
+    "es": "Gira con la corona para dar cuerda a mano."
+   },
+   "screws": [],
+   "price": 6,
+   "clean": "machine",
+   "lube": [
+    {
+     "id": "winding_pinion_teeth",
+     "name": {
+      "en": "Winding pinion teeth and bore",
+      "es": "Dientes y agujero del piñón de remontoir"
+     },
+     "ok": [
+      "s6"
+     ],
+     "s": "confirmed",
+     "src": [
+      "seiko_4r37a"
+     ]
+    }
+   ],
+   "needsSrc": [
+    "seiko_4r37a"
+   ],
+   "page": "7",
+   "hard": [
+    "main_plate"
+   ]
+  },
+  {
+   "id": "clutch_wheel",
+   "name": {
+    "en": "Clutch wheel",
+    "es": "Piñón corredizo"
+   },
+   "no": "Pos. 50, 0282 183",
+   "noStatus": "confirmed",
+   "noSrc": [
+    "seiko_4r37a"
+   ],
+   "side": "bridge",
+   "needs": [
+    "main_plate",
+    "winding_pinion"
+   ],
+   "needsStatus": "confirmed",
+   "tool": "tweezers",
+   "fn": {
+    "en": "Slides on the stem between winding, date and time setting.",
+    "es": "Se desliza por la tija entre cuerda, fecha y hora."
+   },
+   "screws": [],
+   "price": 6,
+   "clean": "machine",
+   "lube": [
+    {
+     "id": "clutch_groove",
+     "name": {
+      "en": "Clutch wheel groove",
+      "es": "Ranura del piñón corredizo"
+     },
+     "ok": [
+      "ao3"
+     ],
+     "s": "confirmed",
+     "src": [
+      "seiko_4r37a"
+     ]
+    }
+   ],
+   "needsSrc": [
+    "seiko_4r37a"
+   ],
+   "page": "7",
+   "hard": [
+    "main_plate"
+   ]
+  },
+  {
+   "id": "stop_lever",
+   "name": {
+    "en": "Balance stop lever",
+    "es": "Palanca de parada del volante"
+   },
+   "no": "Pos. 48, 0601 183",
+   "noStatus": "confirmed",
+   "noSrc": [
+    "seiko_4r37a"
+   ],
+   "side": "bridge",
+   "needs": [
+    "clutch_wheel",
+    "main_plate"
+   ],
+   "needsStatus": "confirmed",
+   "tool": "tweezers",
+   "fn": {
+    "en": "Touches the balance when the crown is fully out, so the seconds stop. The guide also calls it \"balance step lever\".",
+    "es": "Toca el volante con la corona fuera del todo, y el segundero se para."
+   },
+   "screws": [],
+   "price": 6,
+   "clean": "machine",
+   "lube": [
+    {
+     "id": "stop_lever_contact",
+     "name": {
+      "en": "Stop lever where it rubs the plate",
+      "es": "Roce de la palanca con la platina"
+     },
+     "ok": [
+      "s6"
+     ],
+     "s": "confirmed",
+     "src": [
+      "seiko_4r37a"
+     ]
+    }
+   ],
+   "needsSrc": [
+    "seiko_4r37a"
+   ],
+   "page": "7, 16",
+   "hard": [
+    "main_plate"
+   ]
+  },
+  {
+   "id": "setting_lever",
+   "name": {
+    "en": "Setting lever",
+    "es": "Tirete"
+   },
+   "no": "Pos. 47, 0383 183",
+   "noStatus": "confirmed",
+   "noSrc": [
+    "seiko_4r37a"
+   ],
+   "side": "bridge",
+   "needs": [
+    "main_plate",
+    "stop_lever"
+   ],
+   "needsStatus": "confirmed",
+   "tool": "tweezers",
+   "fn": {
+    "en": "Holds the stem. Pushing one end releases it.",
+    "es": "Retiene la tija. Al empujar un extremo, la libera."
+   },
+   "screws": [],
+   "price": 6,
+   "clean": "machine",
+   "lube": [
+    {
+     "id": "setting_lever_pivot",
+     "name": {
+      "en": "Setting lever contact points",
+      "es": "Puntos de contacto del tirete"
+     },
+     "ok": [
+      "s6"
+     ],
+     "s": "confirmed",
+     "src": [
+      "seiko_4r37a"
+     ]
+    }
+   ],
+   "needsSrc": [
+    "seiko_4r37a"
+   ],
+   "page": "7, 11",
+   "hard": [
+    "main_plate"
+   ]
+  },
+  {
+   "id": "yoke",
+   "name": {
+    "en": "Yoke",
+    "es": "Báscula"
+   },
+   "no": "Pos. 46, 0384 183",
+   "noStatus": "confirmed",
+   "noSrc": [
+    "seiko_4r37a"
+   ],
+   "side": "bridge",
+   "needs": [
+    "clutch_wheel",
+    "main_plate",
+    "setting_lever"
+   ],
+   "needsStatus": "confirmed",
+   "tool": "tweezers",
+   "fn": {
+    "en": "Moves the clutch wheel along the stem.",
+    "es": "Mueve el piñón corredizo por la tija."
+   },
+   "screws": [],
+   "price": 6,
+   "clean": "machine",
+   "lube": [],
+   "needsSrc": [
+    "seiko_4r37a"
+   ],
+   "page": "7",
+   "hard": [
+    "main_plate"
+   ]
+  },
+  {
+   "id": "setting_jumper",
+   "name": {
+    "en": "Setting lever jumper",
+    "es": "Muelle flexible de tirete"
+   },
+   "no": "Pos. 45, 0388 177",
+   "noStatus": "confirmed",
+   "noSrc": [
+    "seiko_4r37a"
+   ],
+   "side": "bridge",
+   "needs": [
+    "main_plate",
+    "setting_lever",
+    "stop_lever",
+    "yoke"
+   ],
+   "needsStatus": "confirmed",
+   "tool": "tweezers",
+   "fn": {
+    "en": "Gives the crown its click positions and holds the levers down.",
+    "es": "Da a la corona sus posiciones y sujeta las palancas."
+   },
+   "screws": [
+    {
+     "id": "jumper_screw",
+     "n": 2,
+     "code": "0012 168",
+     "driver": 1.2,
+     "thread": "right",
+     "s": "confirmed",
+     "src": [
+      "seiko_4r37a"
+     ]
+    }
+   ],
+   "price": 7,
+   "clean": "machine",
+   "lube": [],
+   "needsSrc": [
+    "seiko_4r37a"
+   ],
+   "page": "7",
+   "hard": [
+    "main_plate"
+   ]
+  },
+  {
+   "id": "centre_wheel",
+   "name": {
+    "en": "Centre wheel and pinion",
+    "es": "Rueda de centro"
+   },
+   "no": "Pos. 43, 0224 185",
+   "noStatus": "confirmed",
+   "noSrc": [
+    "seiko_4r37a"
+   ],
+   "side": "bridge",
+   "needs": [
+    "main_plate"
+   ],
+   "needsStatus": "confirmed",
+   "tool": "tweezers",
+   "fn": {
+    "en": "Turns once an hour. The seconds arbor passes through its hollow centre.",
+    "es": "Da una vuelta por hora. El eje del segundero pasa por su centro hueco."
+   },
+   "screws": [],
+   "price": 14,
+   "clean": "machine",
+   "lube": [
+    {
+     "id": "centre_pivots",
+     "name": {
+      "en": "Centre wheel bearing surfaces",
+      "es": "Superficies de giro de la rueda de centro"
+     },
+     "ok": [
+      "s6"
+     ],
+     "s": "confirmed",
+     "src": [
+      "seiko_4r37a"
+     ]
+    }
+   ],
+   "needsSrc": [
+    "seiko_4r37a"
+   ],
+   "page": "7",
+   "hard": [
+    "main_plate"
+   ]
+  },
+  {
+   "id": "escape_wheel",
+   "name": {
+    "en": "Escape wheel and pinion",
+    "es": "Rueda de escape"
+   },
+   "no": "Pos. 42, 0251 300",
+   "noStatus": "confirmed",
+   "noSrc": [
+    "seiko_4r37a"
+   ],
+   "side": "bridge",
+   "needs": [
+    "main_plate"
+   ],
+   "needsStatus": "confirmed",
+   "tool": "tweezers",
+   "fn": {
+    "en": "Hands energy to the pallet fork one tooth at a time.",
+    "es": "Entrega energía al áncora diente a diente."
+   },
+   "screws": [],
+   "price": 14,
+   "clean": "machine",
+   "lube": [
+    {
+     "id": "escape_pivots",
+     "name": {
+      "en": "Escape wheel pivots",
+      "es": "Pivotes de la rueda de escape"
+     },
+     "ok": [
+      "ao3"
+     ],
+     "s": "confirmed",
+     "src": [
+      "seiko_4r37a"
+     ]
+    }
+   ],
+   "needsSrc": [
+    "seiko_4r37a"
+   ],
+   "page": "7",
+   "hard": [
+    "main_plate"
+   ]
+  },
+  {
+   "id": "centre_bridge",
+   "name": {
+    "en": "Centre wheel bridge",
+    "es": "Puente de la rueda de centro"
+   },
+   "no": "Pos. 41, 0122 302",
+   "noStatus": "confirmed",
+   "noSrc": [
+    "seiko_4r37a"
+   ],
+   "side": "bridge",
+   "needs": [
+    "centre_wheel",
+    "escape_wheel",
+    "main_plate"
+   ],
+   "needsStatus": "confirmed",
+   "tool": "tweezers",
+   "fn": {
+    "en": "Holds the centre wheel. The escape and third wheels pass through its holes.",
+    "es": "Sujeta la rueda de centro. Las ruedas de escape y tercera pasan por sus agujeros."
+   },
+   "screws": [
+    {
+     "id": "centre_bridge_screw",
+     "n": 1,
+     "code": "0012 354",
+     "driver": 1.2,
+     "thread": "right",
+     "s": "confirmed",
+     "src": [
+      "seiko_4r37a"
+     ]
+    }
+   ],
+   "price": 12,
+   "clean": "machine",
+   "lube": [],
+   "needsSrc": [
+    "seiko_4r37a"
+   ],
+   "page": "7",
+   "hard": [
+    "main_plate"
+   ]
+  },
+  {
+   "id": "barrel",
+   "name": {
+    "en": "Barrel complete with mainspring",
+    "es": "Barrilete completo con muelle real"
+   },
+   "no": "Pos. 39, 0201 083",
+   "noStatus": "confirmed",
+   "noSrc": [
+    "seiko_4r37a"
+   ],
+   "side": "bridge",
+   "needs": [
+    "centre_bridge",
+    "main_plate"
+   ],
+   "needsStatus": "confirmed",
+   "tool": "tweezers",
+   "fn": {
+    "en": "Stores the energy. The guide lists it only as a complete unit.",
+    "es": "Almacena la energía. La guía solo lo da como unidad completa."
+   },
+   "screws": [],
+   "price": 24,
+   "clean": "machine",
+   "lube": [
+    {
+     "id": "barrel_arbor",
+     "name": {
+      "en": "Barrel arbor",
+      "es": "Árbol de barrilete"
+     },
+     "ok": [
+      "s6"
+     ],
+     "s": "confirmed",
+     "src": [
+      "seiko_4r37a"
+     ]
+    }
+   ],
+   "needsSrc": [
+    "seiko_4r37a"
+   ],
+   "page": "6",
+   "hard": [
+    "main_plate"
+   ]
+  },
+  {
+   "id": "click",
+   "name": {
+    "en": "Click",
+    "es": "Trinquete"
+   },
+   "no": "Pos. 38, 0381 004",
+   "noStatus": "confirmed",
+   "noSrc": [
+    "seiko_4r37a"
+   ],
+   "side": "bridge",
+   "needs": [
+    "barrel",
+    "main_plate"
+   ],
+   "needsStatus": "confirmed",
+   "tool": "tweezers",
+   "fn": {
+    "en": "A long spring that holds the ratchet wheel, so the mainspring stays wound.",
+    "es": "Un muelle largo que retiene el rochete y mantiene la cuerda."
+   },
+   "screws": [],
+   "price": 5,
+   "clean": "machine",
+   "lube": [],
+   "needsSrc": [
+    "seiko_4r37a"
+   ],
+   "page": "6",
+   "hard": [
+    "main_plate"
+   ]
+  },
+  {
+   "id": "third_wheel",
+   "name": {
+    "en": "Third wheel and pinion",
+    "es": "Rueda tercera"
+   },
+   "no": "Pos. 37, 0231 070",
+   "noStatus": "confirmed",
+   "noSrc": [
+    "seiko_4r37a"
+   ],
+   "side": "bridge",
+   "needs": [
+    "centre_bridge",
+    "main_plate"
+   ],
+   "needsStatus": "confirmed",
+   "tool": "tweezers",
+   "fn": {
+    "en": "Steps the train up between the centre and fourth wheels.",
+    "es": "Multiplica entre la rueda de centro y la de segundos."
+   },
+   "screws": [],
+   "price": 12,
+   "clean": "machine",
+   "lube": [
+    {
+     "id": "third_pivots",
+     "name": {
+      "en": "Third wheel pivots",
+      "es": "Pivotes de la rueda tercera"
+     },
+     "ok": [
+      "ao3"
+     ],
+     "s": "confirmed",
+     "src": [
+      "seiko_4r37a"
+     ]
+    }
+   ],
+   "needsSrc": [
+    "seiko_4r37a"
+   ],
+   "page": "6",
+   "hard": [
+    "main_plate"
+   ]
+  },
+  {
+   "id": "fourth_wheel",
+   "name": {
+    "en": "Fourth wheel and pinion",
+    "es": "Rueda de segundos"
+   },
+   "no": "Pos. 36, 0144 185",
+   "noStatus": "confirmed",
+   "noSrc": [
+    "seiko_4r37a"
+   ],
+   "side": "bridge",
+   "needs": [
+    "centre_bridge",
+    "centre_wheel",
+    "third_wheel"
+   ],
+   "needsStatus": "confirmed",
+   "tool": "tweezers",
+   "fn": {
+    "en": "Turns once a minute. Its long arbor runs through the whole movement to the seconds hand.",
+    "es": "Da una vuelta por minuto. Su eje largo cruza el movimiento hasta el segundero."
+   },
+   "screws": [],
+   "price": 14,
+   "clean": "machine",
+   "lube": [
+    {
+     "id": "fourth_pivots",
+     "name": {
+      "en": "Fourth wheel arbor",
+      "es": "Eje de la rueda de segundos"
+     },
+     "ok": [
+      "ao3"
+     ],
+     "s": "confirmed",
+     "src": [
+      "seiko_4r37a"
+     ]
+    }
+   ],
+   "needsSrc": [
+    "seiko_4r37a"
+   ],
+   "page": "6",
+   "hard": [
+    "centre_wheel"
+   ]
+  },
+  {
+   "id": "barrel_bridge",
+   "name": {
+    "en": "Barrel and train wheel bridge, assembled",
+    "es": "Puente de barrilete y rodaje, montado"
+   },
+   "no": "Pos. 29 to 31, 34, 35, 0114 183",
+   "noStatus": "confirmed",
+   "noSrc": [
+    "seiko_4r37a"
+   ],
+   "side": "bridge",
+   "needs": [
+    "barrel",
+    "click",
+    "fourth_wheel",
+    "main_plate",
+    "setting_jumper",
+    "third_wheel"
+   ],
+   "needsStatus": "confirmed",
+   "tool": "tweezers",
+   "fn": {
+    "en": "Covers the barrel and the train. Carries the crown wheels, two cap jewels, the sliding crown wheel spring and a small lower plate, kept together here.",
+    "es": "Cubre el barrilete y el rodaje. Lleva las ruedas de corona, dos contrapivotes, un muelle y una placa inferior, que aquí van juntos."
+   },
+   "screws": [
+    {
+     "id": "barrel_bridge_screw",
+     "n": 3,
+     "code": "0012 420",
+     "driver": 1.6,
+     "thread": "right",
+     "s": "confirmed",
+     "src": [
+      "seiko_4r37a"
+     ]
+    }
+   ],
+   "price": 38,
+   "clean": "machine",
+   "lube": [
+    {
+     "id": "crown_gears",
+     "name": {
+      "en": "Crown wheels on the bridge",
+      "es": "Ruedas de corona del puente"
+     },
+     "ok": [
+      "s6"
+     ],
+     "s": "confirmed",
+     "src": [
+      "seiko_4r37a"
+     ]
+    },
+    {
+     "id": "cap_jewels",
+     "name": {
+      "en": "Cap jewels of the third and escape wheels",
+      "es": "Contrapivotes de las ruedas tercera y de escape"
+     },
+     "ok": [
+      "ao3"
+     ],
+     "s": "confirmed",
+     "src": [
+      "seiko_4r37a"
+     ]
+    }
+   ],
+   "needsSrc": [
+    "seiko_4r37a"
+   ],
+   "page": "6, 14-16",
+   "hard": [
+    "main_plate"
+   ]
+  },
+  {
+   "id": "pawl_lever",
+   "name": {
+    "en": "Pawl lever",
+    "es": "Palanca de trinquetes"
+   },
+   "no": "Pos. 32, 0831 183",
+   "noStatus": "confirmed",
+   "noSrc": [
+    "seiko_4r37a"
+   ],
+   "side": "bridge",
+   "needs": [
+    "barrel_bridge"
+   ],
+   "needsStatus": "approximation",
+   "tool": "tweezers",
+   "fn": {
+    "en": "Two arms, one pushing and one pulling. Whichever way the weight swings, the next wheel turns the same way.",
+    "es": "Dos brazos, uno empuja y otro tira. Gire a donde gire el rotor, la rueda siguiente avanza en el mismo sentido."
+   },
+   "screws": [],
+   "price": 9,
+   "clean": "machine",
+   "lube": [],
+   "needsSrc": [
+    "seiko_4r37a"
+   ],
+   "page": "6, 15",
+   "hard": [
+    "barrel_bridge"
+   ]
+  },
+  {
+   "id": "first_reduction",
+   "name": {
+    "en": "First reduction wheel",
+    "es": "Primera rueda reductora"
+   },
+   "no": "Pos. 33, 0511 010",
+   "noStatus": "confirmed",
+   "noSrc": [
+    "seiko_4r37a"
+   ],
+   "side": "bridge",
+   "needs": [
+    "barrel_bridge",
+    "pawl_lever"
+   ],
+   "needsStatus": "approximation",
+   "tool": "tweezers",
+   "fn": {
+    "en": "Driven by the oscillating weight. An off-centre pin moves the pawl lever. Seiko fits it to the bridge beforehand, with a clip underneath.",
+    "es": "La mueve el rotor. Un pasador excéntrico acciona la palanca. Seiko la monta antes en el puente, con un clip por debajo."
+   },
+   "screws": [],
+   "price": 11,
+   "clean": "machine",
+   "lube": [
+    {
+     "id": "first_reduction_arbor",
+     "name": {
+      "en": "First reduction wheel arbor",
+      "es": "Eje de la primera rueda reductora"
+     },
+     "ok": [
+      "s4"
+     ],
+     "s": "confirmed",
+     "src": [
+      "seiko_4r37a"
+     ]
+    }
+   ],
+   "needsSrc": [
+    "seiko_4r37a"
+   ],
+   "page": "6, 14-15",
+   "hard": [
+    "barrel_bridge"
+   ]
+  },
+  {
+   "id": "pallet_fork",
+   "name": {
+    "en": "Pallet fork",
+    "es": "Áncora"
+   },
+   "no": "Pos. 27, 0301 009",
+   "noStatus": "confirmed",
+   "noSrc": [
+    "seiko_4r37a"
+   ],
+   "side": "bridge",
+   "needs": [
+    "barrel_bridge",
+    "escape_wheel",
+    "main_plate"
+   ],
+   "needsStatus": "confirmed",
+   "tool": "tweezers",
+   "fn": {
+    "en": "Locks and releases the escape wheel and passes each impulse to the balance.",
+    "es": "Bloquea y libera la rueda de escape y pasa cada impulso al volante."
+   },
+   "screws": [],
+   "price": 18,
+   "clean": "gentle",
+   "lube": [
+    {
+     "id": "pallet_stones",
+     "name": {
+      "en": "Pallet stones",
+      "es": "Paletas"
+     },
+     "ok": [
+      "ao3"
+     ],
+     "s": "confirmed",
+     "src": [
+      "seiko_4r37a"
+     ]
+    }
+   ],
+   "needsSrc": [
+    "seiko_4r37a"
+   ],
+   "page": "5",
+   "hard": [
+    "main_plate"
+   ]
+  },
+  {
+   "id": "pallet_bridge",
+   "name": {
+    "en": "Pallet bridge",
+    "es": "Puente de áncora"
+   },
+   "no": "Pos. 26, 0161 300",
+   "noStatus": "confirmed",
+   "noSrc": [
+    "seiko_4r37a"
+   ],
+   "side": "bridge",
+   "needs": [
+    "main_plate",
+    "pallet_fork"
+   ],
+   "needsStatus": "confirmed",
+   "tool": "tweezers",
+   "fn": {
+    "en": "Holds the upper pivot of the pallet fork.",
+    "es": "Sujeta el pivote superior del áncora."
+   },
+   "screws": [
+    {
+     "id": "pallet_bridge_screw",
+     "n": 2,
+     "code": "0012 354",
+     "driver": 1.2,
+     "thread": "right",
+     "s": "confirmed",
+     "src": [
+      "seiko_4r37a"
+     ]
+    }
+   ],
+   "price": 10,
+   "clean": "machine",
+   "lube": [
+    {
+     "id": "pallet_pivots",
+     "name": {
+      "en": "Pallet fork pivot",
+      "es": "Pivote del áncora"
+     },
+     "ok": [
+      "ao3"
+     ],
+     "s": "confirmed",
+     "src": [
+      "seiko_4r37a"
+     ]
+    }
+   ],
+   "needsSrc": [
+    "seiko_4r37a"
+   ],
+   "page": "5",
+   "hard": [
+    "main_plate"
+   ]
+  },
+  {
+   "id": "balance",
+   "name": {
+    "en": "Balance with cock",
+    "es": "Volante con puente"
+   },
+   "no": "Pos. 24, 0310 197 (balance), 0171 353 (cock)",
+   "noStatus": "confirmed",
+   "noSrc": [
+    "seiko_4r37a"
+   ],
+   "side": "bridge",
+   "needs": [
+    "main_plate",
+    "pallet_bridge"
+   ],
+   "needsStatus": "confirmed",
+   "tool": "tweezers",
+   "fn": {
+    "en": "The oscillator. Seiko frees the stud first and lifts the cock and balance separately. Here they move as one.",
+    "es": "El oscilador. Seiko libera primero el pitón y separa puente y volante. Aquí van juntos."
+   },
+   "screws": [
+    {
+     "id": "balance_screw",
+     "n": 1,
+     "code": "0012 420",
+     "driver": 1.6,
+     "thread": "right",
+     "s": "confirmed",
+     "src": [
+      "seiko_4r37a"
+     ]
+    }
+   ],
+   "price": 55,
+   "clean": "gentle",
+   "lube": [
+    {
+     "id": "balance_jewels",
+     "name": {
+      "en": "Balance shock jewels, upper and lower",
+      "es": "Rubíes antichoque del volante, superior e inferior"
+     },
+     "ok": [
+      "ao3"
+     ],
+     "s": "confirmed",
+     "src": [
+      "seiko_4r37a"
+     ]
+    }
+   ],
+   "needsSrc": [
+    "seiko_4r37a"
+   ],
+   "page": "5, 12-13",
+   "hard": [
+    "main_plate"
+   ]
+  },
+  {
+   "id": "ratchet_wheel",
+   "name": {
+    "en": "Ratchet wheel",
+    "es": "Rochete"
+   },
+   "no": "Pos. 22, 0285 051",
+   "noStatus": "confirmed",
+   "noSrc": [
+    "seiko_4r37a"
+   ],
+   "side": "bridge",
+   "needs": [
+    "barrel",
+    "barrel_bridge",
+    "click"
+   ],
+   "needsStatus": "confirmed",
+   "tool": "tweezers",
+   "fn": {
+    "en": "Turns the barrel arbor and coils the mainspring, from the crown or from the weight.",
+    "es": "Gira el árbol del barrilete y enrolla el muelle, desde la corona o desde el rotor."
+   },
+   "screws": [
+    {
+     "id": "ratchet_screw",
+     "n": 1,
+     "code": "0012 919",
+     "driver": 1.6,
+     "thread": "right",
+     "s": "confirmed",
+     "src": [
+      "seiko_4r37a"
+     ]
+    }
+   ],
+   "price": 8,
+   "clean": "machine",
+   "lube": [],
+   "needsSrc": [
+    "seiko_4r37a"
+   ],
+   "page": "5",
+   "hard": [
+    "barrel",
+    "barrel_bridge"
+   ]
+  },
+  {
+   "id": "second_reduction",
+   "name": {
+    "en": "Second reduction wheel and pinion",
+    "es": "Segunda rueda reductora"
+   },
+   "no": "Pos. 20, 0514 183",
+   "noStatus": "confirmed",
+   "noSrc": [
+    "seiko_4r37a"
+   ],
+   "side": "bridge",
+   "needs": [
+    "barrel_bridge",
+    "pawl_lever",
+    "ratchet_wheel"
+   ],
+   "needsStatus": "confirmed",
+   "tool": "tweezers",
+   "fn": {
+    "en": "Fine teeth for the pawl lever, and a pinion that drives the ratchet wheel.",
+    "es": "Dientes finos para la palanca de trinquetes y un piñón que mueve el rochete."
+   },
+   "screws": [],
+   "price": 12,
+   "clean": "machine",
+   "lube": [
+    {
+     "id": "second_reduction_teeth",
+     "name": {
+      "en": "Second reduction wheel teeth and pinion",
+      "es": "Dientes y piñón de la segunda rueda reductora"
+     },
+     "ok": [
+      "s6"
+     ],
+     "s": "confirmed",
+     "src": [
+      "seiko_4r37a"
+     ]
+    }
+   ],
+   "needsSrc": [
+    "seiko_4r37a"
+   ],
+   "page": "5",
+   "hard": [
+    "barrel_bridge"
+   ]
+  },
+  {
+   "id": "auto_bridge",
+   "name": {
+    "en": "Automatic train bridge",
+    "es": "Puente del automático"
+   },
+   "no": "Pos. 19, 0191 183",
+   "noStatus": "confirmed",
+   "noSrc": [
+    "seiko_4r37a"
+   ],
+   "side": "bridge",
+   "needs": [
+    "barrel_bridge",
+    "ratchet_wheel",
+    "second_reduction"
+   ],
+   "needsStatus": "confirmed",
+   "tool": "tweezers",
+   "fn": {
+    "en": "Holds the upper pivot of the second reduction wheel.",
+    "es": "Sujeta el pivote superior de la segunda rueda reductora."
+   },
+   "screws": [
+    {
+     "id": "auto_bridge_screw",
+     "n": 2,
+     "code": "0012 354",
+     "driver": 1.2,
+     "thread": "right",
+     "s": "confirmed",
+     "src": [
+      "seiko_4r37a"
+     ]
+    }
+   ],
+   "price": 14,
+   "clean": "machine",
+   "lube": [],
+   "needsSrc": [
+    "seiko_4r37a"
+   ],
+   "page": "5",
+   "hard": [
+    "barrel_bridge"
+   ]
+  },
+  {
+   "id": "dial_spacer",
+   "name": {
+    "en": "Dial holding spacer",
+    "es": "Aro portaesfera"
+   },
+   "no": "Pos. 17, 4408 *** (depends on case)",
+   "noStatus": "confirmed",
+   "noSrc": [
+    "seiko_4r37a"
+   ],
+   "side": "dial",
+   "needs": [
+    "main_plate"
+   ],
+   "needsStatus": "confirmed",
+   "tool": "tweezers",
+   "fn": {
+    "en": "Ring around the movement that holds the dial.",
+    "es": "Aro alrededor del movimiento que sujeta la esfera."
+   },
+   "screws": [],
+   "price": 5,
+   "clean": "none",
+   "lube": [],
+   "needsSrc": [
+    "seiko_4r37a"
+   ],
+   "page": "4, 8",
+   "hard": [
+    "main_plate"
+   ]
+  },
+  {
+   "id": "cannon_pinion",
+   "name": {
+    "en": "Cannon pinion",
+    "es": "Cañón (piñón de minutos)"
+   },
+   "no": "Pos. 16, 0225 417",
+   "noStatus": "confirmed",
+   "noSrc": [
+    "seiko_4r37a"
+   ],
+   "side": "dial",
+   "needs": [
+    "centre_bridge",
+    "centre_wheel"
+   ],
+   "needsStatus": "confirmed",
+   "tool": "cannon_tool",
+   "fn": {
+    "en": "Friction-fitted to the centre wheel. It drives the minute hand and slips when setting the time.",
+    "es": "Va a fricción en la rueda de centro. Mueve el minutero y resbala al poner en hora."
+   },
+   "screws": [],
+   "price": 8,
+   "clean": "machine",
+   "lube": [
+    {
+     "id": "cannon_friction",
+     "name": {
+      "en": "Cannon pinion bearing surfaces",
+      "es": "Superficies de roce del cañón"
+     },
+     "ok": [
+      "s6"
+     ],
+     "s": "confirmed",
+     "src": [
+      "seiko_4r37a"
+     ]
+    }
+   ],
+   "needsSrc": [
+    "seiko_4r37a"
+   ],
+   "page": "4",
+   "hard": [
+    "centre_wheel",
+    "centre_bridge"
+   ]
+  },
+  {
+   "id": "day24_wheel",
+   "name": {
+    "en": "24-hour wheel",
+    "es": "Rueda de 24 horas"
+   },
+   "no": "Pos. 15, 0157 182",
+   "noStatus": "confirmed",
+   "noSrc": [
+    "seiko_4r37a"
+   ],
+   "side": "dial",
+   "needs": [
+    "main_plate"
+   ],
+   "needsStatus": "confirmed",
+   "tool": "tweezers",
+   "fn": {
+    "en": "Turns once a day. Carries the 24-hour hand and the finger that moves the date.",
+    "es": "Da una vuelta al día. Lleva la aguja de 24 horas y el dedo que cambia la fecha."
+   },
+   "screws": [],
+   "price": 9,
+   "clean": "machine",
+   "lube": [],
+   "needsSrc": [
+    "seiko_4r37a"
+   ],
+   "page": "4",
+   "hard": [
+    "main_plate"
+   ]
+  },
+  {
+   "id": "date_driving_wheel",
+   "name": {
+    "en": "Intermediate date driving wheel",
+    "es": "Rueda intermedia de fecha"
+   },
+   "no": "Pos. 14, 0817 300",
+   "noStatus": "confirmed",
+   "noSrc": [
+    "seiko_4r37a"
+   ],
+   "side": "dial",
+   "needs": [
+    "day24_wheel",
+    "main_plate"
+   ],
+   "needsStatus": "confirmed",
+   "tool": "tweezers",
+   "fn": {
+    "en": "Links the hour wheel to the 24-hour wheel.",
+    "es": "Une la rueda de horas con la de 24 horas."
+   },
+   "screws": [],
+   "price": 7,
+   "clean": "machine",
+   "lube": [],
+   "needsSrc": [
+    "seiko_4r37a"
+   ],
+   "page": "4",
+   "hard": [
+    "main_plate"
+   ]
+  },
+  {
+   "id": "minute_wheel",
+   "name": {
+    "en": "Minute wheel and pinion",
+    "es": "Rueda de minutería"
+   },
+   "no": "Pos. 13, 0261 183",
+   "noStatus": "confirmed",
+   "noSrc": [
+    "seiko_4r37a"
+   ],
+   "side": "dial",
+   "needs": [
+    "cannon_pinion",
+    "main_plate"
+   ],
+   "needsStatus": "confirmed",
+   "tool": "tweezers",
+   "fn": {
+    "en": "First half of the 12:1 reduction from the minute hand to the hour hand.",
+    "es": "Primera mitad de la reducción 12:1 entre minutero y horario."
+   },
+   "screws": [],
+   "price": 7,
+   "clean": "machine",
+   "lube": [
+    {
+     "id": "minute_post",
+     "name": {
+      "en": "Minute wheel post",
+      "es": "Eje de la rueda de minutería"
+     },
+     "ok": [
+      "s6"
+     ],
+     "s": "confirmed",
+     "src": [
+      "seiko_4r37a"
+     ]
+    }
+   ],
+   "needsSrc": [
+    "seiko_4r37a"
+   ],
+   "page": "4",
+   "hard": [
+    "main_plate"
+   ]
+  },
+  {
+   "id": "hour_wheel",
+   "name": {
+    "en": "Hour wheel",
+    "es": "Rueda de horas"
+   },
+   "no": "Pos. 12, 0273 184",
+   "noStatus": "confirmed",
+   "noSrc": [
+    "seiko_4r37a"
+   ],
+   "side": "dial",
+   "needs": [
+    "cannon_pinion",
+    "date_driving_wheel",
+    "minute_wheel"
+   ],
+   "needsStatus": "confirmed",
+   "tool": "tweezers",
+   "fn": {
+    "en": "Turns once in 12 hours and carries the hour hand.",
+    "es": "Da una vuelta en 12 horas y lleva la aguja horaria."
+   },
+   "screws": [],
+   "price": 7,
+   "clean": "machine",
+   "lube": [],
+   "needsSrc": [
+    "seiko_4r37a"
+   ],
+   "page": "4",
+   "hard": [
+    "cannon_pinion"
+   ]
+  },
+  {
+   "id": "date_setting_wheel",
+   "name": {
+    "en": "Date setting wheel",
+    "es": "Rueda de corrección de fecha"
+   },
+   "no": "Pos. 11, 0737 183",
+   "noStatus": "confirmed",
+   "noSrc": [
+    "seiko_4r37a"
+   ],
+   "side": "dial",
+   "needs": [
+    "main_plate"
+   ],
+   "needsStatus": "confirmed",
+   "tool": "tweezers",
+   "fn": {
+    "en": "Pushes the date dial round when you set the date at the crown.",
+    "es": "Empuja el disco de fecha al corregirla con la corona."
+   },
+   "screws": [],
+   "price": 5,
+   "clean": "machine",
+   "lube": [],
+   "needsSrc": [
+    "seiko_4r37a"
+   ],
+   "page": "4",
+   "hard": [
+    "main_plate"
+   ]
+  },
+  {
+   "id": "date_wheel_b",
+   "name": {
+    "en": "Date setting wheel B",
+    "es": "Rueda de fecha B"
+   },
+   "no": "Pos. 10, 0962 023",
+   "noStatus": "confirmed",
+   "noSrc": [
+    "seiko_4r37a"
+   ],
+   "side": "dial",
+   "needs": [
+    "date_wheel_a",
+    "main_plate"
+   ],
+   "needsStatus": "confirmed",
+   "tool": "tweezers",
+   "fn": {
+    "en": "Second wheel of the quick date change.",
+    "es": "Segunda rueda del cambio rápido de fecha."
+   },
+   "screws": [],
+   "price": 5,
+   "clean": "machine",
+   "lube": [],
+   "needsSrc": [
+    "seiko_4r37a"
+   ],
+   "page": "4",
+   "hard": [
+    "main_plate"
+   ]
+  },
+  {
+   "id": "date_wheel_c",
+   "name": {
+    "en": "Date setting wheel C",
+    "es": "Rueda de fecha C"
+   },
+   "no": "Pos. 9, 0962 185",
+   "noStatus": "confirmed",
+   "noSrc": [
+    "seiko_4r37a"
+   ],
+   "side": "dial",
+   "needs": [
+    "date_wheel_b",
+    "main_plate"
+   ],
+   "needsStatus": "confirmed",
+   "tool": "tweezers",
+   "fn": {
+    "en": "Third wheel of the quick date change.",
+    "es": "Tercera rueda del cambio rápido de fecha."
+   },
+   "screws": [],
+   "price": 5,
+   "clean": "machine",
+   "lube": [
+    {
+     "id": "date_posts",
+     "name": {
+      "en": "Date setting wheel posts",
+      "es": "Ejes de las ruedas de fecha"
+     },
+     "ok": [
+      "s6"
+     ],
+     "s": "confirmed",
+     "src": [
+      "seiko_4r37a"
+     ]
+    }
+   ],
+   "needsSrc": [
+    "seiko_4r37a"
+   ],
+   "page": "4",
+   "hard": [
+    "main_plate"
+   ]
+  },
+  {
+   "id": "corrector_guard",
+   "name": {
+    "en": "Guard for date setting wheels",
+    "es": "Tapa de las ruedas de fecha"
+   },
+   "no": "Pos. 8, 0836 183",
+   "noStatus": "confirmed",
+   "noSrc": [
+    "seiko_4r37a"
+   ],
+   "side": "dial",
+   "needs": [
+    "date_wheel_b",
+    "date_wheel_c",
+    "main_plate"
+   ],
+   "needsStatus": "confirmed",
+   "tool": "tweezers",
+   "fn": {
+    "en": "Keeps the date setting wheels in place.",
+    "es": "Mantiene en su sitio las ruedas de fecha."
+   },
+   "screws": [
+    {
+     "id": "corrector_guard_screw",
+     "n": 2,
+     "code": "0012 485",
+     "driver": 1.2,
+     "thread": "right",
+     "s": "confirmed",
+     "src": [
+      "seiko_4r37a"
+     ]
+    }
+   ],
+   "price": 6,
+   "clean": "machine",
+   "lube": [],
+   "needsSrc": [
+    "seiko_4r37a"
+   ],
+   "page": "4",
+   "hard": [
+    "main_plate"
+   ]
+  },
+  {
+   "id": "date_wheel_e",
+   "name": {
+    "en": "Date setting wheel E",
+    "es": "Rueda de fecha E"
+   },
+   "no": "Pos. 6, 0962 025",
+   "noStatus": "confirmed",
+   "noSrc": [
+    "seiko_4r37a"
+   ],
+   "side": "dial",
+   "needs": [
+    "corrector_guard",
+    "main_plate"
+   ],
+   "needsStatus": "confirmed",
+   "tool": "tweezers",
+   "fn": {
+    "en": "Last wheel before the date setting wheel.",
+    "es": "Última rueda antes de la de corrección."
+   },
+   "screws": [],
+   "price": 5,
+   "clean": "machine",
+   "lube": [],
+   "needsSrc": [
+    "seiko_4r37a"
+   ],
+   "page": "4",
+   "hard": [
+    "main_plate"
+   ]
+  },
+  {
+   "id": "date_jumper",
+   "name": {
+    "en": "Date jumper",
+    "es": "Muelle de fecha"
+   },
+   "no": "Pos. 5, 0810 183",
+   "noStatus": "confirmed",
+   "noSrc": [
+    "seiko_4r37a"
+   ],
+   "side": "dial",
+   "needs": [
+    "corrector_guard",
+    "date_setting_wheel",
+    "date_wheel_e",
+    "day24_wheel",
+    "hour_wheel",
+    "main_plate"
+   ],
+   "needsStatus": "confirmed",
+   "tool": "tweezers",
+   "fn": {
+    "en": "A spring arm that rests between two teeth, so the date sits square in its window.",
+    "es": "Un brazo elástico que descansa entre dos dientes y centra la fecha en la ventana."
+   },
+   "screws": [],
+   "price": 9,
+   "clean": "machine",
+   "lube": [
+    {
+     "id": "date_jumper_tip",
+     "name": {
+      "en": "Date jumper tip",
+      "es": "Punta del muelle de fecha"
+     },
+     "ok": [
+      "ao3"
+     ],
+     "s": "confirmed",
+     "src": [
+      "seiko_4r37a"
+     ]
+    }
+   ],
+   "needsSrc": [
+    "seiko_4r37a"
+   ],
+   "page": "3",
+   "hard": [
+    "main_plate"
+   ]
+  },
+  {
+   "id": "date_dial",
+   "name": {
+    "en": "Date dial",
+    "es": "Disco de fecha"
+   },
+   "no": "Pos. 4, 0878 *** (depends on case)",
+   "noStatus": "confirmed",
+   "noSrc": [
+    "seiko_4r37a"
+   ],
+   "side": "dial",
+   "needs": [
+    "date_jumper",
+    "dial_spacer"
+   ],
+   "needsStatus": "confirmed",
+   "tool": "tweezers",
+   "fn": {
+    "en": "Printed ring with 31 inner teeth. Keep it out of the cleaning bath.",
+    "es": "Aro impreso con 31 dientes interiores. No debe entrar en el baño."
+   },
+   "screws": [],
+   "price": 12,
+   "clean": "none",
+   "lube": [],
+   "needsSrc": [
+    "seiko_4r37a"
+   ],
+   "page": "3, 8",
+   "hard": [
+    "dial_spacer"
+   ]
+  },
+  {
+   "id": "date_guard",
+   "name": {
+    "en": "Date disk guard",
+    "es": "Tapa del disco de fecha"
+   },
+   "no": "Pos. 3, 0808 183",
+   "noStatus": "confirmed",
+   "noSrc": [
+    "seiko_4r37a"
+   ],
+   "side": "dial",
+   "needs": [
+    "date_dial",
+    "main_plate"
+   ],
+   "needsStatus": "confirmed",
+   "tool": "tweezers",
+   "fn": {
+    "en": "Cover plate that keeps the date dial flat.",
+    "es": "Placa que mantiene plano el disco de fecha."
+   },
+   "screws": [
+    {
+     "id": "date_guard_screw",
+     "n": 4,
+     "code": "0012 354",
+     "driver": 1.2,
+     "thread": "right",
+     "s": "confirmed",
+     "src": [
+      "seiko_4r37a"
+     ]
+    }
+   ],
+   "price": 9,
+   "clean": "machine",
+   "lube": [],
+   "needsSrc": [
+    "seiko_4r37a"
+   ],
+   "page": "3",
+   "hard": [
+    "main_plate"
+   ]
+  },
+  {
+   "id": "rotor",
+   "name": {
+    "en": "Oscillating weight with ball bearing",
+    "es": "Rotor con rodamiento de bolas"
+   },
+   "no": "Pos. 1, 0509 *** (depends on case)",
+   "noStatus": "confirmed",
+   "noSrc": [
+    "seiko_4r37a"
+   ],
+   "side": "bridge",
+   "needs": [
+    "auto_bridge",
+    "balance",
+    "barrel_bridge",
+    "first_reduction"
+   ],
+   "needsStatus": "confirmed",
+   "tool": "tweezers",
+   "fn": {
+    "en": "Swings with the wrist and winds the watch. Line up the first reduction wheel before fitting it.",
+    "es": "Oscila con la muñeca y da cuerda. Alinea la primera rueda reductora antes de montarlo."
+   },
+   "screws": [
+    {
+     "id": "rotor_screw",
+     "n": 1,
+     "code": null,
+     "driver": 1.6,
+     "thread": "right",
+     "s": "confirmed",
+     "src": [
+      "seiko_4r37a"
+     ]
+    }
+   ],
+   "price": 32,
+   "clean": "machine",
+   "lube": [
+    {
+     "id": "rotor_bearing",
+     "name": {
+      "en": "Ball bearing",
+      "es": "Rodamiento de bolas"
+     },
+     "ok": [
+      "ao3"
+     ],
+     "s": "confirmed",
+     "src": [
+      "seiko_4r37a"
+     ]
+    }
+   ],
+   "needsSrc": [
+    "seiko_4r37a"
+   ],
+   "page": "5, 8, 14",
+   "hard": [
+    "barrel_bridge"
+   ]
+  }
+ ]
+}

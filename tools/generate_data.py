@@ -1,4 +1,5 @@
-import json,os
+import json,os,sys
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','data','')
 def w(p,o): open(R+p,'w').write(json.dumps(o,ensure_ascii=False,indent=1)+'\n')
 E='search-excerpt'
@@ -6,6 +7,10 @@ def S(id,title,url,pub,official,rev=None,access=E): return dict(id=id,title=titl
 src=[
 S('eta12','ETA Technical Communication CT 6498-1, FDE 482382 12','https://portal.eta.ch/en/technicaldocuments/index/pdf/id/1914/','ETA SA',True,'12, 06.05.2025','full-document'),
 S('eta12_esi','ETA Technical Communication CT 6498-1, ESI 482403 12 (English, Spanish, Italian)','https://portal.eta.ch/en/technicaldocuments/index/pdf/id/1915/','ETA SA',True,'12','full-document'),
+S('seiko_manual','Seiko 4R35/4R36/4R37/4R38/4R39 instruction manual: specifications and 4R37 setting','https://www.seikowatches.com/instructions/html/SEIKO_4R35_4R36_4R37_4R38_4R39_4R71_4R72_EN/BONDSYkqbeszsf.html','Seiko',True,None,'full-document'),
+S('kibble','2013 Seiko 5 Sports Automatic 24 Hour 42mm SSA065K1','https://kibblewatches.co.uk/products/2013-seiko-5-sports-automatic-24-hour-42mm-ssa065k1','Kibble Watches',False),
+S('s5finder','Seiko 5 Finder: SSA065','https://www.watchsleuth.com/seiko5finder/search/?MOD=SSA065','WatchSleuth',False),
+S('watchspree','Seiko 5 Sports SSA065K1','https://www.watchspree.com.sg/products/seiko-5-sports-automatic-ssa065k1','Watchspree',False),
 S('seiko_4r37a','Seiko Cal. 4R37A Parts List / Technical Guide','https://www.cousinsuk.com/pdf/skus/9024_4r37a.pdf','Seiko (copy hosted by Cousins UK)',True,None,'full-document'),
 S('eta_product','ETA Mecaline 6498-1 Unitas product page','https://www.eta.ch/en/our-products/mechanical-movements/mecaline/eta-mecaline-6498-1-unitas-unavailable','ETA SA',True),
 S('emmywatch','ETA 6498-1 movement and parts listing','https://www.emmywatch.com/db/movement/eta--6498-1/','EmmyWatch',False),
@@ -56,7 +61,11 @@ def LB(id,en,es,ok,s='confirmed',src=('eta12',),**k): return dict(id=id,name=L(e
 def M(id,pos,gtin,page,en,es,side,needs,fen,fes,scr=(),price=0,lube=(),tool='tweezers',**k):
     """Movement part whose position number, order and oil points were read in CT 6498-1 rev. 12."""
     return P(id,en,es,f'Pos. {pos}'+(f', GTIN {gtin}' if gtin else ' (GTIN depends on variant)'),side,needs,tool,fen,fes,scr,price,lube=lube,ords='confirmed',needsSrc=['eta12'],page=page,**k)
-mv=dict(id='eta_6498_1',maker='ETA SA',name='ETA 6498-1',category='partially-documented',
+mv=dict(id='eta_6498_1',maker='ETA SA',name='ETA 6498-1',category='partially-documented',document='CT 6498-1 rev. 12',
+path=['barrel','barrel_bridge','ratchet_wheel','click','centre_wheel','third_wheel','fourth_wheel','escape_wheel','train_bridge','pallet_fork','pallet_bridge','balance'],
+tight=['barrel_bridge','train_bridge','pallet_bridge','balance','ratchet_wheel'],crown_winding=['crown_wheel','winding_pinion','sliding_pinion'],
+hazard=['pallet_fork','ratchet_wheel','click','barrel_bridge','train_bridge','pallet_bridge'],stem='screw',auto=[],calendar=[],variants=['balance','fourth_wheel'],
+limits=dict(s='approximation',src=[],kind='mean',note='Game criteria. CT 6498-1 gives no rate tolerances.'),
 facts=dict(
  type=F('manual-winding','confirmed','eta_product'),
  layout=F('Hunter (savonnette): hours, minutes, small seconds, crown at 3','confirmed','eta12','eta_product',page='1, 18'),
@@ -129,10 +138,10 @@ HARD=dict(barrel_bridge=['main_plate'],train_bridge=['main_plate'],click_spring=
  crown_ring=['barrel_bridge'],crown_wheel=['barrel_bridge'],yoke_spring=['yoke'],cannon_pinion=['centre_wheel','train_bridge'],hour_wheel=['cannon_pinion'],
  hour_hand=['hour_wheel'],minute_hand=['cannon_pinion'],seconds_hand=['fourth_wheel','train_bridge'],stem_crown=['movement_in_case','setting_lever'],
  case_middle=[],main_plate=[],strap=[],crown_gasket=[],caseback_gasket=[],caseback=[],movement_in_case=['main_plate'])
-def fix(o):
+def fix(o,extra={}):
     # 'hard' parts physically support this one; the rest of 'needs' only has to go underneath it first.
     for p in o['parts']:
-        p['hard']=HARD.get(p['id'],['main_plate'])
+        p['hard']={**HARD,**extra}.get(p['id'],['main_plate'])
         p['needs']=sorted(set(p['needs'])|set(p['hard']))
 fix(mv)
 w('movements/eta_6498_1.json',mv)
@@ -166,6 +175,7 @@ for p in ca['parts']:
     if p['id']=='caseback': p['screws']=[SC('caseback_thread',1,None,0,s='approximation')]
 fix(ca)
 w('watches/tissot_t119.json',ca)
+import data_seiko; data_seiko.build(globals())
 def W(m,model,ref,cal,maker,typ,facts,s='confirmed'): return dict(maker=m,model=model,reference=ref,calibre=cal,movementMaker=maker,type=typ,status=s,facts=facts,playable=False)
 c=F
 cat=[
@@ -190,8 +200,9 @@ W('Audemars Piguet','Royal Oak Selfwinding','15510ST.OO.1320ST.06','4302','Audem
 W('Audemars Piguet','Royal Oak "Jumbo" Extra-Thin','16202ST.OO.1240ST.02','7121','Audemars Piguet','Automatic',dict(power_reserve=c('52 h','confirmed','ap_16202',note="AP's heritage site says 55 h."),jewels=c(33,'confirmed','ap_16202'),frequency=c('28,800 vph','confirmed','ap_16202'),water=c('50 m','confirmed','ap_16202'))),
 W('Audemars Piguet','Royal Oak Selfwinding Chronograph','26240ST.OO.1320ST.06','4401','Audemars Piguet','Automatic chronograph',dict(water=c('50 m','confirmed','ap_26240')),'partial'),
 ]
-cat[0]['playable']=True
-w('catalogue.json',dict(note='Reference data only. Just one watch is playable. Audemars Piguet has three verified references, one short of the four required.',watches=cat))
+cat.append(W('Seiko','Seiko 5 Sports 24-hour','SSA065K1','4R37','Seiko','Automatic with manual winding, date, 24-hour hand',dict(power_reserve=c('approx. 41 h','confirmed','seiko_manual'),jewels=c(24,'confirmed','seiko_4r37a'),frequency=c('21,600 vph','confirmed','seiko_4r37a'),water=c('10 bar','partial','watchspree')),'partial'))
+for x in cat: x['playable']=x['reference'] in ('T119.405.16.037.00','SSA065K1')
+w('catalogue.json',dict(note='Reference data only. Two watches are playable. Audemars Piguet has three verified references, one short of the four required.',watches=cat))
 w('missing_documentation.json',[dict(item=i,impact=j,needed=k) for i,j,k in [
  ('ETA rate, amplitude and positional tolerances','QC uses a hobbyist reference range. CT 6498-1 rev. 12 gives none','An ETA quality or tolerance document'),
  ('ETA Specific Information IS 29 (escape wheel)','CT 6498-1 p. 11 refers to it for position 12. Its content is unknown','IS 29 from the ETA portal'),
@@ -200,5 +211,6 @@ w('missing_documentation.json',[dict(item=i,impact=j,needed=k) for i,j,k in [
  ('Exact 6498-1 part geometry','All 3D parts are educational approximations','Licensed CAD or measured movement'),
  ('Screw torque and thread dimensions','Torque scale is a unitless game value','Manufacturer data'),
  ('Tissot T119 case construction, gaskets and pressure procedure','Case back, clamps, gaskets and leak model are generic','Tissot service documentation'),
- ('Seiko 4R35/4R36 technical guide','The closely related 4R37A guide has been read, but no Seiko movement is modelled yet','Seiko guide for the exact calibre'),
+ ('Seiko 4R37A tooth counts, amplitude and mainspring data','Train counts and torque are invented to give the documented beat and reserve','Seiko drawing or a measured movement'),
+ ('Seiko SSA065K1 official product page','Case data come from retail listings, which disagree on thickness and lug width','Seiko specification sheet for the reference'),
  ('Fourth Audemars Piguet reference','Catalogue quota of four not met','Official AP page for one more reference')]])
